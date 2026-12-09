@@ -1,0 +1,7 @@
+{"id":"4650084499974892228","name":"TECH AI DUNIYA","url":"https://workfromhomejobsai.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":["Privacy Policy [LIVE]","Disclaimer [LIVE]","Contact [LIVE]","About [LIVE]"]}
+{"id":"2203552965418392998","name":"techai","url":"https://techailatest.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":[]}
+{"id":"2938823786125073666","name":"cloud &amp; hosting","url":"https://cloud-hosting-ai.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":["About [LIVE]"]}
+{"id":"3308344592585589429","name":"Education &amp; Skills","url":"https://education-skills-techai.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":[]}
+{"id":"7073389804042654447","name":"E-commerce","url":"https://e-commerce-techai.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":[]}
+{"id":"1884652487897136355","name":"Digital Marketing","url":"https://digitalmarketing-techai.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":[]}
+{"id":"6152081954766377735","name":"Cybersecurity","url":"https://cybersecuritykios.blogspot.com/","status":"LIVE","description":"","posts_live":[],"posts_draft":[],"pages":[]}
