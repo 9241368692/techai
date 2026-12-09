@@ -1,0 +1,10 @@
+-- Proposed additive V4 migration, after V3; adapt and test in staging.
+SET search_path TO publishing, public;
+CREATE TABLE growth_signals(id uuid PRIMARY KEY, site_id uuid NOT NULL REFERENCES sites, industry_id text REFERENCES industry_registry, source_id uuid REFERENCES sources, kind text NOT NULL, observed_at timestamptz NOT NULL, expires_at timestamptz, payload jsonb NOT NULL);
+CREATE TABLE job_records(id uuid PRIMARY KEY, site_id uuid NOT NULL REFERENCES sites, employer text NOT NULL, requisition_key text NOT NULL, apply_url text NOT NULL, source_id uuid NOT NULL REFERENCES sources, checked_at timestamptz NOT NULL, expires_at timestamptz, state text NOT NULL CHECK(state IN ('candidate','verified','expired','blocked')), details jsonb NOT NULL, UNIQUE(site_id,employer,requisition_key));
+CREATE TABLE distribution_accounts(id uuid PRIMARY KEY, site_id uuid NOT NULL REFERENCES sites, channel text NOT NULL, external_account text NOT NULL, enabled boolean NOT NULL DEFAULT false, capability jsonb NOT NULL, vault_ref text, UNIQUE(site_id,channel,external_account));
+CREATE TABLE distribution_variants(id uuid PRIMARY KEY, revision_id uuid NOT NULL REFERENCES revisions, account_id uuid NOT NULL REFERENCES distribution_accounts, locale text NOT NULL, content_hash text NOT NULL, body jsonb NOT NULL, review_evidence jsonb NOT NULL, UNIQUE(revision_id,account_id,locale));
+CREATE TABLE distribution_deliveries(id uuid PRIMARY KEY, variant_id uuid NOT NULL UNIQUE REFERENCES distribution_variants, state text NOT NULL CHECK(state IN ('draft','reviewed','queued','sending','sent','retry','blocked','manual_required')), external_id text, attempts int NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 3), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE growth_experiments(id uuid PRIMARY KEY, site_id uuid NOT NULL REFERENCES sites, hypothesis text NOT NULL, metric text NOT NULL, started_at timestamptz, ended_at timestamptz, result jsonb, state text NOT NULL);
+-- Integration must enforce tenant matching, revision QC, authorization, consent, idempotency and immutable audit logs transactionally.
+

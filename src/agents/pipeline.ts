@@ -7,6 +7,7 @@ import { audit } from '../core/audit.ts';
 import { killSwitch } from '../core/emergency.ts';
 import { CostDenied } from '../core/costguard.ts';
 import { createRevision } from '../content.ts';
+import { sensitiveClassFor } from '../network/industries.ts';
 import { fetchSourceText, discoverFromFeed } from './research.ts';
 import { verifyClaims } from './factcheck.ts';
 import { makeHeroAsset } from './creative.ts';
@@ -67,9 +68,11 @@ export async function runEditorialTask(taskId: string, deps: Deps): Promise<{ st
     for (let round = 1; round <= 3; round++) {
       const out = await deps.llm.generate({ system: WRITER_SYSTEM, user: prompt(t, sources, feedback), taskId, json: true });
       const d = parseDraft(out.text, t.sourceUrls);
-      const hero = makeHeroAsset(d.title, t.category);
+      const hero = makeHeroAsset(d.title, t.industryId ?? t.category);
+      const ind = t.industryId ? await one(pool, 'SELECT name, risk FROM industry_registry WHERE id=$1', [t.industryId]) : null;
+      const sensitive = ind?.risk === 'expert_review' ? (sensitiveClassFor(t.industryId!, ind.name) ?? 'financial') : null;   // high-stakes verticals: every revision waits for a qualified expert
       const rev = await createRevision({ siteId: task.site_id, articleId, locale: t.locale, category: t.category, kind: t.kind ?? 'article', demo: t.demo, title: d.title, summary: d.summary, bodyHtml: bodyOf(d), authorAgent: 'B05', disclosure: d.disclosure ?? '',
-        claims: d.claims.map((c) => ({ text: c.text, sourceUrls: c.source_urls })), assets: [hero], industryId: t.industryId ?? null,
+        claims: d.claims.map((c) => ({ text: c.text, sourceUrls: c.source_urls })), assets: [hero], industryId: t.industryId ?? null, sensitive,
         valueEvidence: (d.value as any) ?? (() => { const urls = [...new Set(d.claims.flatMap((c) => c.source_urls))]; return urls.length >= 2 ? { type: 'synthesis' as const, source_urls: urls, question: t.angle ?? t.topic } : null; })() });
       articleId = rev.articleId; revisionId = rev.revisionId;
       await pool.query('UPDATE tasks SET article_id=$2 WHERE id=$1', [taskId, articleId]);

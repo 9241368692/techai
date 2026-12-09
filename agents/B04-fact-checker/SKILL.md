@@ -21,3 +21,14 @@ JSON fields: task_id, agent_id, status (completed/blocked/retry), artifacts, evi
 
 ## V2 zero-cost and monetization duties
 Enforce FREE_STACK.md; reject positive or unknown incremental cost and exhausted quota. Read MONETIZATION.md and registry; no external activation without approval. Support registry workflows within existing role; verify evidence and report blockers.
+
+## V3 mandatory multi-industry extension
+Verify jurisdiction, source rights and material claims; classify high-stakes risk. Follow MULTI_INDUSTRY.md; zero incremental spend and all release gates remain mandatory.
+
+
+## V4 growth duties
+- jobs: Discover official employer career pages and authorized job feeds; verify employer, requisition, location, eligibility, closing date and direct application URL; omit unknown salary; recheck daily and expire closed listings. Output: Verified job record or blocked reason.
+Read GROWTH_ENGINES.md, DISTRIBUTION.md and JOB_INTELLIGENCE.md. No paid calls; no unauthorized external publishing. B07 independently audits every new variant; B10 verifies ad policy and invalid traffic; B11 checks affiliate disclosures and approved programs.
+
+## V5 binding policy
+Read V5_EXECUTION.md, V5_BUDGET.md and V5_AUDIT_CLOSURE.md. Preserve existing role and V1–V4 duties. Enforce zero incremental cost, tenant isolation, real evidence and phase gates. Report actual execution or blocker; never invent results.

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "insurance",
+    "name": "Insurance",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "banking",
+    "name": "Banking",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "personal-finance",
+    "name": "Personal Finance",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "credit-cards",
+    "name": "Credit Cards",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "loans-and-mortgages",
+    "name": "Loans and Mortgages",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "investment-and-wealth",
+    "name": "Investment and Wealth",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "tax-and-accounting",
+    "name": "Tax and Accounting",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "legal-services",
+    "name": "Legal Services",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "b2b-saas",
+    "name": "B2B SaaS",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "enterprise-software",
+    "name": "Enterprise Software",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "cybersecurity",
+    "name": "Cybersecurity",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "cloud-computing",
+    "name": "Cloud Computing",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "hosting-and-vps",
+    "name": "Hosting and VPS",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "ai-and-ml",
+    "name": "AI and ML",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "business-automation",
+    "name": "Business Automation",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "real-estate",
+    "name": "Real Estate",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "healthcare",
+    "name": "Healthcare",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "dental-care",
+    "name": "Dental Care",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "medical-technology",
+    "name": "Medical Technology",
+    "priority": "hypothesis_high",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "renewable-energy",
+    "name": "Renewable Energy",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "home-improvement",
+    "name": "Home Improvement",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "automotive",
+    "name": "Automotive",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "digital-marketing",
+    "name": "Digital Marketing",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "e-commerce",
+    "name": "E-commerce",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "priority": "hypothesis_high",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "recruitment-and-hr",
+    "name": "Recruitment and HR",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "travel",
+    "name": "Travel",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "immigration",
+    "name": "Immigration",
+    "priority": "unmeasured",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "logistics",
+    "name": "Logistics",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "manufacturing",
+    "name": "Manufacturing",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "telecommunications",
+    "name": "Telecommunications",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "agriculture",
+    "name": "Agriculture",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "robotics",
+    "name": "Robotics",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "consumer-electronics",
+    "name": "Consumer Electronics",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "science",
+    "name": "Science",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "gaming",
+    "name": "Gaming",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "lifestyle",
+    "name": "Lifestyle",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "sports",
+    "name": "Sports",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "entertainment",
+    "name": "Entertainment",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "news",
+    "name": "News",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "construction",
+    "name": "Construction",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "mining",
+    "name": "Mining",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "utilities",
+    "name": "Utilities",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "retail",
+    "name": "Retail",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "food-and-beverage",
+    "name": "Food and Beverage",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "hospitality",
+    "name": "Hospitality",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "fashion",
+    "name": "Fashion",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "public-sector",
+    "name": "Public Sector",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "aerospace",
+    "name": "Aerospace",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "biotechnology",
+    "name": "Biotechnology",
+    "priority": "unmeasured",
+    "risk": "expert_review",
+    "state": "candidate",
+    "rpm": null
+  },
+  {
+    "id": "professional-services",
+    "name": "Professional Services",
+    "priority": "unmeasured",
+    "risk": "standard",
+    "state": "candidate",
+    "rpm": null
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "viral",
+    "owner": "B02",
+    "procedure": "Collect dated public trend signals from permitted RSS, official announcements and authorized APIs; normalize by platform and observation window; reject manufactured engagement.",
+    "output": "Ranked topic candidates with evidence and expiry",
+    "enabled": false
+  },
+  {
+    "id": "jobs",
+    "owner": "B04",
+    "procedure": "Discover official employer career pages and authorized job feeds; verify employer, requisition, location, eligibility, closing date and direct application URL; omit unknown salary; recheck daily and expire closed listings.",
+    "output": "Verified job record or blocked reason",
+    "enabled": false
+  },
+  {
+    "id": "linkedin",
+    "owner": "B05",
+    "procedure": "Create original professional summaries, article and newsletter drafts from approved canonical revisions; use only supported authorized publishing endpoints; otherwise export draft.",
+    "output": "Platform-specific draft and canonical link",
+    "enabled": false
+  },
+  {
+    "id": "distribution",
+    "owner": "B08",
+    "procedure": "Queue approved variants for LinkedIn, Facebook, Instagram, Pinterest, WhatsApp Channel, Telegram, Reddit and email; validate account scope, community rules, consent and rate limits; never automate browser login or spam.",
+    "output": "Delivery receipt or manual draft",
+    "enabled": false
+  },
+  {
+    "id": "organic",
+    "owner": "B09",
+    "procedure": "Maintain sitemap, canonical and hreflang, indexability, internal links, structured data and mobile performance; use Search Console and Bing data when authorized.",
+    "output": "Technical audit and prioritized fixes",
+    "enabled": false
+  },
+  {
+    "id": "competitor",
+    "owner": "B02",
+    "procedure": "Observe permitted public publisher metadata, headline patterns, formats, cadence and engagement; record date and sample limitations; never copy text or infer revenue from comments.",
+    "output": "Evidence-backed format hypotheses",
+    "enabled": false
+  },
+  {
+    "id": "retention",
+    "owner": "B12",
+    "procedure": "Measure returning readers and opt-in subscriptions; test relevant recommendations and newsletter cadence; honor unsubscribe and deletion.",
+    "output": "Cohort report and experiment",
+    "enabled": false
+  },
+  {
+    "id": "repurposing",
+    "owner": "B06",
+    "procedure": "Transform approved revisions into original summaries, carousels, infographics and short scripts; verify rights and accessibility; retain claim references.",
+    "output": "Versioned asset variants",
+    "enabled": false
+  },
+  {
+    "id": "hybrid",
+    "owner": "B03",
+    "procedure": "Rank topics using demand, measured RPM, ranking feasibility, originality and affiliate fit; distinguish forecasts from actuals; reserve exploration capacity.",
+    "output": "Scored opportunity with confidence",
+    "enabled": false
+  },
+  {
+    "id": "formats",
+    "owner": "B01",
+    "procedure": "Discover and pilot useful formats such as tutorials, comparisons, reports, calculators, job roundups and guides; require evidence and quality gates before scaling.",
+    "output": "Format registry and pilot decision",
+    "enabled": false
+  }
+]

@@ -21,15 +21,16 @@ const limited = (k: string, max = 8, win = 60000) => { const now = Date.now(); i
 const formToken = () => { const ts = Date.now().toString(36); return `${ts}.${createHmac('sha256', FORM_SECRET).update(ts).digest('hex').slice(0, 24)}`; };
 const formOk = (tok: string) => { const [ts, sig] = (tok ?? '').split('.'); if (!ts || !sig) return false; const want = createHmac('sha256', FORM_SECRET).update(ts).digest('hex').slice(0, 24); const age = Date.now() - parseInt(ts, 36); return age > 1500 && age < 2 * 3600e3 && sig.length === want.length && timingSafeEqual(Buffer.from(sig), Buffer.from(want)); };
 
-interface Site { id: string; slug: string; name: string; domain: string | null; default_locale: string; enabled_locales: string[]; paused: boolean; publisher_identity: any; site_kind: string; }
+interface Site { id: string; slug: string; name: string; domain: string | null; default_locale: string; enabled_locales: string[]; paused: boolean; publisher_identity: any; site_kind: string; visibility: string; template: string; branding: any; preview_token_hash: string | null; }
 let siteCache: { at: number; sites: Site[] } = { at: 0, sites: [] };
-async function sites(): Promise<Site[]> { if (Date.now() - siteCache.at > 5000) siteCache = { at: Date.now(), sites: (await sitePool.query('SELECT id, slug, name, domain, default_locale, enabled_locales, paused, publisher_identity, site_kind FROM sites')).rows }; return siteCache.sites; }
+async function sites(): Promise<Site[]> { if (Date.now() - siteCache.at > 5000) siteCache = { at: Date.now(), sites: (await sitePool.query('SELECT id, slug, name, domain, default_locale, enabled_locales, paused, publisher_identity, site_kind, visibility, template, branding, preview_token_hash FROM sites')).rows }; return siteCache.sites; }
 export const resetSiteCache = () => { siteCache.at = 0; };
 async function resolveSite(host: string): Promise<Site | null> {
   const all = await sites(), h = host.split(':')[0].toLowerCase();
   return all.find((s) => s.domain && s.domain.toLowerCase() === h) ?? all.find((s) => s.slug === process.env.PUBOS_SITE_SLUG) ?? all[0] ?? null;
 }
 const body = (req: http.IncomingMessage, max = 20000) => new Promise<URLSearchParams>((res, rej) => { let n = 0; const c: Buffer[] = []; req.on('data', (d) => { n += d.length; if (n > max) { rej(new Error('too large')); req.removeAllListeners('data'); req.resume(); } else c.push(d); }); req.on('end', () => res(new URLSearchParams(Buffer.concat(c).toString('utf8')))); req.on('error', rej); });
+const cookieVal = (req: http.IncomingMessage, n: string) => (req.headers.cookie ?? '').split(/;\s*/).map((c) => c.split('=')).find(([k]) => k === n)?.[1];
 const ip = (req: http.IncomingMessage) => (process.env.PUBOS_TRUST_PROXY === '1' ? String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() : '') || req.socket.remoteAddress || '?';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -57,7 +58,14 @@ export function createSiteServer() {
       const site = await resolveSite(req.headers.host ?? '');
       if (!site) return send(503, '<h1>Not configured</h1>');
       const origin = site.domain ? `https://${site.domain}` : config.siteOrigin;
-      const indexable = config.appEnv === 'production' && !!site.domain && !site.paused;
+      // Private tenants (new factory sites) are invisible to the public: only an owner preview token opens them, always noindex.
+      let previewing = false;
+      if (site.visibility === 'private') {
+        const tok = url.searchParams.get('preview') ?? cookieVal(req, 'pubos_preview');
+        if (!tok || !site.preview_token_hash || sha256(tok) !== site.preview_token_hash) { if (p === '/robots.txt') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('User-agent: *\nDisallow: /\n'); } res.writeHead(404, { 'content-type': 'text/plain', 'x-robots-tag': 'noindex' }); return res.end('Not found'); }
+        previewing = true; if (url.searchParams.get('preview')) res.setHeader('set-cookie', `pubos_preview=${tok}; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600`);
+      }
+      const indexable = config.appEnv === 'production' && !!site.domain && !site.paused && !previewing;
       const locales = site.enabled_locales;
       if (p === '/robots.txt') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end(indexable ? `User-agent: *\nAllow: /\nDisallow: /*/search\nSitemap: ${origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n'); }
       const adCfg = (await sitePool.query(`SELECT method_id, state, adsense_client, ads_txt_line FROM public_method_config WHERE site_id=$1`, [site.id])).rows;
@@ -76,6 +84,8 @@ export function createSiteServer() {
         const tr = (await sitePool.query(`SELECT translation_group, locale, slug FROM public_translations WHERE site_id=$1`, [site.id])).rows;
         const urls = rows.map((r) => { const alts = r.translation_group ? tr.filter((x) => x.translation_group === r.translation_group) : []; return `<url><loc>${esc(`${origin}/${r.locale}/${r.slug}`)}</loc><lastmod>${new Date(r.last_corrected_at ?? r.published_at).toISOString()}</lastmod>${alts.length > 1 ? alts.map((x) => `<xhtml:link rel="alternate" hreflang="${esc(x.locale)}" href="${esc(`${origin}/${x.locale}/${x.slug}`)}"/>`).join('') : ''}</url>`; });
         const home = locales.map((l) => `<url><loc>${esc(`${origin}/${l}/`)}</loc></url>`);
+        const hubs = (await sitePool.query(`SELECT locale, slug FROM public_hubs WHERE site_id=$1 AND state='indexable'`, [site.id])).rows.map((h) => `<url><loc>${esc(`${origin}/${h.locale}/i/${h.slug}`)}</loc></url>`);
+        home.push(...hubs);
         res.writeHead(200, { 'content-type': 'application/xml' }); return res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${home.join('')}${urls.join('')}</urlset>`);
       }
       if (p === '/') return redirect(`/${site.default_locale}/`);
@@ -106,12 +116,23 @@ export function createSiteServer() {
       const base = (o: Partial<Parameters<typeof layout>[0]> & { title: string; body: string; canonical: string }) => layout({ siteName: site.name, origin, locale: L, locales, nonce, path: p, showConsent: placements.length > 0, offers, nav: isJobs ? jobsNav(L) : undefined, jobsUrl, hideSearch: isJobs, robots: indexable ? undefined : 'noindex,nofollow', ...o });
       const hrefLang = (rows: { locale: string; slug: string }[]) => rows.length > 1 ? [...rows.map((x) => ({ hreflang: x.locale, href: `${origin}/${x.locale}/${x.slug}` })), { hreflang: 'x-default', href: `${origin}/${rows.find((x) => x.locale === site.default_locale)?.locale ?? rows[0].locale}/${(rows.find((x) => x.locale === site.default_locale) ?? rows[0]).slug}` }] : undefined;
       const demoSite = (await sitePool.query(`SELECT bool_or(demo) d FROM public_articles WHERE site_id=$1`, [site.id])).rows[0]?.d === true;
-      const card = (a: any, img?: any) => `<article class="card">${img ? `<a href="/${a.locale}/${a.slug}" tabindex="-1" aria-hidden="true"><img src="${esc(img.uri)}" alt="" width="${img.width ?? 1600}" height="${img.height ?? 900}" loading="lazy"></a>` : ''}<div class="pad"><span class="pill">${esc(catName(a.locale, a.category))}</span><h3><a href="/${a.locale}/${a.slug}">${esc(a.title)}</a></h3><p class="meta">${esc(a.summary)}</p><p class="meta">${esc(t(L, 'published'))} ${new Date(a.published_at).toISOString().slice(0, 10)}</p></div></article>`;
+      const card = (a: any, img?: any) => `<article class="card">${img ? `<a href="/${a.locale}/${a.slug}" tabindex="-1" aria-hidden="true"><img src="${esc(img.uri)}" alt="" width="${img.width ?? 1600}" height="${img.height ?? 900}" loading="lazy"></a>` : ''}<div class="pad"><span class="pill">${esc(catName(a.locale, a.category))}</span><h2 class="h3"><a href="/${a.locale}/${a.slug}">${esc(a.title)}</a></h2><p class="meta">${esc(a.summary)}</p><p class="meta">${esc(t(L, 'published'))} ${new Date(a.published_at).toISOString().slice(0, 10)}</p></div></article>`;
       const heroes = async (revIds: string[]) => { if (!revIds.length) return new Map<string, any>(); const r = (await sitePool.query(`SELECT revision_id, uri, width, height, alt_text FROM public_assets WHERE is_hero AND revision_id = ANY($1)`, [revIds])).rows; return new Map(r.map((x) => [x.revision_id, x])); };
-      const listing = async (where: string, args: unknown[], title: string, canonical: string, intro = '') => {
+      const tagline = String(site.branding?.tagline ?? (isJobs ? 'Verified jobs, free for job seekers.' : 'Independent, sourced explainers on technology, business and work.'));
+      const listing = async (where: string, args: unknown[], title: string, canonical: string, intro = '', o: { home?: boolean; robots?: string; feed?: string } = {}) => {
         const rows = (await sitePool.query(`SELECT article_id, revision_id, locale, slug, category, title, summary, published_at FROM public_articles WHERE site_id=$1 AND locale=$2 ${where} ORDER BY published_at DESC LIMIT 30`, [site.id, L, ...args])).rows;
         const h = await heroes(rows.map((r) => r.revision_id));
-        return base({ title: `${title} — ${site.name}`, canonical, demo: demoSite, body: `<h1>${esc(title)}</h1>${intro}${slot('header')}${rows.length ? `<div class="grid">${rows.map((r) => card(r, h.get(r.revision_id))).join('')}</div>` : `<p>${esc(t(L, 'empty'))}</p>`}${slot('footer')}` });
+        const ld = o.home ? [{ '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: `${origin}/`, ...(site.branding?.logo ? { logo: `${origin}${site.branding.logo}` } : {}) },
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${origin}/${L}/`, inLanguage: L, potentialAction: { '@type': 'SearchAction', target: `${origin}/${L}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }] : undefined;
+        return base({ title: o.home ? `${site.name} — ${tagline}` : `${title} — ${site.name}`, description: o.home ? tagline : `${title}: latest sourced articles from ${site.name}.`, canonical, demo: demoSite, jsonLd: ld, robots: o.robots ?? (indexable ? undefined : 'noindex,nofollow'),
+          ogImage: site.branding?.share_image ? `${origin}${site.branding.share_image}` : undefined, feedUrl: o.feed ?? `/${L}/feed.xml`,
+          body: `<h1>${esc(o.home ? site.name : title)}</h1>${o.home ? `<p class="meta">${esc(tagline)}</p>` : ''}${intro}${slot('header')}${rows.length ? `<div class="grid">${rows.map((r) => card(r, h.get(r.revision_id))).join('')}</div>` : `<p>${esc(t(L, 'empty'))}</p>`}${slot('footer')}` });
+      };
+      const sendFeed = async (where: string, args: unknown[], title: string, link: string) => {
+        const rows = (await sitePool.query(`SELECT locale, slug, title, summary, published_at FROM public_articles WHERE site_id=$1 AND locale=$2 ${where} ORDER BY published_at DESC LIMIT 30`, [site.id, L, ...args])).rows;
+        const x = (v: string) => esc(v);
+        res.writeHead(200, { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=900', 'x-content-type-options': 'nosniff', ...(indexable ? {} : { 'x-robots-tag': 'noindex' }) });
+        return res.end(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${x(title)}</title><link>${x(link)}</link><description>${x(tagline)}</description><language>${x(L)}</language><atom:link href="${x(origin + p)}" rel="self" type="application/rss+xml"/>${rows.map((r) => `<item><title>${x(r.title)}</title><link>${x(`${origin}/${r.locale}/${r.slug}`)}</link><guid isPermaLink="true">${x(`${origin}/${r.locale}/${r.slug}`)}</guid><pubDate>${new Date(r.published_at).toUTCString()}</pubDate><description>${x(r.summary)}</description></item>`).join('')}</channel></rss>`);
       };
       // ---------------------------------------------------------------- POST forms
       if (req.method === 'POST') {
@@ -180,8 +201,20 @@ export function createSiteServer() {
       if (!isJobs && (rest[0] === 'jobs' || (rest[0] === 'category' && rest[1] === 'jobs')) && rest[1] !== 'submit' && jobsUrl) return redirect(jobsUrl, 301);
       if (rest.length === 0) {
         hit(`/${L}/`);
-        const html = await listing('', [], t(L, 'latest'), `${origin}/${L}/`, '');
-        return send(200, html.replace('<main', '<main'), {}, adsOn);
+        const html = await listing('', [], t(L, 'latest'), `${origin}/${L}/`, '', { home: true });
+        return send(200, html, {}, adsOn);
+      }
+      if (rest[0] === 'feed.xml' && rest.length === 1) return sendFeed('', [], `${site.name}`, `${origin}/${L}/`);
+      if (rest[0] === 'i' && rest[1] && rest[2] === 'feed.xml') { const h = (await sitePool.query(`SELECT * FROM public_hubs WHERE site_id=$1 AND locale=$2 AND slug=$3`, [site.id, L, rest[1]])).rows[0]; if (!h) return send(404, '<h1>Not found</h1>'); return sendFeed('AND industry_id=$3', [h.industry_id], `${h.name} — ${site.name}`, `${origin}/${L}/i/${h.slug}`); }
+      if (rest[0] === 'i' && rest[1] && rest.length === 2) {
+        const h = (await sitePool.query(`SELECT * FROM public_hubs WHERE site_id=$1 AND locale=$2 AND slug=$3`, [site.id, L, rest[1]])).rows[0];
+        if (!h) { res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<!doctype html><meta charset=utf-8><title>Not found</title><h1>404</h1><p><a href="/${L}/">${esc(t(L, 'home'))}</a></p>`); }
+        hit(p); const thin = h.state !== 'indexable' || Number(h.published) < 1;     // empty/thin hubs stay noindex until useful
+        return send(200, await listing('AND industry_id=$3', [h.industry_id], h.name, `${origin}/${L}/i/${h.slug}`, h.editorial_scope ? `<p class="meta">${esc(h.editorial_scope)}</p>` : '', { robots: thin ? 'noindex,follow' : undefined, feed: `/${L}/i/${h.slug}/feed.xml` }), {}, adsOn);
+      }
+      if (rest[0] === 'industries' && rest.length === 1) {
+        const hubs = (await sitePool.query(`SELECT slug, name, published, state FROM public_hubs WHERE site_id=$1 AND locale=$2 ORDER BY name`, [site.id, L])).rows.filter((h) => Number(h.published) > 0);
+        return send(200, base({ title: `Industries — ${site.name}`, canonical: `${origin}/${L}/industries`, body: `<h1>Industries</h1>${hubs.length ? `<ul class="hubs">${hubs.map((h) => `<li><a href="/${L}/i/${h.slug}">${esc(h.name)}</a> <span class="meta">(${h.published})</span></li>`).join('')}</ul>` : `<p>${esc(t(L, 'empty'))}</p>`}` }));
       }
       if (rest[0] === 'category' && rest[1] && rest[1] in CATEGORIES.en) { hit(p); return send(200, await listing('AND category=$3', [rest[1]], catName(L, rest[1]), `${origin}/${L}/category/${rest[1]}`), {}, adsOn); }
       if (rest[0] === 'search') {

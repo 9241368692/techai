@@ -16,7 +16,7 @@ textarea{width:100%;min-height:9rem}button,.btn{font:inherit;background:var(--br
 .btn.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
 main{padding:1.5rem 0 3rem;min-height:60vh}h1{font-size:clamp(1.7rem,1.3rem + 1.8vw,2.6rem);line-height:1.2;margin:.2rem 0 .8rem}h2{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);line-height:1.3;margin:2rem 0 .6rem}
 .grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
-.card{border:1px solid var(--line);border-radius:.6rem;overflow:hidden;background:var(--soft)}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.card .pad{padding:.9rem 1rem 1.1rem}.card h3{margin:.2rem 0 .4rem;font-size:1.15rem;line-height:1.35}
+.card{border:1px solid var(--line);border-radius:.6rem;overflow:hidden;background:var(--soft)}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.card .pad{padding:.9rem 1rem 1.1rem}.card h3,.card h2.h3{margin:.2rem 0 .4rem;font-size:1.15rem;line-height:1.35}
 .meta{color:var(--muted);font-size:.9rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .65rem;font-size:.8rem;color:var(--muted)}
 article .hero{width:100%;height:auto;aspect-ratio:16/9;border-radius:.6rem;margin:.5rem 0 1rem}article{max-width:44rem;margin:0 auto}
 article p,article li{max-width:70ch}article table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}article td,article th{border:1px solid var(--line);padding:.4rem .6rem}
@@ -32,7 +32,7 @@ form.stack label{display:block;margin:.8rem 0 .2rem;font-weight:600}form.stack i
 `;
 export const JS = `(function(){try{var c=document.getElementById('consent');if(!c)return;var v=localStorage.getItem('pubos_consent');if(v){if(v==='yes')window.dispatchEvent(new Event('pubos-consent'));return}c.style.display='flex';c.querySelector('[data-yes]').onclick=function(){localStorage.setItem('pubos_consent','yes');c.style.display='none';window.dispatchEvent(new Event('pubos-consent'))};c.querySelector('[data-no]').onclick=function(){localStorage.setItem('pubos_consent','no');c.style.display='none'}}catch(e){}})();`;
 
-export interface Layout { nav?: { href: string; label: string }[]; jobsUrl?: string | null; hideSearch?: boolean; siteName: string; origin: string; locale: string; locales: string[]; title: string; description?: string; canonical: string; alternates?: { hreflang: string; href: string }[]; body: string; robots?: string; ogImage?: string; jsonLd?: object[]; nonce: string; demo?: boolean; adsClient?: string | null; showConsent?: boolean; path: string; navPages?: boolean; extraHead?: string; offerNewsletter?: boolean; offers?: { jobs: boolean; products: boolean; membership: boolean; advertise: boolean }; }
+export interface Layout { feedUrl?: string; nav?: { href: string; label: string }[]; jobsUrl?: string | null; hideSearch?: boolean; siteName: string; origin: string; locale: string; locales: string[]; title: string; description?: string; canonical: string; alternates?: { hreflang: string; href: string }[]; body: string; robots?: string; ogImage?: string; jsonLd?: object[]; nonce: string; demo?: boolean; adsClient?: string | null; showConsent?: boolean; path: string; navPages?: boolean; extraHead?: string; offerNewsletter?: boolean; offers?: { jobs: boolean; products: boolean; membership: boolean; advertise: boolean }; }
 export function layout(l: Layout): string {
   const L = l.locale, nav = l.nav ? l.nav.map((n) => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('') : Object.keys(CATEGORIES.en).map((c) => c === 'jobs' && l.jobsUrl ? `<li><a href="${esc(l.jobsUrl)}">${esc(catName(L, c))} ↗</a></li>` : `<li><a href="/${L}/category/${c}">${esc(catName(L, c))}</a></li>`).join('');
   const switcher = l.locales.length > 1 ? `<form class="tools" method="get" action="/switch"><label class="meta" for="lang">${esc(t(L, 'language'))}</label><select id="lang" name="to" onchange="location.href='/switch?to='+this.value+'&from='+encodeURIComponent(location.pathname)">${l.locales.map((x) => `<option value="${x}"${x === L ? ' selected' : ''}>${esc(LANG_NAMES[x] ?? x)}</option>`).join('')}</select><noscript><button>OK</button></noscript></form>` : '';
@@ -47,7 +47,7 @@ export function layout(l: Layout): string {
 <link rel="canonical" href="${esc(l.canonical)}">
 ${alt}
 <meta property="og:site_name" content="${esc(l.siteName)}"><meta property="og:title" content="${esc(l.title)}"><meta property="og:type" content="${l.jsonLd?.some((j: any) => j['@type'] === 'NewsArticle') ? 'article' : 'website'}"><meta property="og:url" content="${esc(l.canonical)}">${l.description ? `<meta property="og:description" content="${esc(l.description)}">` : ''}${l.ogImage ? `<meta property="og:image" content="${esc(l.ogImage)}"><meta name="twitter:card" content="summary_large_image">` : ''}
-<link rel="stylesheet" href="/assets/site.css">${l.extraHead ?? ''}
+<link rel="stylesheet" href="/assets/site.css">${l.feedUrl ? `<link rel="alternate" type="application/rss+xml" title="${esc(l.siteName)}" href="${esc(l.feedUrl)}">` : ''}${l.extraHead ?? ''}
 ${ld}
 </head><body>
 <a class="skip" href="#main">${esc(t(L, 'skip'))}</a>

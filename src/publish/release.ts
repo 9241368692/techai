@@ -97,3 +97,21 @@ export async function rollbackTo(articleId: string, revisionId: string, actor: s
     await audit(c, actor, 'article.rollback', { article_id: articleId, to: revisionId }, a.site_id);
   });
 }
+
+/** A qualified expert's sign-off, recorded by the owner (the expert has no account here). Bound to the exact revision hash. */
+export async function recordExpertReview(revisionId: string, ownerId: string, e: { reviewer: string; qualification: string; jurisdiction: string; approved: boolean; notes?: string }) {
+  if (!ownerId.startsWith('owner:')) throw new Error('owner identity required');
+  if (!e.reviewer.trim() || e.qualification.trim().length < 10 || !e.jurisdiction.trim()) throw new Error('reviewer, qualification evidence and jurisdiction are required');
+  const rev = await one(pool, 'SELECT r.content_hash, a.site_id FROM revisions r JOIN articles a ON a.id=r.article_id WHERE r.id=$1', [revisionId]);
+  const r = await one(pool, `INSERT INTO expert_reviews(revision_id,reviewer_id,qualification_evidence,jurisdiction,approved,content_hash,notes,recorded_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
+    [revisionId, e.reviewer.trim(), e.qualification.trim(), e.jurisdiction.trim(), e.approved, rev.content_hash, e.notes ?? '', ownerId]);
+  await audit(pool, ownerId, 'expert_review.recorded', { revision_id: revisionId, approved: e.approved, jurisdiction: e.jurisdiction }, rev.site_id);
+  return r.id as string;
+}
+/** Owner releases a reviewed sensitive revision: latest independent QC review + owner approval (+ expert sign-off enforced by the DB gate). */
+export async function releaseReviewed(revisionId: string, ownerId: string) {
+  const qc = await one(pool, `SELECT id FROM reviews WHERE revision_id=$1 AND kind='qc' ORDER BY created_at DESC LIMIT 1`, [revisionId]);
+  const ow = await one(pool, `SELECT id FROM reviews WHERE revision_id=$1 AND kind='owner' AND decision='approve' ORDER BY created_at DESC LIMIT 1`, [revisionId]);
+  if (!qc || !ow) throw new GateError('GATE:reviews_missing');
+  return requestRelease(revisionId, qc.id, ownerId, ow.id);
+}

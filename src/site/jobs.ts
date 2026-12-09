@@ -9,7 +9,7 @@ const ET: Record<string, string> = { FULL_TIME: 'Full time', PART_TIME: 'Part ti
 export const jobsNav = (L: string) => [{ href: `/${L}/`, label: 'All jobs' }, { href: `/${L}/?remote=1`, label: 'Work from home' }, { href: `/${L}/submit`, label: 'Post a job' }, { href: `/${L}/job-safety`, label: 'Job safety' }];
 
 export function jobCard(j: any, L: string) {
-  return `<article class="card"><div class="pad"><span class="pill">${j.remote ? 'Work from home' : esc(j.location)}</span> <span class="pill">${esc(ET[j.employment_type] ?? j.employment_type)}</span><h3><a href="/${L}/job/${jobSlug(j)}">${esc(j.title)}</a></h3><p class="meta">${esc(j.employer_name)} · ${esc(j.employer_domain)}</p>${j.salary_text ? `<p class="meta">${esc(j.salary_text)}</p>` : ''}<p class="meta">Posted ${new Date(j.published_at).toISOString().slice(0, 10)} · apply by ${new Date(j.valid_through).toISOString().slice(0, 10)}</p></div></article>`;
+  return `<article class="card"><div class="pad"><span class="pill">${j.remote ? 'Work from home' : esc(j.location)}</span> <span class="pill">${esc(ET[j.employment_type] ?? j.employment_type)}</span><h2 class="h3"><a href="/${L}/job/${jobSlug(j)}">${esc(j.title)}</a></h2><p class="meta">${esc(j.employer_name)} · ${esc(j.employer_domain)}</p>${j.salary_text ? `<p class="meta">${esc(j.salary_text)}</p>` : ''}<p class="meta">Posted ${new Date(j.published_at).toISOString().slice(0, 10)} · apply by ${new Date(j.valid_through).toISOString().slice(0, 10)}</p></div></article>`;
 }
 export function jobsHome(rows: any[], L: string, q: string, remoteOnly: boolean) {
   return `<h1>${remoteOnly ? 'Verified work-from-home jobs' : 'Verified jobs'}</h1>
