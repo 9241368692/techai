@@ -13,7 +13,7 @@ export async function offsiteConfig(): Promise<{ kind: 'dir'; path: string; keep
 export async function setOffsite(path: string, actor: string, keep = 14) {
   if (!actor.startsWith('owner:')) throw new Error('owner only');
   if (!path.startsWith('/')) throw new Error('absolute path required');
-  if (/^/(proc|sys|dev)(/|$)/.test(path)) throw new Error('not a storage path');   // mkdir -p on procfs can spin forever
+  if (/^\/(proc|sys|dev)(\/|$)/.test(path)) throw new Error('not a storage path');   // mkdir -p on procfs can spin forever
   await pool.query(`INSERT INTO app_state(key,value) VALUES ('offsite_backup',$1) ON CONFLICT (key) DO UPDATE SET value=$1`, [JSON.stringify({ kind: 'dir', path, keep })]);
   await audit(pool, actor, 'offsite.configured', { path });
 }
