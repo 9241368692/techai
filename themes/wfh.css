@@ -101,3 +101,8 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .Attribution .widget-content{text-align:left;font-size:.78rem}
 .Attribution svg,.Attribution img,.Attribution .blogger-logo,.Attribution a>*{width:1rem!important;height:1rem!important;max-width:1rem;vertical-align:middle;display:inline-block}
 .Attribution a{color:#aab4cf;text-decoration:none}
+
+/* v5: hide form parts wherever Blogger puts them, show only when footer has cf-open */
+.foot:not(.cf-open) .contact-form-widget,.foot:not(.cf-open) form[name=contact-form],.foot:not(.cf-open) .contact-form-name,.foot:not(.cf-open) .contact-form-email,.foot:not(.cf-open) .contact-form-email-message,.foot:not(.cf-open) .contact-form-button,.foot:not(.cf-open) .contact-form-error-message,.foot:not(.cf-open) .contact-form-success-message,.foot:not(.cf-open) .ContactForm label,.foot:not(.cf-open) .ContactForm input,.foot:not(.cf-open) .ContactForm textarea{display:none!important}
+.foot.cf-open .ContactForm input,.foot.cf-open .ContactForm textarea{display:block!important}
+.foot.cf-open .ContactForm label{display:block!important}
