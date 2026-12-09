@@ -1,0 +1,100 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { bootstrap, type Ctx } from './helpers.ts';
+import { setupSite, draft } from './fixtures.ts';
+
+let ctx: Ctx; let siteId: string;
+const M = async () => ({ db: await import('../src/db.ts'), qc: await import('../src/qc/engine.ts'), rel: await import('../src/publish/release.ts'), fc: await import('../src/agents/factcheck.ts'), cms: await import('../src/publish/cms.ts'), em: await import('../src/core/emergency.ts') });
+before(async () => { ctx = await bootstrap(); siteId = await setupSite(); });
+after(async () => { await ctx.cleanup(); });
+
+async function passing(over: Record<string, any> = {}) {
+  const m = await M(); const d = await draft(siteId, over);
+  await m.fc.verifyClaims(d.revisionId);
+  const q = await m.qc.auditRevision(d.revisionId);
+  return { ...d, q, m };
+}
+
+test('a well-formed, verified, independently audited revision scores >= 95 and releases', async () => {
+  const { revisionId, q, m } = await passing();
+  assert.equal(q.hardBlocks.length, 0, JSON.stringify(q.hardBlocks) + JSON.stringify(q.warnings));
+  assert.ok(q.score >= 95, `score ${q.score} ${JSON.stringify(q.subscores)} ${q.warnings}`);
+  assert.equal(q.decision, 'approve');
+  const id = await m.rel.requestRelease(revisionId, q.reviewId, 'B01');
+  assert.ok(id);
+  const again = await m.rel.requestRelease(revisionId, q.reviewId, 'B01');
+  assert.equal(again, id, 'idempotent');
+});
+
+test('unverified claim -> hard block, rejected by QC and refused by the DB gate', async () => {
+  const m = await M(); const d = await draft(siteId, { title: 'Unverified Claims Should Never Reach Readers Online' });
+  const q = await m.qc.auditRevision(d.revisionId);       // no fact-check run
+  assert.equal(q.decision, 'reject');
+  assert.ok(q.hardBlocks.some((h) => h.code === 'unsupported_material_claim'));
+  await assert.rejects(m.rel.requestRelease(d.revisionId, q.reviewId, 'B01'), { code: 'GATE:review_rejected' });
+});
+
+test('score 94 is rejected, 95 accepted (boundary) at the database gate', async () => {
+  const m = await M(); const d = await draft(siteId, { title: 'Boundary Scores Decide Release Readiness Fairly' });
+  await m.fc.verifyClaims(d.revisionId);
+  const rev = await m.db.one(m.db.pool, 'SELECT content_hash FROM revisions WHERE id=$1', [d.revisionId]);
+  const mk = async (score: number, hard = false) => (await m.db.one(m.db.pool, `INSERT INTO reviews(revision_id,reviewer,kind,decision,score,hard_block,policy_version,content_hash,evidence) VALUES ($1,'B07','qc','approve',$2,$3,'pol-2026-12-v1',$4,'{"checks_run":["x"]}') RETURNING id`, [d.revisionId, score, hard, rev.content_hash])).id;
+  await assert.rejects(m.rel.requestRelease(d.revisionId, await mk(94), 'B01'), { code: 'GATE:score_below_threshold' });
+  await assert.rejects(m.rel.requestRelease(d.revisionId, await mk(100, true), 'B01'), { code: 'GATE:hard_block' });
+  assert.ok(await m.rel.requestRelease(d.revisionId, await mk(95), 'B01'));
+});
+
+test('stale hash, self-review, non-auditor reviewer, missing evidence, wrong policy are all refused', async () => {
+  const m = await M(); const d = await draft(siteId, { title: 'Review Identity And Freshness Rules Are Enforced' });
+  await m.fc.verifyClaims(d.revisionId);
+  const ins = (reviewer: string, hash: string, policy = 'pol-2026-12-v1', ev = '{"checks_run":["x"]}') => m.db.one(m.db.pool, `INSERT INTO reviews(revision_id,reviewer,kind,decision,score,hard_block,policy_version,content_hash,evidence) VALUES ($1,$2,'qc','approve',99,false,$3,$4,$5) RETURNING id`, [d.revisionId, reviewer, policy, hash, ev]);
+  const good = (await m.db.one(m.db.pool, 'SELECT content_hash h FROM revisions WHERE id=$1', [d.revisionId])).h;
+  await assert.rejects(m.rel.requestRelease(d.revisionId, (await ins('B07', 'deadbeef')).id, 'x'), { code: 'GATE:stale_hash' });
+  await assert.rejects(m.rel.requestRelease(d.revisionId, (await ins('B05', good)).id, 'x'), { code: 'GATE:self_review' });
+  await assert.rejects(m.rel.requestRelease(d.revisionId, (await ins('B04', good)).id, 'x'), { code: 'GATE:reviewer_not_independent_auditor' });
+  await assert.rejects(m.rel.requestRelease(d.revisionId, (await ins('B07', good, 'pol-old')).id, 'x'), { code: 'GATE:policy_version_mismatch' });
+  await assert.rejects(m.rel.requestRelease(d.revisionId, (await ins('B07', good, 'pol-2026-12-v1', '{}')).id, 'x'), { code: 'GATE:missing_review_evidence' });
+});
+
+test('editing creates a new revision: old approval can no longer release (any edit invalidates approval)', async () => {
+  const m = await M(); const first = await draft(siteId, { title: 'Editing Invalidates Approval By Design And Test' });
+  await m.fc.verifyClaims(first.revisionId); const q1 = await m.qc.auditRevision(first.revisionId);
+  const { createRevision } = await import('../src/content.ts');
+  const second = await createRevision({ siteId, articleId: first.articleId, locale: 'en', category: 'software', authorAgent: 'B05', title: 'Editing Invalidates Approval By Design And Test', summary: 'A practical, evidence based approach for small teams to pilot, assess and adopt open source software without nasty surprises.', bodyHtml: (await import('./helpers.ts')).goodBody() + '<p>An extra sentence changes the hash.</p>', claims: [] });
+  assert.notEqual(second.hash, first.hash);
+  await assert.rejects(m.rel.requestRelease(first.revisionId, q1.reviewId, 'x'), { code: 'GATE:stale_revision' });
+  await assert.rejects(m.db.pool.query(`UPDATE revisions SET body='tampered' WHERE id=$1`, [first.revisionId]), /immutable/);
+});
+
+test('kill switch and site pause stop releases; owner can resume', async () => {
+  const m = await M(); const { revisionId, q } = await passing({ title: 'Emergency Controls Must Stop Every Release Path' });
+  await m.em.setKillSwitch(true, 'owner:test', 'drill');
+  await assert.rejects(m.rel.requestRelease(revisionId, q.reviewId, 'B01'), { code: 'GATE:kill_switch_active' });
+  await assert.rejects(m.em.setKillSwitch(false, 'B01', 'no'), /only the owner/);
+  await m.em.setKillSwitch(false, 'owner:test', 'resume');
+  await m.em.setSitePause(siteId, true, 'owner:test', 'drill');
+  await assert.rejects(m.rel.requestRelease(revisionId, q.reviewId, 'B01'), { code: 'GATE:site_paused' });
+  await m.em.setSitePause(siteId, false, 'owner:test', 'resume');
+  assert.ok(await m.rel.requestRelease(revisionId, q.reviewId, 'B01'));
+});
+
+test('sensitive topics need an owner review; direct release inserts are impossible', async () => {
+  const m = await M(); const { revisionId, q } = await passing({ title: 'Understanding Mutual Fund Fees In Plain Language', sensitive: 'financial' });
+  await assert.rejects(m.rel.requestRelease(revisionId, q.reviewId, 'B01'), { code: 'GATE:sensitive_requires_owner_review' });
+  const ow = await m.rel.ownerReview(revisionId, 'owner:abc', 'approve', 'reviewed');
+  assert.ok(await m.rel.requestRelease(revisionId, q.reviewId, 'B01', ow));
+  await assert.rejects(m.db.pool.query(`INSERT INTO releases(revision_id,review_id,status,idempotency_key) VALUES ($1,$2,'approved','forge')`, [revisionId, q.reviewId]), /release_revision/);
+});
+
+test('publish: duplicate queue messages and CMS ambiguity never create duplicate posts', async () => {
+  const m = await M(); const { revisionId, q } = await passing({ title: 'Publishing Must Be Idempotent Under Retries And Timeouts' });
+  const relId = await m.rel.requestRelease(revisionId, q.reviewId, 'B01');
+  let creates = 0; let posts = new Map<string, any>();
+  const flaky = { name: 'flaky', async publish(p: any) { creates++; posts.set(p.idempotencyKey, { cmsId: 'p1', canonicalUrl: p.canonicalUrl }); throw new Error('timeout after create'); }, async find(p: any) { return posts.get(p.idempotencyKey) ?? null; }, async unpublish() {} };
+  const out = await m.rel.publishRelease(relId, flaky as any);       // ambiguous -> reconciled via find()
+  assert.equal(out.status, 'published'); assert.equal(creates, 1);
+  const again = await m.rel.publishRelease(relId, flaky as any);     // duplicate message
+  assert.equal(again.status, 'published'); assert.equal(creates, 1);
+  const pub = await m.db.one(m.db.pool, `SELECT count(*)::int n FROM public_articles WHERE revision_id=$1`, [revisionId]);
+  assert.equal(pub.n, 1);
+});

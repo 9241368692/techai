@@ -1,0 +1,18 @@
+{
+  "name": "publishing-os",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Publishing OS V2 - standalone multilingual publishing system (free-only, INR 0 incremental)",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "migrate": "node src/migrate.ts up",
+    "migrate:down": "node src/migrate.ts down",
+    "site": "node src/site/main.ts",
+    "dashboard": "node src/dashboard/main.ts",
+    "worker": "node src/worker.ts",
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "seed:demo": "node scripts/seed-demo.ts"
+  },
+  "dependencies": { "pg": "^8.13.0" }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "M01",
+    "name": "Display ads",
+    "owner": "B10",
+    "gate": "Approved AdSense account; impressions and finalized earnings",
+    "phase": 1,
+    "enabled": false
+  },
+  {
+    "id": "M02",
+    "name": "Programmatic ads",
+    "owner": "B10",
+    "gate": "Approved network; check exclusivity and revenue share",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M03",
+    "name": "Native ads",
+    "owner": "B10",
+    "gate": "Clearly labeled recommendations; network approval",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M04",
+    "name": "Direct banner ads",
+    "owner": "B10",
+    "gate": "Signed advertiser agreement and approved creative",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M05",
+    "name": "Video ads",
+    "owner": "B10",
+    "gate": "Licensed video inventory and approved player",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M06",
+    "name": "Sticky ads",
+    "owner": "B10",
+    "gate": "Network-approved anchor format; accessibility",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M07",
+    "name": "Interstitial ads",
+    "owner": "B10",
+    "gate": "Only permitted network-managed formats; no obstructive custom popups",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M08",
+    "name": "Newsletter ads",
+    "owner": "B10",
+    "gate": "Opt-in subscribers and sponsor approval",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M09",
+    "name": "Hosting affiliate",
+    "owner": "B11",
+    "gate": "Approved hosting program; tracked disclosed links",
+    "phase": 1,
+    "enabled": false
+  },
+  {
+    "id": "M10",
+    "name": "AI tools affiliate",
+    "owner": "B11",
+    "gate": "Approved AI vendor program; truthful comparisons",
+    "phase": 1,
+    "enabled": false
+  },
+  {
+    "id": "M11",
+    "name": "E-commerce affiliate",
+    "owner": "B11",
+    "gate": "Approved retailer program; price freshness",
+    "phase": 1,
+    "enabled": false
+  },
+  {
+    "id": "M12",
+    "name": "SaaS affiliate",
+    "owner": "B11",
+    "gate": "Approved software program; conversion reporting",
+    "phase": 1,
+    "enabled": false
+  },
+  {
+    "id": "M13",
+    "name": "Course affiliate",
+    "owner": "B11",
+    "gate": "Approved education program; no false outcomes",
+    "phase": 1,
+    "enabled": false
+  },
+  {
+    "id": "M14",
+    "name": "CPA marketing",
+    "owner": "B11",
+    "gate": "Approved offer; valid voluntary conversions",
+    "phase": 2,
+    "enabled": false
+  },
+  {
+    "id": "M15",
+    "name": "Sponsored articles",
+    "owner": "B01",
+    "gate": "Signed agreement; clear paid label and independent review",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M16",
+    "name": "Sponsored reviews",
+    "owner": "B07",
+    "gate": "Disclose payment; never sell positive verdicts",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M17",
+    "name": "Press releases",
+    "owner": "B01",
+    "gate": "Label supplied material; verify issuer and claims",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M18",
+    "name": "Brand partnerships",
+    "owner": "B01",
+    "gate": "Founder-approved contract and deliverables",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M19",
+    "name": "B2B leads",
+    "owner": "B11",
+    "gate": "Explicit consent and approved recipient; no personal data resale",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M20",
+    "name": "Paid jobs",
+    "owner": "B07",
+    "gate": "Verify employer and listing; no applicant fees or fake jobs",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M21",
+    "name": "Premium membership",
+    "owner": "B01",
+    "gate": "Entitlements, cancellation and approved payment provider",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M22",
+    "name": "Research reports",
+    "owner": "B05",
+    "gate": "Original evidence, preview and delivery rights",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M23",
+    "name": "Digital products",
+    "owner": "B05",
+    "gate": "Original licensed files, fulfillment and refund terms",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M24",
+    "name": "Online courses",
+    "owner": "B05",
+    "gate": "Original curriculum and truthful learning claims",
+    "phase": 3,
+    "enabled": false
+  },
+  {
+    "id": "M25",
+    "name": "Content licensing",
+    "owner": "B01",
+    "gate": "Rights ledger and signed license agreement",
+    "phase": 3,
+    "enabled": false
+  }
+]
