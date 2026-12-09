@@ -48,8 +48,8 @@
     },
     {
       "key": "education",
-      "name": "Education & Skills",
-      "topic": "online courses, certifications and career skills that employers ask for",
+      "name": "Skill Up India",
+      "topic": "free courses, career skills and scholarships for learners in India, checked on official pages",
       "blog_id": "3308344592585589429",
       "url": "https://education-skills-techai.blogspot.com/",
       "color": "#1f6b3a",
@@ -68,7 +68,8 @@
   "active": [
     "techai",
     "jobs",
-    "ecommerce"
+    "ecommerce",
+    "education"
   ],
   "_active_note": "Only blogs listed in \"active\" get pages/posts published. techai and jobs are in progress (2026-12-09)."
 }

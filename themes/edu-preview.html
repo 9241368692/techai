@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Skill Up India theme preview</title>
+<meta name="claude:search" content="A preview of the Skill Up India blog's homepage design: a hero with a map of job types, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'>
+<style>:root{--bg:#ffffff;--ink:#0b1020;--mut:#4a5368;--line:#dde3f0;--zone:#eef0ff;--co:#4f46e5;--co2:#3730a3;--deep:#0b1020;--mint:#f59e0b;--hbg:#eef0ff;--hink:#0b1020;--hmut:#46506a;--hacc:#4f46e5;--ring:#dfe3ff;--ring2:#e8ebff;--spoke:#c7d2fe;--mapl:#2f3a58;--ghost:#c7d2fe}
+html[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e7ebf7;--mut:#9aa4bd;--line:#232c47;--zone:#111933;--co:#a5b4fc;--co2:#c7d2fe;--hbg:#0b1020;--hink:#ffffff;--hmut:#c9d2ea;--hacc:#c7d2fe;--ring:#26315a;--ring2:#1c2547;--spoke:#3a4a85;--mapl:#c9d2ea;--ghost:rgba(255,255,255,.35)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+a{color:var(--co)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.1rem}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}.brand em{font-style:normal;color:var(--co)}
+.menu{display:flex;gap:.2rem 1rem;flex-wrap:wrap;margin:0 0 0 auto;padding:0;list-style:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:500;font-size:.95rem}.menu a:hover{color:var(--co)}
+form.search{display:flex}form.search input{font:inherit;font-size:.95rem;color:inherit;background:var(--zone);border:1px solid transparent;border-radius:999px;padding:.45rem 1rem;min-height:40px;width:11rem}
+form.search input:focus{border-color:var(--co);background:var(--bg)}
+.menu li{flex:none}
+@media(max-width:760px){.menu{order:3;width:100%;margin:0 0 .2rem;overflow-x:auto;flex-wrap:nowrap;gap:1.1rem;scrollbar-width:none}.menu a{white-space:nowrap;min-height:40px}form.search{margin-left:auto}form.search input{width:8.5rem}}
+/* hero */
+.hero{background:var(--hbg);color:var(--hink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,4rem);padding-bottom:clamp(2rem,5vw,4rem)}
+.hero h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem);line-height:1.05;margin:0 0 .9rem;text-wrap:balance}
+.hero h1 span{color:var(--hacc)}
+.hero p{font-size:1.08rem;color:var(--hmut);margin:0 0 1.4rem;max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:.55rem;font-weight:600;text-decoration:none;background:var(--co);color:#fff}
+.btn.ghost{background:transparent;color:var(--hink);border:1px solid var(--ghost)}
+.map{width:100%;height:auto;display:block}.map .ring{fill:none;stroke:var(--ring);stroke-dasharray:3 6}.map .ring2{fill:none;stroke:var(--ring2)}.map .spokes{stroke:var(--spoke);stroke-width:1.2}.map .nl{fill:var(--mapl)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{max-width:420px;margin:0 auto}}
+/* sections */
+.band{padding:clamp(2rem,4vw,3.2rem) 0}.band.zone{background:var(--zone)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 1.2rem;flex-wrap:wrap}
+.head h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);margin:0}.head a{font-weight:600;text-decoration:none}
+.secs{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.secs{grid-template-columns:minmax(0,1fr)}}
+.sec{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.sec:hover{border-color:var(--co);transform:translateY(-2px)}
+.sec i{flex:none;width:42px;height:42px;border-radius:.6rem;background:var(--zone);display:grid;place-items:center;font-style:normal;color:var(--co);font:700 1.05rem "Space Grotesk",sans-serif}
+.band.zone .sec i{background:var(--zone);box-shadow:inset 0 0 0 1px var(--line)}
+.sec b{display:block;font-size:1.05rem}.sec span{color:var(--mut);font-size:.93rem}
+/* models strip */
+.fams{display:flex;flex-wrap:wrap;gap:.55rem}
+.fam{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem .35rem .45rem;background:var(--bg);font-weight:500;font-size:.95rem}
+.fam b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 .75rem "Space Grotesk",sans-serif}
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg)}
+.card .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--co),var(--deep));display:block;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb span{position:absolute;left:1rem;bottom:.8rem;color:#fff;font:700 1.1rem "Space Grotesk",sans-serif;opacity:.9}
+.card .pad{padding:.95rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem}
+.card .lab{font-size:.78rem;font-weight:600;color:var(--co);text-decoration:none;text-transform:none}
+.card h3{font-size:1.12rem;line-height:1.35;margin:0}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{color:var(--co)}
+.card p{margin:0;color:var(--mut);font-size:.94rem}.card time{color:var(--mut);font-size:.85rem}
+.empty{border:1px dashed var(--line);border-radius:.8rem;padding:1.2rem 1.3rem;color:var(--mut);background:var(--bg)}
+.pager{display:flex;justify-content:space-between;margin:1.6rem 0 0}.pager a{font-weight:600}
+/* article */
+.post{max-width:46rem;margin:0 auto;padding:2rem 0 3rem}
+.crumbs{font-size:.9rem;color:var(--mut)}.crumbs a{color:inherit}
+.post h1{font-size:clamp(1.8rem,1.4rem + 1.8vw,2.6rem);line-height:1.15;margin:.3rem 0 .6rem;text-wrap:balance}
+.post .meta{color:var(--mut);font-size:.92rem;margin:0 0 1.4rem}.post .meta a{font-weight:600;text-decoration:none}
+.post-body h2{font-size:1.5rem;margin:2rem 0 .6rem}.post-body h3{font-size:1.2rem;margin:1.5rem 0 .4rem}
+.post-body img{max-width:100%;height:auto;border-radius:.6rem}
+.post-body table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}.post-body td,.post-body th{border:1px solid var(--line);padding:.45rem .65rem;text-align:left}
+.post-body blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:4px solid var(--co);background:var(--zone);border-radius:0 .4rem .4rem 0}
+.related{margin:2.6rem 0 0;padding:1.1rem 1.2rem;border-radius:.8rem;background:var(--zone)}.related h2{font-size:1.1rem;margin:0 0 .5rem}
+/* footer */
+.foot{background:var(--deep);color:#aab4cf;padding:2.4rem 0 1.6rem;font-size:.93rem}
+.foot .cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:1.6rem}
+@media(max-width:700px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
+.foot h3{color:#fff;font-size:1rem;margin:0 0 .6rem}.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:.3rem 0}.foot a{color:#dbe2f5;text-decoration:none}.foot a:hover{text-decoration:underline}
+.foot .brand{color:#fff}.foot small{display:block;margin-top:1.6rem;border-top:1px solid #222b47;padding-top:1rem}
+.ContactForm input,.ContactForm textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid #2a3456;border-radius:.45rem;background:#121933;color:#fff;margin:.2rem 0 .6rem}
+.ContactForm .contact-form-button-submit{font:inherit;background:var(--co);color:#fff;border:0;border-radius:.45rem;padding:.55rem 1.1rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* light/dark switch */
+.mode{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer;padding:0}
+.mode svg{width:20px;height:20px}.mode .sun{display:none}html[data-theme=dark] .mode .sun{display:block}html[data-theme=dark] .mode .moon{display:none}
+.mode:hover{border-color:var(--co)}
+
+/* contact: compact button that opens a small form */
+.foot .ContactForm{max-width:360px}
+.foot .ContactForm h3{display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;background:var(--co);color:#fff;padding:.5rem 1.05rem;border-radius:2rem;font-size:.92rem;margin:0;line-height:1.2;user-select:none}
+.foot .ContactForm h3:before{content:"\2709"}.foot .ContactForm h3:after{content:"\25BE";font-size:.8rem}
+.foot .ContactForm.open h3:after{content:"\25B4"}
+.foot .ContactForm .widget-content{display:none;margin-top:.7rem}.foot .ContactForm.open .widget-content{display:block}
+.foot .ContactForm input,.foot .ContactForm textarea{padding:.4rem .6rem;font-size:.9rem;margin:.1rem 0 .4rem;max-width:100%}
+.foot .ContactForm textarea{height:4.2rem;min-height:0;resize:vertical}
+.foot .ContactForm .contact-form-button-submit{padding:.4rem 1rem;font-size:.9rem;width:auto}
+.foot .ContactForm p{margin:.2rem 0}
+.foot .ContactForm.open>*:not(h3){display:block!important}.foot .ContactForm.open .widget-content{display:block!important}
+.foot .ContactForm{max-width:320px;margin:.9rem 0 0}
+.foot .ContactForm.open .widget-content{background:#121933;border:1px solid #2a3456;border-radius:.7rem;padding:.7rem .8rem;margin-top:.6rem}
+.foot .ContactForm label,.foot .ContactForm .contact-form-name,.foot .ContactForm .contact-form-email,.foot .ContactForm .contact-form-email-message{font-size:.85rem}
+.foot .ContactForm form{margin:0}.foot .ContactForm form br{display:none}
+.foot .ContactForm input[type=text],.foot .ContactForm input[type=email]{height:2rem}
+.foot .ContactForm .contact-form-error-message,.foot .ContactForm .contact-form-success-message{font-size:.82rem}
+.foot .Attribution,.Attribution{font-size:.78rem;margin:.8rem 0 0;padding:0;opacity:.75;text-align:left}
+.Attribution .widget-content{text-align:left;font-size:.78rem}
+.Attribution svg,.Attribution img,.Attribution .blogger-logo,.Attribution a>*{width:1rem!important;height:1rem!important;max-width:1rem;vertical-align:middle;display:inline-block}
+.Attribution a{color:#aab4cf;text-decoration:none}
+
+/* v5: hide form parts wherever Blogger puts them, show only when footer has cf-open */
+.foot:not(.cf-open) .contact-form-widget,.foot:not(.cf-open) form[name=contact-form],.foot:not(.cf-open) .contact-form-name,.foot:not(.cf-open) .contact-form-email,.foot:not(.cf-open) .contact-form-email-message,.foot:not(.cf-open) .contact-form-button,.foot:not(.cf-open) .contact-form-error-message,.foot:not(.cf-open) .contact-form-success-message,.foot:not(.cf-open) .ContactForm label,.foot:not(.cf-open) .ContactForm input,.foot:not(.cf-open) .ContactForm textarea{display:none!important}
+.foot.cf-open .ContactForm input,.foot.cf-open .ContactForm textarea{display:block!important}
+.foot.cf-open .ContactForm label{display:block!important}
+
+/* v6: on the Contact page the form moves into the page body, always open */
+.post-body .ContactForm.cf-page{max-width:460px;margin:1.4rem 0 0;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:.9rem;background:var(--bg)}
+.post-body .ContactForm.cf-page h3{display:block;background:none;color:var(--ink);padding:0;margin:0 0 .6rem;font-size:1.15rem;cursor:default}
+.post-body .ContactForm.cf-page h3:before,.post-body .ContactForm.cf-page h3:after{content:none}
+.post-body .ContactForm.cf-page .widget-content,.post-body .ContactForm.cf-page .contact-form-widget,.post-body .ContactForm.cf-page form{display:block!important}
+.post-body .ContactForm.cf-page label,.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{display:block!important}
+.post-body .ContactForm.cf-page label{font-size:.9rem;color:var(--mut);margin-top:.5rem}
+.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.2rem 0 .3rem}
+.post-body .ContactForm.cf-page textarea{height:6rem}
+.post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
+
+.disc{font-size:.85rem;color:var(--mut);background:var(--zone);border-left:3px solid var(--co);padding:.5rem .8rem;border-radius:.4rem;margin:.4rem 0 1rem}
+.note{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}</style><script>
+(function(){var K='techai-theme',d=document.documentElement;function set(m){if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}
+try{set(localStorage.getItem(K));}catch(e){}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){var f=t.closest('.foot');if(f)f.classList.toggle('cf-open');t.parentNode.classList.toggle('open');}});if(/\/p\/contact/.test(location.pathname)){document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.foot .ContactForm'),b=document.querySelector('.post-body');if(c&&b){c.classList.add('cf-page');b.appendChild(c);}else if(c){c.classList.add('open');var f=document.querySelector('.foot');if(f)f.classList.add('cf-open');}});}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{localStorage.setItem(K,m);}catch(x){}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');});})();
+</script></head><body>
+<div class='note'>Preview of the Skill Up India homepage. Article cards below are samples.</div>
+<header class='top'><div class='wrap'><a class='brand' href='#'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#4f46e5'/><path d='M9 13h9a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H9z' fill='#fff'/><path d='M31 13h-9a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h9z' fill='#fff' fill-opacity='.8'/><circle cx='30' cy='10' r='4' fill='#f59e0b'/></svg><span>Skill<em>Up</em></span></a><ul class='menu'><li><a href='#'>Free Courses</a></li><li><a href='#'>Career Skills</a></li><li><a href='#'>Study Tips</a></li><li><a href='#'>Scholarships</a></li><li><a href='#'>About</a></li></ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search products and guides…' type='search'></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button></div></header>
+<section class='hero'><div class='wrap'><div><h1>Learn a skill, <span>without wasting money.</span></h1><p>Free and paid courses, career skills and scholarships for learners in India, checked on the provider's own page. We do not take payment to list a course.</p><div class='cta'><a class='btn' href='#'>Find free courses</a><a class='btn ghost' href='#'>Career skills</a></div></div><svg class='map' viewBox='0 0 420 340' role='img' aria-label='Skills covered by Skill Up India'><circle cx='210' cy='170' r='128' class='ring'/><circle cx='210' cy='170' r='70' class='ring2'/><g class='spokes'><line x1='210' y1='170' x2='210' y2='42'/><line x1='210' y1='170' x2='301' y2='79'/><line x1='210' y1='170' x2='338' y2='170'/><line x1='210' y1='170' x2='301' y2='261'/><line x1='210' y1='170' x2='210' y2='298'/><line x1='210' y1='170' x2='119' y2='261'/><line x1='210' y1='170' x2='82' y2='170'/><line x1='210' y1='170' x2='119' y2='79'/></g><circle cx='210' cy='170' r='34' fill='#4f46e5'/><text x='210' y='175' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>Skill</text><g><circle cx='210' cy='42' r='17' fill='#4f46e5'/><text x='210' y='46' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Co</text><text x='210' y='18' text-anchor='middle' font-size='12' class='nl'>Coding</text></g><g><circle cx='301' cy='79' r='17' fill='#2563eb'/><text x='301' y='83' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Da</text><text x='301' y='55' text-anchor='middle' font-size='12' class='nl'>Data &amp; AI</text></g><g><circle cx='338' cy='170' r='17' fill='#0f766e'/><text x='338' y='174' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Sp</text><text x='338' y='146' text-anchor='middle' font-size='12' class='nl'>Spoken English</text></g><g><circle cx='301' cy='261' r='17' fill='#db2777'/><text x='301' y='265' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Di</text><text x='301' y='295' text-anchor='middle' font-size='12' class='nl'>Digital Marketing</text></g><g><circle cx='210' cy='298' r='17' fill='#f59e0b'/><text x='210' y='302' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>De</text><text x='210' y='332' text-anchor='middle' font-size='12' class='nl'>Design</text></g><g><circle cx='119' cy='261' r='17' fill='#0891b2'/><text x='119' y='265' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Ex</text><text x='119' y='295' text-anchor='middle' font-size='12' class='nl'>Excel &amp; Office</text></g><g><circle cx='82' cy='170' r='17' fill='#7c3aed'/><text x='82' y='174' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Fi</text><text x='82' y='146' text-anchor='middle' font-size='12' class='nl'>Finance Basics</text></g><g><circle cx='119' cy='79' r='17' fill='#475569'/><text x='119' y='83' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Go</text><text x='119' y='55' text-anchor='middle' font-size='12' class='nl'>Govt Exams</text></g></svg></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'><a class='sec' href='#'><i>Fr</i><div><b>Free Courses</b><span>Free ways to learn, checked on the provider page</span></div></a><a class='sec' href='#'><i>Cs</i><div><b>Career Skills</b><span>Skills employers ask for</span></div></a><a class='sec' href='#'><i>St</i><div><b>Study Tips</b><span>Study habits that work</span></div></a><a class='sec' href='#'><i>Sc</i><div><b>Scholarships</b><span>Real schemes and how to apply</span></div></a><a class='sec' href='#'><i>✓</i><div><b>How We Check</b><span>How we vet every course we mention</span></div></a><a class='sec' href='#'><i>!</i><div><b>Course Scams</b><span>Red flags in paid courses</span></div></a></div></div></section>
+<section class='band zone'><div class='wrap'><div class='head'><h2>Latest guides</h2></div><div class='grid'><article class='card'><a class='thumb' href='#'><span>Skill Up India</span></a><div class='pad'><a class='lab' href='#'>Verified Jobs</a><h3><a href='#'>7 genuine learning guides in India (checked)</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article><article class='card'><a class='thumb' href='#'><span>Skill Up India</span></a><div class='pad'><a class='lab' href='#'>Part-Time &amp; Students</a><h3><a href='#'>Part-time jobs for students: what is real</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article><article class='card'><a class='thumb' href='#'><span>Skill Up India</span></a><div class='pad'><a class='lab' href='#'>Scam Alerts</a><h3><a href='#'>Is it a scam? 8 red flags in work from home offers</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article></div></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Skills we cover</h2></div><div class='fams'><span class='fam'><b style='background:#4f46e5'>Co</b>Coding <small style='color:var(--mut)'>· Beginners</small></span><span class='fam'><b style='background:#2563eb'>Da</b>Data &amp; AI <small style='color:var(--mut)'>· Core skills</small></span><span class='fam'><b style='background:#0f766e'>Sp</b>Spoken English <small style='color:var(--mut)'>· Speak with confidence</small></span><span class='fam'><b style='background:#db2777'>Di</b>Digital Marketing <small style='color:var(--mut)'>· Job-ready</small></span><span class='fam'><b style='background:#f59e0b'>De</b>Design <small style='color:var(--mut)'>· Tools and basics</small></span><span class='fam'><b style='background:#0891b2'>Ex</b>Excel &amp; Office <small style='color:var(--mut)'>· Everyday work</small></span><span class='fam'><b style='background:#7c3aed'>Fi</b>Finance Basics <small style='color:var(--mut)'>· Money skills</small></span><span class='fam'><b style='background:#475569'>Go</b>Govt Exams <small style='color:var(--mut)'>· Preparation</small></span></div></div></section>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#4f46e5'/><path d='M9 13h9a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H9z' fill='#fff'/><path d='M31 13h-9a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h9z' fill='#fff' fill-opacity='.8'/><circle cx='30' cy='10' r='4' fill='#f59e0b'/></svg><span>Skill<em>Up</em></span></a><p>Free courses, career skills and scholarships for India, checked on the provider's own page. We never take payment to list a course.</p></div><div><h3>Skill Up India</h3><ul><li><a href=#>About</a></li><li><a href=#>Contact</a></li><li><a href=#>Privacy Policy</a></li><li><a href=#>Disclaimer</a></li><li><a href=#>Terms of Use</a></li></ul></div><div><h3>Our network</h3><ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a></li><li><a href='https://cybersecuritykios.blogspot.com/'>Cybersecurity</a></li><li><a href='https://cloud-hosting-ai.blogspot.com/'>Cloud &amp; Hosting</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Digital Marketing</a></li><li><a href='https://e-commerce-techai.blogspot.com/'>Shop Smart India</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>Work From Home Jobs</a></li></ul></div></div><small>&#169; 2026 Skill Up India. Fees, dates and eligibility change; confirm on the official page.</small></div></footer>
+</body></html>
