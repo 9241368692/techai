@@ -34,7 +34,7 @@ for (const f of files) {
       for (const q of ['status=live', 'status=draft&view=ADMIN']) { const r = await client.call('GET', `/blogs/${blogId}/pages?fetchBodies=false&${q}`); for (const p of r?.items ?? []) titles.add(String(p.title).trim()); }
       if (titles.has(h.title.trim())) { console.log(`exists page ${f} (${h.blog})`); continue; }
       const pg = await client.call('POST', `/blogs/${blogId}/pages?isDraft=false`, { kind: 'blogger#page', title: h.title, content: raw.slice(m[0].length) });
-      console.log(`PUBLISHED PAGE ${f} -> ${pg.url}`); done++; perBlog[h.blog] = (perBlog[h.blog] ?? 0) + 1; continue;
+      console.log(`PUBLISHED PAGE ${f} -> ${pg.url}`); done++; perBlog[h.blog] = (perBlog[h.blog] ?? 0) + 1; await new Promise((r) => setTimeout(r, 12000)); continue;
     }
     for (const q of ['status=live', 'status=draft&view=AUTHOR']) {
       let page: string | undefined;
@@ -43,7 +43,7 @@ for (const f of files) {
     }
     if (titles.has(h.title.trim())) { console.log(`exists ${f} (${h.blog})`); continue; }
     const p = await client.insert(blogId, { title: h.title, content: raw.slice(m[0].length), labels: h.labels ?? [] }, false);
-    console.log(`PUBLISHED ${f} -> ${p.url}`); done++; perBlog[h.blog] = (perBlog[h.blog] ?? 0) + 1;
+    console.log(`PUBLISHED ${f} -> ${p.url}`); done++; perBlog[h.blog] = (perBlog[h.blog] ?? 0) + 1; await new Promise((r) => setTimeout(r, 12000));   // pause: avoids Blogger 429 quota errors
   } catch (e) { failed++; console.log(`FAILED ${f}: ${(e as Error).message}`); if (/\b403\b/.test((e as Error).message)) { blocked.add(h.blog); fails403++; console.log(`403 on ${h.blog}: skipping that blog this run`); if (fails403 >= 3) { console.log('3 blogs refused: stopping this run'); break; } } }
 }
 process.exitCode = failed ? 1 : 0;
