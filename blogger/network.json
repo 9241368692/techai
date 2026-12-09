@@ -1,12 +1,70 @@
 {
   "hub": "techai",
   "blogs": [
-    { "key": "techai", "name": "TechAI", "topic": "artificial intelligence, machine learning and the tools built on them", "blog_id": "2203552965418392998", "url": "https://techailatest.blogspot.com/", "color": "#0b3d91", "short": "AI" },
-    { "key": "cyber", "name": "Cybersecurity", "topic": "online safety, data breaches, scams and practical security tools", "blog_id": "6152081954766377735", "url": "https://cybersecuritykios.blogspot.com/", "color": "#8a1c1c", "short": "Security" },
-    { "key": "cloud", "name": "Cloud & Hosting", "topic": "cloud computing, VPS and web hosting, explained step by step", "blog_id": "2938823786125073666", "url": "https://cloud-hosting-ai.blogspot.com/", "color": "#00668a", "short": "Cloud" },
-    { "key": "marketing", "name": "Digital Marketing", "topic": "SEO, social media, content and online advertising for small businesses", "blog_id": "1884652487897136355", "url": "https://digitalmarketing-techai.blogspot.com/", "color": "#7a2e8e", "short": "Marketing" },
-    { "key": "ecommerce", "name": "E-commerce", "topic": "starting and running an online store, payments, shipping and selling tips", "blog_id": "7073389804042654447", "url": "https://e-commerce-techai.blogspot.com/", "color": "#9a4d00", "short": "E-commerce" },
-    { "key": "education", "name": "Education & Skills", "topic": "online courses, certifications and career skills that employers ask for", "blog_id": "3308344592585589429", "url": "https://education-skills-techai.blogspot.com/", "color": "#1f6b3a", "short": "Skills" },
-    { "key": "jobs", "name": "WorkFromHomeJobAI", "topic": "verified work-from-home jobs and staying safe from job scams", "blog_id": "4650084499974892228", "url": "https://workfromhomejobsai.blogspot.com/", "color": "#0b6e6e", "short": "Jobs" }
-  ]
+    {
+      "key": "techai",
+      "name": "TechAI",
+      "topic": "artificial intelligence, machine learning and the tools built on them",
+      "blog_id": "2203552965418392998",
+      "url": "https://techailatest.blogspot.com/",
+      "color": "#0b3d91",
+      "short": "AI"
+    },
+    {
+      "key": "cyber",
+      "name": "Cybersecurity",
+      "topic": "online safety, data breaches, scams and practical security tools",
+      "blog_id": "6152081954766377735",
+      "url": "https://cybersecuritykios.blogspot.com/",
+      "color": "#8a1c1c",
+      "short": "Security"
+    },
+    {
+      "key": "cloud",
+      "name": "Cloud & Hosting",
+      "topic": "cloud computing, VPS and web hosting, explained step by step",
+      "blog_id": "2938823786125073666",
+      "url": "https://cloud-hosting-ai.blogspot.com/",
+      "color": "#00668a",
+      "short": "Cloud"
+    },
+    {
+      "key": "marketing",
+      "name": "Digital Marketing",
+      "topic": "SEO, social media, content and online advertising for small businesses",
+      "blog_id": "1884652487897136355",
+      "url": "https://digitalmarketing-techai.blogspot.com/",
+      "color": "#7a2e8e",
+      "short": "Marketing"
+    },
+    {
+      "key": "ecommerce",
+      "name": "E-commerce",
+      "topic": "starting and running an online store, payments, shipping and selling tips",
+      "blog_id": "7073389804042654447",
+      "url": "https://e-commerce-techai.blogspot.com/",
+      "color": "#9a4d00",
+      "short": "E-commerce"
+    },
+    {
+      "key": "education",
+      "name": "Education & Skills",
+      "topic": "online courses, certifications and career skills that employers ask for",
+      "blog_id": "3308344592585589429",
+      "url": "https://education-skills-techai.blogspot.com/",
+      "color": "#1f6b3a",
+      "short": "Skills"
+    },
+    {
+      "key": "jobs",
+      "name": "WorkFromHomeJobAI",
+      "topic": "verified work-from-home jobs and staying safe from job scams",
+      "blog_id": "4650084499974892228",
+      "url": "https://workfromhomejobsai.blogspot.com/",
+      "color": "#0b6e6e",
+      "short": "Jobs"
+    }
+  ],
+  "active": [],
+  "_active_note": "Only blogs listed in \"active\" get pages/posts published. Owner wants one blog finished before the next (2026-12-09)."
 }

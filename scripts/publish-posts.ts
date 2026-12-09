@@ -27,6 +27,7 @@ for (const f of files) {
   const h = JSON.parse(m[1]); const blogId = blogs[h.blog];
   if (!/^\d{5,25}$/.test(blogId ?? '')) { console.log(`skip ${f}: no blog_id for "${h.blog}"`); continue; }
   if (blocked.has(h.blog)) continue;
+  if (Array.isArray(net.active) && !net.active.includes(h.blog)) continue;
   try {
     const titles = new Set<string>();
     if (h.type === 'page') {
