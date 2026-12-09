@@ -121,3 +121,27 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
 
 @media(max-width:520px){.brand{font-size:1.1rem}.foot .brand{font-size:1.2rem}}
+
+/* hamburger menu: shows on tablets and phones, menu becomes a tap-to-open list */
+.burger{display:none}
+@media(max-width:900px){
+.burger{display:grid;place-content:center;gap:4px;width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer;padding:0}
+.burger:hover{border-color:var(--co)}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.top.nav-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.top.nav-open .burger span:nth-child(2){opacity:0}
+.top.nav-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.top .wrap{row-gap:0}
+form.search{margin-left:auto;flex:1 1 90px;min-width:0;max-width:320px}form.search input{width:100%}
+.top .menu{display:none;order:5;width:100%;flex-direction:column;flex-wrap:nowrap;gap:0;overflow:visible;margin:0;padding:.2rem 0 .7rem;border-top:1px solid var(--line)}
+.top.nav-open .menu{display:flex}
+.top .menu li{width:100%}
+.top .menu a{display:flex;align-items:center;min-height:46px;white-space:normal}
+}
+@media(max-width:560px){form.search{max-width:none}}
+
+/* fluid */
+img,iframe,video{max-width:100%}
+.post-body{overflow-wrap:break-word}
+.post-body pre{overflow-x:auto;max-width:100%}
+.meta time,.card time{white-space:nowrap}
