@@ -65,7 +65,9 @@
       "short": "Jobs"
     }
   ],
-  "active": [
+  "active": [],
+  "_active_note": "Only blogs listed in \"active\" get pages/posts published. techai and jobs are in progress (2026-12-09).",
+  "active_paused_backup": [
     "techai",
     "jobs",
     "ecommerce",
@@ -73,6 +75,5 @@
     "marketing",
     "cyber",
     "cloud"
-  ],
-  "_active_note": "Only blogs listed in \"active\" get pages/posts published. techai and jobs are in progress (2026-12-09)."
+  ]
 }
