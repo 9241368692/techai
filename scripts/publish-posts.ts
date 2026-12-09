@@ -9,8 +9,9 @@ const client = new BloggerClient({ clientId: process.env.GOOGLE_CLIENT_ID ?? '',
 const dir = new URL('../posts/', import.meta.url);
 let failed = 0;
 try {   // diagnostics (no secrets): which blogs can this token's Google account manage?
-  const me = await client.call('GET', '/users/self/blogs?view=ADMIN');
-  console.log('token account can manage:', JSON.stringify((me?.items ?? []).map((b: any) => ({ id: b.id, name: b.name, url: b.url }))));
+  const u = await client.call('GET', '/users/self'); console.log('token account display name:', u?.displayName ?? '?');
+  const me = await client.call('GET', '/users/self/blogs');
+  console.log('token account blogs:', JSON.stringify((me?.items ?? []).map((b: any) => ({ id: b.id, name: b.name, url: b.url }))));
 } catch (e) { console.log('diagnostic users/self/blogs failed:', (e as Error).message); }
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.html')).sort()) {
   const raw = readFileSync(new URL(f, dir), 'utf8'); const m = raw.match(/^<!--(\{.*?\})-->\s*/s);
@@ -19,9 +20,10 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.html')).sort()) {
   if (!/^\d{5,25}$/.test(blogId ?? '')) { console.log(`skip ${f}: no blog_id for "${h.blog}"`); continue; }
   try {
     const titles = new Set<string>();
-    for (const status of ['live', 'draft', 'scheduled']) {
+    for (const q of ['status=live', 'status=draft&view=AUTHOR']) {
       let page: string | undefined;
-      do { const r = await client.call('GET', `/blogs/${blogId}/posts?fetchBodies=false&maxResults=500&status=${status}&view=ADMIN${page ? `&pageToken=${page}` : ''}`); for (const p of r?.items ?? []) titles.add(String(p.title).trim()); page = r?.nextPageToken; } while (page);
+      try { do { const r = await client.call('GET', `/blogs/${blogId}/posts?fetchBodies=false&maxResults=500&${q}${page ? `&pageToken=${page}` : ''}`); for (const p of r?.items ?? []) titles.add(String(p.title).trim()); page = r?.nextPageToken; } while (page); }
+      catch (e) { console.log(`list ${q} on ${h.blog}: ${(e as Error).message}`); if (q.startsWith('status=live')) throw e; }
     }
     if (titles.has(h.title.trim())) { console.log(`exists ${f} (${h.blog})`); continue; }
     const p = await client.insert(blogId, { title: h.title, content: raw.slice(m[0].length), labels: h.labels ?? [] }, false);
