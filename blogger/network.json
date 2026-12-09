@@ -30,8 +30,8 @@
     },
     {
       "key": "marketing",
-      "name": "Digital Marketing",
-      "topic": "SEO, social media, content and online advertising for small businesses",
+      "name": "Grow Online India",
+      "topic": "plain digital marketing guides for small businesses and creators in India: SEO, social media, ads and analytics",
       "blog_id": "1884652487897136355",
       "url": "https://digitalmarketing-techai.blogspot.com/",
       "color": "#7a2e8e",
@@ -69,7 +69,8 @@
     "techai",
     "jobs",
     "ecommerce",
-    "education"
+    "education",
+    "marketing"
   ],
   "_active_note": "Only blogs listed in \"active\" get pages/posts published. techai and jobs are in progress (2026-12-09)."
 }
