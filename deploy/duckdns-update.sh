@@ -1,3 +1,4 @@
 #!/bin/sh
-# cron: */10 * * * * /opt/publishing-os/deploy/duckdns-update.sh  (token kept in /etc/duckdns.token, mode 600)
-curl -fsS "https://www.duckdns.org/update?domains=techai&token=$(cat /etc/duckdns.token)&ip=" >/dev/null
+# cron (installed by deploy/install.sh): every 10 min. Token kept in /etc/duckdns.token, mode 600.
+# Updates BOTH free domains to this server's current public IP.
+curl -fsS "https://www.duckdns.org/update?domains=${DUCKDNS_DOMAINS:-techaihub,workfromhomejobai}&token=$(cat /etc/duckdns.token)&ip=" | grep -q OK

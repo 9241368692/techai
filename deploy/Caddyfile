@@ -1,17 +1,17 @@
 # Free HTTPS for every site on the network (Let's Encrypt via Caddy, no cost).
-# Factory sites live on sub-hosts of ONE owner-authorised base hostname (e.g. <slug>.techai.duckdns.org — DuckDNS resolves
+# Factory sites live on sub-hosts of ONE owner-authorised base hostname (e.g. <slug>.techaihub.duckdns.org — DuckDNS resolves
 # sub-names of your subdomain to the same IP). Certificates are issued on demand ONLY for hosts the site server confirms.
 {
 	on_demand_tls {
 		ask http://127.0.0.1:8081/_tls_ask
 	}
 }
-techai.duckdns.org, workfromhomejobai.duckdns.org {
+techaihub.duckdns.org, workfromhomejobai.duckdns.org {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy 127.0.0.1:8081
 }
-*.techai.duckdns.org {
+*.techaihub.duckdns.org {
 	tls {
 		on_demand
 	}

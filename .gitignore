@@ -1,3 +1,6 @@
 node_modules/
+reports/
+media/
 *.key
-.env
+*.env
+.env*

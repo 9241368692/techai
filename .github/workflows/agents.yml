@@ -1,0 +1,107 @@
+name: TechAI agents
+# Runs every 4 hours (and on demand). Free: GitHub Actions minutes on a private repo + a throwaway Postgres container.
+# State (the database) is kept ENCRYPTED on the branch "techai-state" between runs.
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch: {}
+concurrency:
+  group: techai-agents
+  cancel-in-progress: false
+permissions:
+  contents: write
+  issues: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pubos
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 30
+    env:
+      APP_ENV: production
+      PUBOS_DATABASE_URL: postgres://postgres:postgres@localhost:5432/pubos
+      PUBOS_SITE_DATABASE_URL: postgres://postgres:postgres@localhost:5432/pubos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Check secrets
+        env:
+          P: ${{ secrets.TECHAI_PASSPHRASE }}
+        run: |
+          if [ "${#P}" -lt 20 ]; then echo "::error::Add repository secret TECHAI_PASSPHRASE (20+ random characters). Nothing was run."; exit 1; fi
+
+      - name: Prepare keys
+        env:
+          P: ${{ secrets.TECHAI_PASSPHRASE }}
+        run: |
+          umask 077
+          printf 'master:%s' "$P" | sha256sum | cut -c1-64 > "$RUNNER_TEMP/master.key"
+          echo "PG=${{ job.services.postgres.id }}" >> "$GITHUB_ENV"
+          echo "PUBOS_MASTER_KEY_FILE=$RUNNER_TEMP/master.key" >> "$GITHUB_ENV"
+          echo "PUBOS_MEDIA_DIR=$RUNNER_TEMP/media" >> "$GITHUB_ENV"
+          echo "PUBOS_BACKUP_DIR=$RUNNER_TEMP/backups" >> "$GITHUB_ENV"
+          echo "STATE_PASS=$(printf 'state:%s' "$P" | sha256sum | cut -c1-64)" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/media" "$RUNNER_TEMP/backups"
+
+      - name: Restore state
+        id: restore
+        run: |
+          docker exec "$PG" psql -U postgres -d pubos -qc "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='pubos_site') THEN CREATE ROLE pubos_site LOGIN; END IF; END \$\$;"
+          if git fetch --depth 1 origin techai-state 2>/dev/null; then
+            git show FETCH_HEAD:state.dump.enc > "$RUNNER_TEMP/state.enc"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STATE_PASS -in "$RUNNER_TEMP/state.enc" -out "$RUNNER_TEMP/state.dump" \
+              || { echo "::error::Cannot decrypt saved state. Was TECHAI_PASSPHRASE changed? Nothing was overwritten."; exit 1; }
+            docker exec -i "$PG" pg_restore -U postgres -d pubos --no-owner --exit-on-error < "$RUNNER_TEMP/state.dump"
+            echo "Restored saved state."
+          else
+            echo "No saved state yet: starting fresh."
+          fi
+
+      - run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Migrate
+        id: migrate
+        run: node src/migrate.ts up
+
+      - name: Run agents
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node src/blogger/run.ts
+
+      - name: Save state
+        if: always() && steps.migrate.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker exec "$PG" pg_dump -U postgres -d pubos -Fc > "$RUNNER_TEMP/new.dump"
+          test -s "$RUNNER_TEMP/new.dump"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STATE_PASS -in "$RUNNER_TEMP/new.dump" -out "$RUNNER_TEMP/state.dump.enc"
+          d="$RUNNER_TEMP/statebranch"; mkdir -p "$d"; cp "$RUNNER_TEMP/state.dump.enc" "$d/"; cd "$d"
+          git init -q -b techai-state && git add state.dump.enc
+          git -c user.name="techai-bot" -c user.email="techai-bot@users.noreply.github.com" commit -qm "state $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:techai-state
+          echo "State saved."
+
+      - name: Keep a 7-day backup copy
+        if: always() && steps.migrate.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ github.run_id }}
+          path: ${{ runner.temp }}/state.dump.enc
+          retention-days: 7
+          if-no-files-found: ignore

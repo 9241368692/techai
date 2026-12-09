@@ -1,7 +1,7 @@
 # Go live and start earning (owner checklist)
 Everything below needs YOUR action or approval. Nothing is bought or activated automatically.
 
-## 1. Free domain now: techai.duckdns.org (₹0)
+## 1. Free domain now: techaihub.duckdns.org (₹0)
 1. Sign in at duckdns.org (Google/GitHub login), create subdomain **techai**, copy the token.
 2. Optional, in parallel: request **techai.eu.org** at nic.eu.org (free, but approval can take months). Switch to it later by changing one line in the Caddyfile and `--domain`.
 3. Later, when you approve a paid domain (e.g. techai.in), only the domain changes — no code change.
@@ -18,7 +18,7 @@ sudo -u postgres createuser pubos && sudo -u postgres createdb -O pubos pubos
 cd /opt/publishing-os && npm ci
 sudo cp deploy/pubos.env.example /etc/pubos.env && sudo nano /etc/pubos.env      # set the two random secrets
 set -a; . /etc/pubos.env; set +a
-npm run migrate && node scripts/set-site.ts --name TechAI --domain techai.duckdns.org
+npm run migrate && node scripts/set-site.ts --name TechAI --domain techaihub.duckdns.org
 sudo cp deploy/pubos-*.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now pubos-site pubos-dashboard pubos-worker
 sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy       # HTTPS certificate is automatic
 ```

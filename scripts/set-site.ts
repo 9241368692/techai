@@ -1,4 +1,4 @@
-// Usage: node scripts/set-site.ts --name TechAI --domain techai.duckdns.org [--slug techai] [--kind blog|jobs]
+// Usage: node scripts/set-site.ts --name TechAI --domain techaihub.duckdns.org [--slug techai] [--kind blog|jobs]
 //        node scripts/set-site.ts --name WorkFromHomeJobAI --slug workfromhomejobai --domain workfromhomejobai.duckdns.org --kind jobs
 // Creates or updates the single production site. Does not release the kill switch.
 import { pool, one } from '../src/db.ts';

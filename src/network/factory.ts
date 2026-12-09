@@ -1,6 +1,6 @@
 // Website factory: tenants on the SAME engine, isolated by site_id. New sites start PRIVATE (owner preview token only, noindex)
 // and can only go public after readiness checks pass AND the owner activates them. No domain is bought: a factory site uses a
-// sub-host of an owner-authorised base hostname (e.g. <slug>.techai.duckdns.org via a wildcard record) or stays a hub.
+// sub-host of an owner-authorised base hostname (e.g. <slug>.techaihub.duckdns.org via a wildcard record) or stays a hub.
 import { pool, one, all } from '../db.ts';
 import { sha256, token } from '../lib/crypto.ts';
 import { audit } from '../core/audit.ts';

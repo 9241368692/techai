@@ -1,0 +1,42 @@
+{
+  "publishing_enabled": false,
+
+  "publisher": {
+    "legal_name": "",
+    "contact_email": "",
+    "address": ""
+  },
+
+  "techai": {
+    "blog_id": "",
+    "weekly_capacity": 3,
+    "feeds": [
+      { "url": "https://blog.google/technology/ai/rss/", "purpose": "trends" },
+      { "url": "https://github.blog/feed/", "purpose": "trends" }
+    ]
+  },
+
+  "jobs": {
+    "blog_id": "",
+    "feeds": []
+  },
+
+  "sources": [
+    { "domain": "blog.google", "label": "Google Blog", "kind": "publisher_feed", "terms_url": "https://policies.google.com/terms", "terms_reviewed_on": null, "min_interval_sec": 30 },
+    { "domain": "github.blog", "label": "GitHub Blog", "kind": "publisher_feed", "terms_url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service", "terms_reviewed_on": null, "min_interval_sec": 30 }
+  ],
+
+  "llm": {
+    "provider": "gemini",
+    "models": ["gemini-3.5-flash", "gemini-2.5-flash"],
+    "terms_url": "https://ai.google.dev/gemini-api/terms",
+    "reviewed_on": null,
+    "quota_per_day": 40,
+    "billing_disabled_evidence": "",
+    "commercial_use_ok": false
+  },
+
+  "engines": { "viral": true, "hybrid": true, "organic": true, "jobs": true, "formats": true },
+
+  "reinstate_agents": {}
+}
