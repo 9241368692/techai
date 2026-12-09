@@ -6,3 +6,10 @@ techai.duckdns.org {
 	reverse_proxy 127.0.0.1:8081
 }
 # The dashboard is NOT exposed publicly. Reach it with:  ssh -L 8082:127.0.0.1:8082 ubuntu@<server-ip>  then open http://localhost:8082
+
+# Separate jobs site (same engine, its own domain and content)
+workfromhomejobai.duckdns.org {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:8081
+}

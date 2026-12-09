@@ -12,6 +12,7 @@ import { sanitizeHtml, textOf } from '../lib/sanitize.ts';
 import { layout, adSlot, CSS, JS } from './templates.ts';
 import { t, catName, CATEGORIES, LANG_NAMES } from './i18n.ts';
 import { PAGE_TITLES, pageBody } from './pages.ts';
+import { jobsHome, jobDetail, jobPostingLd, jobSlug, jobIdPrefix, jobsNav, jobSafetyBody } from './jobs.ts';
 
 const FORM_SECRET = process.env.PUBOS_FORM_SECRET ?? randomBytes(24).toString('hex');
 const BOT = /(bot|crawl|spider|slurp|curl|wget|python-requests|headless|lighthouse|monitor|uptime|preview)/i;
@@ -20,9 +21,9 @@ const limited = (k: string, max = 8, win = 60000) => { const now = Date.now(), b
 const formToken = () => { const ts = Date.now().toString(36); return `${ts}.${createHmac('sha256', FORM_SECRET).update(ts).digest('hex').slice(0, 24)}`; };
 const formOk = (tok: string) => { const [ts, sig] = (tok ?? '').split('.'); if (!ts || !sig) return false; const want = createHmac('sha256', FORM_SECRET).update(ts).digest('hex').slice(0, 24); const age = Date.now() - parseInt(ts, 36); return age > 1500 && age < 2 * 3600e3 && sig.length === want.length && timingSafeEqual(Buffer.from(sig), Buffer.from(want)); };
 
-interface Site { id: string; slug: string; name: string; domain: string | null; default_locale: string; enabled_locales: string[]; paused: boolean; publisher_identity: any; }
+interface Site { id: string; slug: string; name: string; domain: string | null; default_locale: string; enabled_locales: string[]; paused: boolean; publisher_identity: any; site_kind: string; }
 let siteCache: { at: number; sites: Site[] } = { at: 0, sites: [] };
-async function sites(): Promise<Site[]> { if (Date.now() - siteCache.at > 5000) siteCache = { at: Date.now(), sites: (await sitePool.query('SELECT id, slug, name, domain, default_locale, enabled_locales, paused, publisher_identity FROM sites')).rows }; return siteCache.sites; }
+async function sites(): Promise<Site[]> { if (Date.now() - siteCache.at > 5000) siteCache = { at: Date.now(), sites: (await sitePool.query('SELECT id, slug, name, domain, default_locale, enabled_locales, paused, publisher_identity, site_kind FROM sites')).rows }; return siteCache.sites; }
 export const resetSiteCache = () => { siteCache.at = 0; };
 async function resolveSite(host: string): Promise<Site | null> {
   const all = await sites(), h = host.split(':')[0].toLowerCase();
@@ -61,6 +62,14 @@ export function createSiteServer() {
       const adCfg = (await sitePool.query(`SELECT method_id, state, adsense_client, ads_txt_line FROM public_method_config WHERE site_id=$1`, [site.id])).rows;
       const active = (m: string) => adCfg.find((r) => r.method_id === m)?.state === 'active';
       if (p === '/ads.txt') { const a = adCfg.find((r) => r.method_id === 'M01' && r.state === 'active' && r.ads_txt_line); if (!a) { res.writeHead(404); return res.end('ads.txt is published only from an approved ad account'); } res.writeHead(200, { 'content-type': 'text/plain' }); return res.end(a.ads_txt_line + '\n'); }
+      const isJobs = site.site_kind === 'jobs';
+      const jobsSite = (await sites()).find((s) => s.site_kind === 'jobs' && s.id !== site.id);
+      const jobsUrl = jobsSite ? (jobsSite.domain ? `https://${jobsSite.domain}/${jobsSite.default_locale}/` : (process.env.PUBOS_JOBS_ORIGIN ? `${process.env.PUBOS_JOBS_ORIGIN}/${jobsSite.default_locale}/` : null)) : null;
+      if (p === '/sitemap.xml' && isJobs) {
+        const rows = (await sitePool.query(`SELECT id, title, employer_name, published_at FROM public_jobs WHERE site_id=$1 ORDER BY published_at DESC LIMIT 5000`, [site.id])).rows;
+        res.writeHead(200, { 'content-type': 'application/xml' });
+        return res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locales.map((l) => `<url><loc>${esc(`${origin}/${l}/`)}</loc></url>`).join('')}${rows.map((j) => `<url><loc>${esc(`${origin}/${site.default_locale}/job/${jobSlug(j)}`)}</loc><lastmod>${new Date(j.published_at).toISOString()}</lastmod></url>`).join('')}</urlset>`);
+      }
       if (p === '/sitemap.xml') {
         const rows = (await sitePool.query(`SELECT a.locale, a.slug, a.translation_group, a.published_at, a.last_corrected_at FROM public_articles a WHERE a.site_id=$1 ORDER BY a.published_at DESC LIMIT 5000`, [site.id])).rows;
         const tr = (await sitePool.query(`SELECT translation_group, locale, slug FROM public_translations WHERE site_id=$1`, [site.id])).rows;
@@ -93,7 +102,7 @@ export function createSiteServer() {
       const adsOn = active('M01') && !!adCfg.find((r) => r.method_id === 'M01')?.adsense_client;
       const placements = (await sitePool.query(`SELECT p.slot_key, p.reserved_height_px, p.network, p.format, p.position, p.method_id, c.image_uri, c.click_url, c.alt_text, c.label_text FROM ad_placements p LEFT JOIN ad_creatives c ON c.id=p.creative_id WHERE p.site_id=$1 AND p.enabled`, [site.id])).rows.filter((r) => active(r.method_id));
       const slot = (pos: string) => placements.filter((x) => x.position === pos).map((x) => adSlot(x, L, adCfg.find((r) => r.method_id === 'M01')?.adsense_client ?? null, x.image_uri ? x : null, nonce)).join('');
-      const base = (o: Partial<Parameters<typeof layout>[0]> & { title: string; body: string; canonical: string }) => layout({ siteName: site.name, origin, locale: L, locales, nonce, path: p, showConsent: placements.length > 0, offers, robots: indexable ? undefined : 'noindex,nofollow', ...o });
+      const base = (o: Partial<Parameters<typeof layout>[0]> & { title: string; body: string; canonical: string }) => layout({ siteName: site.name, origin, locale: L, locales, nonce, path: p, showConsent: placements.length > 0, offers, nav: isJobs ? jobsNav(L) : undefined, jobsUrl, hideSearch: isJobs, robots: indexable ? undefined : 'noindex,nofollow', ...o });
       const hrefLang = (rows: { locale: string; slug: string }[]) => rows.length > 1 ? [...rows.map((x) => ({ hreflang: x.locale, href: `${origin}/${x.locale}/${x.slug}` })), { hreflang: 'x-default', href: `${origin}/${rows.find((x) => x.locale === site.default_locale)?.locale ?? rows[0].locale}/${(rows.find((x) => x.locale === site.default_locale) ?? rows[0]).slug}` }] : undefined;
       const demoSite = (await sitePool.query(`SELECT bool_or(demo) d FROM public_articles WHERE site_id=$1`, [site.id])).rows[0]?.d === true;
       const card = (a: any, img?: any) => `<article class="card">${img ? `<a href="/${a.locale}/${a.slug}" tabindex="-1" aria-hidden="true"><img src="${esc(img.uri)}" alt="" width="${img.width ?? 1600}" height="${img.height ?? 900}" loading="lazy"></a>` : ''}<div class="pad"><span class="pill">${esc(catName(a.locale, a.category))}</span><h3><a href="/${a.locale}/${a.slug}">${esc(a.title)}</a></h3><p class="meta">${esc(a.summary)}</p><p class="meta">${esc(t(L, 'published'))} ${new Date(a.published_at).toISOString().slice(0, 10)}</p></div></article>`;
@@ -133,10 +142,10 @@ export function createSiteServer() {
           await sitePool.query('INSERT INTO b2b_leads(site_id,name,email,company,need,consent_given,consent_text,consent_version) VALUES ($1,$2,$3,$4,$5,true,$6,$7)', [site.id, (f.get('name') ?? '').slice(0, 120), email, (f.get('company') ?? '').slice(0, 120) || null, (f.get('need') ?? '').slice(0, 2000), 'I agree that my details may be shared with the approved partner I am connected to for this enquiry only.', 'consent-v1']);
           return done('Thank you — your enquiry has been recorded.');
         }
-        if (rest[0] === 'jobs' && rest[1] === 'submit') {
+        if ((rest[0] === 'jobs' && rest[1] === 'submit') || (isJobs && rest[0] === 'submit' && !rest[1])) {
           const apply = (f.get('apply_url') ?? '').trim();
           if (!EMAIL.test(email) || !/^https:\/\//.test(apply) || /(registration fee|security deposit|processing fee|pay to apply|training fee)/i.test(f.get('description') ?? '')) return bad('Listings must use an https apply link and must not charge applicants');
-          await sitePool.query('INSERT INTO job_submissions(site_id,employer_name,employer_domain,contact_email,title,location,apply_url,description) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [site.id, (f.get('employer') ?? '').slice(0, 120), (f.get('domain') ?? '').toLowerCase().slice(0, 120), email, (f.get('title') ?? '').slice(0, 160), (f.get('location') ?? '').slice(0, 120), apply.slice(0, 500), (f.get('description') ?? '').slice(0, 4000)]);
+          await sitePool.query('INSERT INTO job_submissions(site_id,employer_name,employer_domain,contact_email,title,location,apply_url,description,employment_type,remote,salary_text) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)', [(isJobs ? site.id : (jobsSite?.id ?? site.id)), (f.get('employer') ?? '').slice(0, 120), (f.get('domain') ?? '').toLowerCase().slice(0, 120), email, (f.get('title') ?? '').slice(0, 160), (f.get('location') ?? '').slice(0, 120), apply.slice(0, 500), (f.get('description') ?? '').slice(0, 4000), ['FULL_TIME','PART_TIME','CONTRACTOR','TEMPORARY','INTERN','OTHER'].includes(f.get('employment_type') ?? '') ? f.get('employment_type') : 'FULL_TIME', f.get('remote') !== '0', (f.get('salary') ?? '').slice(0, 120) || null]);
           return done('Submitted. Listings are published only after we verify the employer and the listing.');
         }
         return send(404, '<h1>Not found</h1>');
@@ -145,6 +154,26 @@ export function createSiteServer() {
       // ---------------------------------------------------------------- pages
       const formHead = () => `<input type="hidden" name="_t" value="${formToken()}"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>`;
       const contactForm = (action: string, extra = '', btn = t(L, 'send')) => `<form class="stack" method="post" action="${action}">${formHead()}<label for="n">${esc(t(L, 'name'))}</label><input id="n" name="name" type="text" required maxlength="120" autocomplete="name"><label for="e">${esc(t(L, 'email'))}</label><input id="e" name="email" type="email" required autocomplete="email"><label for="c">${esc(t(L, 'company'))}</label><input id="c" name="company" type="text" maxlength="120">${extra}<label for="m">${esc(t(L, 'message'))}</label><textarea id="m" name="message" required minlength="10" maxlength="4000"></textarea><p><button>${esc(btn)}</button></p></form>`;
+      if (isJobs) {
+        const jobCols = 'id, is_demo, employer_name, employer_domain, title, location, apply_url, description, employment_type, remote, salary_text, valid_through, published_at';
+        if (rest.length === 0) {
+          hit(p); const q = (url.searchParams.get('q') ?? '').trim().slice(0, 80), remoteOnly = url.searchParams.get('remote') === '1';
+          const rows = (await sitePool.query(`SELECT ${jobCols} FROM public_jobs WHERE site_id=$1 AND ($2 = '' OR title ILIKE '%' || $3 || '%' OR employer_name ILIKE '%' || $3 || '%') AND (NOT $4 OR remote) ORDER BY published_at DESC LIMIT 60`, [site.id, q, q.replace(/[%_\\]/g, '\\$&'), remoteOnly])).rows;
+          const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${origin}/${L}/` }];
+          return send(200, base({ title: `${remoteOnly ? 'Work from home jobs' : 'Verified jobs'} — ${site.name}`, description: 'Verified work-from-home and remote jobs in India. Free for job seekers; every listing is checked against the employer website.', canonical: `${origin}/${L}/`, robots: (q || remoteOnly) ? 'noindex,follow' : undefined, jsonLd: ld, demo: rows.some((r: any) => r.is_demo), body: jobsHome(rows, L, q, remoteOnly) }), {}, adsOn);
+        }
+        if (rest[0] === 'job' && rest[1] && rest.length === 2) {
+          const pre = jobIdPrefix(rest[1]); const j = pre ? (await sitePool.query(`SELECT ${jobCols} FROM public_jobs WHERE site_id=$1 AND id::text LIKE $2 || '%'`, [site.id, pre])).rows[0] : null;
+          if (!j) { res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<!doctype html><meta charset=utf-8><title>Listing not available</title><h1>This listing has expired or does not exist</h1><p><a href="/${L}/">See current jobs</a></p>`); }
+          if (rest[1] !== jobSlug(j)) return redirect(`/${L}/job/${jobSlug(j)}`, 301);
+          hit(p); return send(200, base({ title: `${j.title} at ${j.employer_name} — ${site.name}`, description: `${j.title} at ${j.employer_name}. ${j.remote ? 'Work from home.' : j.location}`.slice(0, 160), canonical: `${origin}/${L}/job/${jobSlug(j)}`, jsonLd: j.is_demo ? [] : [jobPostingLd(j, origin, L)], demo: j.is_demo, body: jobDetail(j, L) }), {}, adsOn);
+        }
+        if (rest[0] === 'submit' && !rest[1]) return send(200, base({ title: `Post a job — ${site.name}`, canonical: `${origin}${p}`, robots: 'noindex', body: `<h1>Post a job</h1><p class="notice">Free to post. Listings must not charge applicants anything. We check that the apply link is on your company's own domain and that the job is listed there before publishing.</p><form class="stack" method="post" action="/${L}/submit">${formHead()}<label for="employer">Company name</label><input id="employer" name="employer" type="text" required><label for="domain">Company website domain</label><input id="domain" name="domain" type="text" required placeholder="example.com"><label for="title">Job title</label><input id="title" name="title" type="text" required><label for="location">Location (city or “India — remote”)</label><input id="location" name="location" type="text" required><label for="remote">Work from home?</label><select id="remote" name="remote"><option value="1">Yes, remote</option><option value="0">No, on site</option></select><label for="employment_type">Type</label><select id="employment_type" name="employment_type"><option value="FULL_TIME">Full time</option><option value="PART_TIME">Part time</option><option value="CONTRACTOR">Contract</option><option value="INTERN">Internship</option><option value="TEMPORARY">Temporary</option></select><label for="salary">Pay (optional)</label><input id="salary" name="salary" type="text" placeholder="₹25,000–35,000 / month"><label for="apply_url">Apply link (https, on your domain)</label><input id="apply_url" name="apply_url" type="text" required><label for="email">Contact email</label><input id="email" name="email" type="email" required><label for="description">Description</label><textarea id="description" name="description" required></textarea><p><button>Submit for verification</button></p></form>` }));
+        if (rest[0] === 'job-safety' && !rest[1]) { hit(p); return send(200, base({ title: `Job safety — ${site.name}`, canonical: `${origin}${p}`, body: `<h1>How to spot a fake job</h1>${jobSafetyBody}` })); }
+        const legal = rest.length === 1 && (PAGE_TITLES as any)[rest[0]];
+        if (!legal) { res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<!doctype html><meta charset=utf-8><title>Not found</title><h1>404</h1><p><a href="/${L}/">Jobs</a></p>`); }
+      }
+      if (!isJobs && (rest[0] === 'jobs' || (rest[0] === 'category' && rest[1] === 'jobs')) && rest[1] !== 'submit' && jobsUrl) return redirect(jobsUrl, 301);
       if (rest.length === 0) {
         hit(`/${L}/`);
         const html = await listing('', [], t(L, 'latest'), `${origin}/${L}/`, '');
@@ -181,7 +210,7 @@ export function createSiteServer() {
         return send(200, base({ title: 'Membership', canonical: `${origin}${p}`, body: `<h1>${esc(plan.name)}</h1><p>₹${esc(plan.price_inr)} / ${esc(plan.interval)}</p><ul>${plan.entitlements.map((e: string) => `<li>${esc(e)}</li>`).join('')}</ul><p>${esc(plan.cancellation_terms)}</p><p class="notice">Payments are not enabled yet; join the waitlist and we will contact you.</p>${contactForm(`/${L}/membership/waitlist`, '', 'Join waitlist')}` }));
       }
       if (rest.length === 1 && (PAGE_TITLES as any)[rest[0]]) {
-        const slug = rest[0]; hit(p); const ctx = { siteName: site.name, publisher: site.publisher_identity ?? {}, origin };
+        const slug = rest[0]; hit(p); const ctx = { siteName: site.name, publisher: site.publisher_identity ?? {}, origin, kind: site.site_kind };
         let extra = '';
         if (slug === 'contact') extra = contactForm(`/${L}/contact`);
         if (slug === 'corrections') { const c = (await sitePool.query(`SELECT locale, slug, title, kind, note, created_at FROM public_corrections WHERE site_id=$1 ORDER BY created_at DESC LIMIT 100`, [site.id])).rows; extra = c.length ? `<ul>${c.map((x) => `<li><a href="/${x.locale}/${x.slug}">${esc(x.title)}</a> — ${esc(x.kind)} (${new Date(x.created_at).toISOString().slice(0, 10)}): ${esc(x.note)}</li>`).join('')}</ul>` : '<p>No corrections have been published.</p>'; }

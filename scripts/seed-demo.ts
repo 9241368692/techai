@@ -55,5 +55,19 @@ try {
   }
   await processOutbox(releaseHandlers(new InternalCms()));
 } finally { await setKillSwitch(true, ownerId, 'seeding finished: safe default restored'); }
+// Jobs site with clearly labelled DEMO listings (example.com employer; not real jobs). Real listings go through Verify + owner Publish.
+const jobs = await one(pool, `INSERT INTO sites(slug,name,paused,site_kind) VALUES ('workfromhomejobai','WorkFromHomeJobAI',false,'jobs') ON CONFLICT (slug) DO UPDATE SET paused=false RETURNING id`);
+const demoJobs: [string, string, boolean, string, string][] = [
+  ['[DEMO] Remote Data Annotator (Hindi)', 'PART_TIME', true, 'India — remote', '₹15,000–20,000 / month'],
+  ['[DEMO] Customer Support Executive — Work From Home', 'FULL_TIME', true, 'India — remote', '₹18,000–24,000 / month'],
+  ['[DEMO] Junior Content Writer (Tech)', 'CONTRACTOR', true, 'India — remote', 'Per article'],
+];
+for (const [title, et, remote, loc, pay] of demoJobs) {
+  const ex = await one(pool, `SELECT id FROM job_submissions WHERE site_id=$1 AND title=$2`, [jobs.id, title]); if (ex) continue;
+  const j = await one(pool, `INSERT INTO job_submissions(site_id,employer_name,employer_domain,contact_email,title,location,apply_url,description,employment_type,remote,salary_text,is_demo) VALUES ($1,'Example Company (demo)','example.com','jobs@example.com',$2,$3,'https://example.com/careers',$4,$5,$6,$7,true) RETURNING id`,
+    [jobs.id, title, loc, 'DEMO LISTING — not a real job. This shows how a verified listing looks on the jobs site.\n\nWhat you will do: sample responsibilities.\nWho can apply: sample requirements.\nYou will never be asked to pay anything to apply.', et, remote, pay]);
+  await pool.query(`UPDATE job_submissions SET status='verified', verified_by='seed-demo', verification=$2 WHERE id=$1`, [j.id, JSON.stringify({ demo: true, employer_domain_checked: true, apply_url_matches_domain: true, no_applicant_fee: true, listing_confirmed_at_source: true, detail: 'DEMO data: no real check was run' })]);
+  await pool.query(`UPDATE job_submissions SET status='published', published_by=$2 WHERE id=$1`, [j.id, ownerId]);
+}
 console.log('Demo seeded. Kill switch re-engaged (publishing of new content is off). Site paused=false so existing pages are served.');
 await pool.end();

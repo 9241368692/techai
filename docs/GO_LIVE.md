@@ -22,6 +22,9 @@ npm run migrate && node scripts/set-site.ts --name TechAI --domain techai.duckdn
 sudo cp deploy/pubos-*.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now pubos-site pubos-dashboard pubos-worker
 sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy       # HTTPS certificate is automatic
 ```
+   Jobs site on its own domain (create subdomain `workfromhomejobai` on DuckDNS too, pointed at the same VM):
+   `node scripts/set-site.ts --name WorkFromHomeJobAI --slug workfromhomejobai --domain workfromhomejobai.duckdns.org --kind jobs`
+   TechAI's "Jobs" menu then links to that domain automatically. Job listings go live only after Verify + your Publish in the dashboard (Jobs page), and expire after 30 days by default.
 4. Create your owner login (scan the TOTP QR in an authenticator app):
 `node -e "import('./src/core/auth.ts').then(async a=>console.log(await a.createOwner('you@example.com', process.argv[1])))" 'a-long-password'`
 5. Dashboard via SSH tunnel: `ssh -L 8082:127.0.0.1:8082 ubuntu@<vm-ip>` → http://localhost:8082. Set publisher identity, release the kill switch, un-pause the site.
