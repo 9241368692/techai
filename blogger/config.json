@@ -8,7 +8,7 @@
   },
 
   "techai": {
-    "blog_id": "",
+    "blog_id": "7700043877242319651",
     "weekly_capacity": 3,
     "feeds": [
       { "url": "https://blog.google/technology/ai/rss/", "purpose": "trends" },
@@ -17,7 +17,7 @@
   },
 
   "jobs": {
-    "blog_id": "",
+    "blog_id": "8500933692162577248",
     "feeds": []
   },
 
