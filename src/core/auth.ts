@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { pool, one, tx } from '../db.ts';
 import { config } from '../config.ts';
-import { hashPassword, verifyPassword, sha256, token, seal, open } from '../lib/crypto.ts';
+import { deriveKey, hashPassword, verifyPassword, sha256, token, seal, open } from '../lib/crypto.ts';
 import { newSecret, verifyTotp, otpauthUri } from '../lib/totp.ts';
 import { audit } from './audit.ts';
 
@@ -18,7 +18,7 @@ export async function login(email: string, password: string, code: string): Prom
   const u = await one(pool, 'SELECT * FROM users WHERE email=$1 AND role=$2', [email.toLowerCase(), 'owner']);
   const fail = async (why: string) => { await audit(pool, `anon:${email.slice(0, 64)}`, 'login.failed', { why }); return { error: 'invalid credentials' }; };
   if (!u) { verifyPassword(password, 'scrypt$00$00'); return fail('no_user'); }
-  if (u.locked_until && new Date(u.locked_until) > new Date()) return { error: 'account temporarily locked' };
+  if (u.locked_until && new Date(u.locked_until) > new Date()) { verifyPassword(password, u.pw_hash); await audit(pool, `anon:${email.slice(0, 64)}`, 'login.failed', { why: 'locked' }); return { error: 'invalid credentials' }; }   // same answer as any failure: no account enumeration
   const bump = async () => {
     const n = u.failed_attempts + 1;
     await pool.query('UPDATE users SET failed_attempts=$2, locked_until=$3 WHERE id=$1', [u.id, n >= config.maxLoginAttempts ? 0 : n, n >= config.maxLoginAttempts ? new Date(Date.now() + config.lockMinutes * 60e3) : null]);
@@ -45,7 +45,7 @@ export async function sessionPrincipal(t: string | undefined): Promise<Principal
 }
 
 // ---- agent service tokens (role-scoped, short-lived, HMAC with a key derived from the master key)
-const svcKey = () => sha256(open(seal('svc')) + config.masterKeyFile + (process.env.PUBOS_SERVICE_SECRET ?? 'dev-only'));
+const svcKey = () => deriveKey('service-token');   // from master key bytes: unforgeable without the key file
 export function signServiceToken(agentId: string, ttlSec = 900) {
   const exp = Math.floor(Date.now() / 1000) + ttlSec, body = `${agentId}.${exp}`;
   return `${body}.${createHmac('sha256', svcKey()).update(body).digest('hex')}`;

@@ -17,7 +17,7 @@ import { jobsHome, jobDetail, jobPostingLd, jobSlug, jobIdPrefix, jobsNav, jobSa
 const FORM_SECRET = process.env.PUBOS_FORM_SECRET ?? randomBytes(24).toString('hex');
 const BOT = /(bot|crawl|spider|slurp|curl|wget|python-requests|headless|lighthouse|monitor|uptime|preview)/i;
 const buckets = new Map<string, { n: number; t: number }>();
-const limited = (k: string, max = 8, win = 60000) => { const now = Date.now(), b = buckets.get(k); if (!b || now - b.t > win) { buckets.set(k, { n: 1, t: now }); return false; } return ++b.n > max; };
+const limited = (k: string, max = 8, win = 60000) => { const now = Date.now(); if (buckets.size > 50000) for (const [kk, v] of buckets) if (now - v.t > win) buckets.delete(kk); const b = buckets.get(k); if (!b || now - b.t > win) { buckets.set(k, { n: 1, t: now }); return false; } return ++b.n > max; };
 const formToken = () => { const ts = Date.now().toString(36); return `${ts}.${createHmac('sha256', FORM_SECRET).update(ts).digest('hex').slice(0, 24)}`; };
 const formOk = (tok: string) => { const [ts, sig] = (tok ?? '').split('.'); if (!ts || !sig) return false; const want = createHmac('sha256', FORM_SECRET).update(ts).digest('hex').slice(0, 24); const age = Date.now() - parseInt(ts, 36); return age > 1500 && age < 2 * 3600e3 && sig.length === want.length && timingSafeEqual(Buffer.from(sig), Buffer.from(want)); };
 
@@ -29,7 +29,7 @@ async function resolveSite(host: string): Promise<Site | null> {
   const all = await sites(), h = host.split(':')[0].toLowerCase();
   return all.find((s) => s.domain && s.domain.toLowerCase() === h) ?? all.find((s) => s.slug === process.env.PUBOS_SITE_SLUG) ?? all[0] ?? null;
 }
-const body = (req: http.IncomingMessage, max = 20000) => new Promise<URLSearchParams>((res, rej) => { let n = 0; const c: Buffer[] = []; req.on('data', (d) => { n += d.length; if (n > max) { rej(new Error('too large')); req.destroy(); } else c.push(d); }); req.on('end', () => res(new URLSearchParams(Buffer.concat(c).toString('utf8')))); req.on('error', rej); });
+const body = (req: http.IncomingMessage, max = 20000) => new Promise<URLSearchParams>((res, rej) => { let n = 0; const c: Buffer[] = []; req.on('data', (d) => { n += d.length; if (n > max) { rej(new Error('too large')); req.removeAllListeners('data'); req.resume(); } else c.push(d); }); req.on('end', () => res(new URLSearchParams(Buffer.concat(c).toString('utf8')))); req.on('error', rej); });
 const ip = (req: http.IncomingMessage) => (process.env.PUBOS_TRUST_PROXY === '1' ? String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() : '') || req.socket.remoteAddress || '?';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -43,7 +43,8 @@ export function createSiteServer() {
     };
     const redirect = (to: string, code = 302) => { res.writeHead(code, { location: to }); res.end(); };
     try {
-      const url = new URL(req.url ?? '/', 'http://x'); const p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
+      const url = new URL(req.url ?? '/', 'http://x'); let p: string; try { p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/'; } catch { res.writeHead(400, { 'content-type': 'text/plain' }); return res.end('Bad request'); }
+      if (p.includes('\0') || p.length > 300) { res.writeHead(400, { 'content-type': 'text/plain' }); return res.end('Bad request'); }
       if (p === '/healthz') { await sitePool.query('SELECT 1'); res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}'); }
       if (p === '/assets/site.css') { res.writeHead(200, { 'content-type': 'text/css; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' }); return res.end(CSS); }
       if (p === '/assets/site.js') { res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' }); return res.end(JS); }
@@ -115,7 +116,7 @@ export function createSiteServer() {
       // ---------------------------------------------------------------- POST forms
       if (req.method === 'POST') {
         if (limited(`${ip(req)}:post`)) return send(429, '<h1>Too many requests</h1>');
-        let f: URLSearchParams; try { f = await body(req); } catch { return send(413, '<h1>Too large</h1>'); }
+        let f: URLSearchParams; try { f = await body(req); } catch { res.writeHead(413, { 'content-type': 'text/plain', connection: 'close' }); return res.end('Too large'); }
         if (f.get('website')) return send(200, base({ title: 'Thanks', canonical: `${origin}${p}`, body: '<h1>Thanks</h1>' }));    // honeypot: silently accept
         if (!formOk(f.get('_t') ?? '')) return send(400, base({ title: 'Form expired', canonical: `${origin}${p}`, body: '<h1>Form expired</h1><p>Please go back, reload the page and try again.</p>' }));
         const done = (msg: string) => send(200, base({ title: msg, canonical: `${origin}${p}`, body: `<h1>${esc(msg)}</h1><p><a href="/${L}/">${esc(t(L, 'home'))}</a></p>` }));

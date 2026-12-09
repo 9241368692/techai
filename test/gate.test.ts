@@ -98,3 +98,11 @@ test('publish: duplicate queue messages and CMS ambiguity never create duplicate
   const pub = await m.db.one(m.db.pool, `SELECT count(*)::int n FROM public_articles WHERE revision_id=$1`, [revisionId]);
   assert.equal(pub.n, 1);
 });
+
+test('padding: an article that repeats its own sentences cannot reach 95 (QC self-repetition check)', async () => {
+  const m = await M(); const s = 'Small teams should run a short pilot with a clear success measure before adopting any tool.';
+  const body = `<h2>One</h2><p>${Array(30).fill(s).join(' ')}</p><h2>Two</h2><p>${Array(30).fill(s).join(' ')}</p><h2>Three</h2><p>${Array(30).fill(s).join(' ')}</p>`;
+  const d = await draft(siteId, { title: 'Padded Articles Must Not Pass Editorial Review', bodyHtml: body });
+  await m.fc.verifyClaims(d.revisionId); const q = await m.qc.auditRevision(d.revisionId);
+  assert.ok(q.score < 95, `score ${q.score}`); assert.ok(q.warnings.some((w: string) => /repeated sentences/.test(w)));
+});

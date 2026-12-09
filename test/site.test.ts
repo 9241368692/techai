@@ -80,3 +80,11 @@ test('site DB role cannot read private tables or write revenue', async () => {
   for (const t of ['users', 'sessions', 'vault_secrets', 'revenue_entries', 'reviews', 'revisions']) await assert.rejects(sitePool.query(`SELECT 1 FROM ${t} LIMIT 1`), /permission denied/);
   await assert.rejects(sitePool.query(`UPDATE sites SET paused=false`), /permission denied/);
 });
+test('malformed URLs, NUL bytes and oversized bodies get 4xx, never 500', async () => {
+  assert.equal((await get('/en/%E0%A4%A')).status, 400); assert.equal((await get('/en/%00')).status, 400);
+  const r = await fetch(base + '/en/contact', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'a='.padEnd(300000, 'x') }); assert.equal(r.status, 413);
+});
+test('service tokens and backups are keyed from the master key bytes, not from defaults', async () => {
+  const { deriveKey } = await import('../src/lib/crypto.ts'); const a = deriveKey('service-token'), b = deriveKey('backup');
+  assert.equal(a.length, 32); assert.notDeepEqual(a, b);
+});

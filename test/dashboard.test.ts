@@ -73,3 +73,13 @@ test('service API: agent token scoped by permission; B05 cannot publish; owner p
 test('security headers: CSP locks down, no framing, no caching', async () => {
   const r = await fetch(base + '/login'); assert.match(r.headers.get('content-security-policy')!, /default-src 'none'/); assert.equal(r.headers.get('x-frame-options'), 'DENY'); assert.equal(r.headers.get('cache-control'), 'no-store');
 });
+test('a locked account answers exactly like a wrong password (no enumeration)', async () => {
+  const { db } = await M(); await db.pool.query(`UPDATE users SET locked_until=now() + interval '10 minutes'`);
+  const r = await post('/login', { email: 'founder@example.com', password: 'correct horse battery staple', code: '000000' }, false);
+  assert.equal(r.status, 401); const t = await r.text(); assert.match(t, /invalid credentials/); assert.doesNotMatch(t, /locked/);
+  await db.pool.query(`UPDATE users SET locked_until=NULL, failed_attempts=0`);
+});
+test('API: malformed JSON is a 400, not a crash', async () => {
+  const { auth } = await M(); const r = await fetch(base + '/api/tasks', { method: 'POST', headers: { authorization: `Bearer ${auth.signServiceToken('B01')}`, 'content-type': 'application/json' }, body: '{not json' });
+  assert.equal(r.status, 400);
+});

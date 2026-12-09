@@ -26,6 +26,7 @@ const statusCls = (s: string) => (['published', 'active', 'approved', 'approve']
 async function mainSite() { return one(pool, 'SELECT * FROM sites ORDER BY created_at LIMIT 1'); }
 const fmt = (n: unknown) => Number(n ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+const loginTries = new Map<string, { n: number; t: number }>();   // per-IP throttle in front of the per-account lockout
 export function createDashboardServer() {
   return http.createServer(async (req, res) => {
     const send = (code: number, html: string, h: Record<string, string | string[]> = {}) => { res.writeHead(code, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", ...h }); res.end(html); };
@@ -39,7 +40,7 @@ export function createDashboardServer() {
         if (!sp) return json(401, { error: 'unauthorized' });
         if (sp.kind === 'owner' && req.method !== 'GET' && req.headers['x-csrf'] !== sp.csrf) return json(403, { error: 'csrf' });
         const site = await mainSite(); const m = path.split('/').filter(Boolean);
-        const body = req.method === 'POST' ? JSON.parse((await readBody(req, 200_000)).toString() || '{}') : {};
+        let body: any = {}; if (req.method === 'POST') { try { body = JSON.parse((await readBody(req, 200_000)).toString() || '{}'); } catch { return json(400, { error: 'invalid JSON' }); } }
         try {
           if (m[1] === 'budget' && req.method === 'GET') { if (!can(sp, 'budget.read')) return json(403, { error: 'forbidden' }); return json(200, await budgetSnapshot()); }
           if (m[1] === 'metrics' && req.method === 'GET') { if (!can(sp, 'metrics.read')) return json(403, { error: 'forbidden' }); return json(200, { revenue: await mon.revenueSummary(site.id, { demo: false }), readiness: await mon.readiness(site.id) }); }
@@ -60,6 +61,9 @@ export function createDashboardServer() {
       // ------------------------------------------------------------------ login
       if (path === '/login') {
         if (req.method === 'GET') return send(200, page(null, 'Sign in', `<form method="post" action="/login" class="card"><p><label>Email<br><input name="email" type="email" required autocomplete="username"></label></p><p><label>Password<br><input name="password" type="password" required autocomplete="current-password"></label></p><p><label>Authenticator code<br><input name="code" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code"></label></p><button>Sign in</button></form>`));
+        const ipk = req.socket.remoteAddress ?? '?'; const now = Date.now(); const lt = loginTries.get(ipk);
+        if (lt && now - lt.t < 15 * 60e3 && lt.n >= 20) return send(429, page(null, 'Sign in', '<p>Too many attempts from this network. Try again later.</p>', 'too many attempts', true));
+        loginTries.set(ipk, lt && now - lt.t < 15 * 60e3 ? { n: lt.n + 1, t: lt.t } : { n: 1, t: now });
         const f = new URLSearchParams((await readBody(req, 5000)).toString());
         const r = await login(f.get('email') ?? '', f.get('password') ?? '', f.get('code') ?? '');
         if ('error' in r) return send(401, page(null, 'Sign in', `<p><a href="/login">Try again</a></p>`, r.error, true));

@@ -1,4 +1,4 @@
-import { createHash, randomBytes, scryptSync, timingSafeEqual, createCipheriv, createDecipheriv, createHmac } from 'node:crypto';
+import { hkdfSync, createHash, randomBytes, scryptSync, timingSafeEqual, createCipheriv, createDecipheriv, createHmac } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { config } from '../config.ts';
@@ -29,6 +29,8 @@ function masterKey(): Buffer {
   }
   return Buffer.from(readFileSync(f, 'utf8').trim(), 'hex');
 }
+/** Purpose-bound subkey derived from the master key BYTES (HKDF-SHA256). Never from paths, constants or defaults. */
+export function deriveKey(purpose: string): Buffer { return Buffer.from(hkdfSync('sha256', masterKey(), Buffer.alloc(0), `pubos:${purpose}:v2`, 32)); }
 export function seal(plain: string): string {
   const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', masterKey(), iv);
   const ct = Buffer.concat([c.update(plain, 'utf8'), c.final()]);

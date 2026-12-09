@@ -48,6 +48,10 @@ export async function runQc(q: Q, revisionId: string): Promise<QcResult> {
     if (w.length < minW) sub.originality -= w.length < minW / 2 ? 12 : 6;
     const h2 = (html.match(/<h2[ >]/g) ?? []).length;
     if (h2 < (rev.kind === 'job' ? 1 : 3)) sub.originality -= 5;
+    // Padding check: an article that repeats its own sentences is filler, whatever its length (scaled low-value content risk).
+    ran.push('self_repetition');
+    const sents = text.split(/(?<=[.!?।])\s+/).map((x) => words(x).join(' ')).filter((x) => x.split(' ').length >= 6);
+    if (sents.length >= 10) { const uniq = new Set(sents).size / sents.length; if (uniq < 0.85) { sub.originality -= uniq < 0.6 ? 20 : 10; warn.push(`repeated sentences: only ${(uniq * 100).toFixed(0)}% unique`); } }
   }
   ran.push('plagiarism_shingle_overlap');
   const srcText = claims.flatMap((c: any) => c.sources).map((s: any) => s.excerpt ?? '').join(' ');
