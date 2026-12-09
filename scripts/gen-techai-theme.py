@@ -52,6 +52,12 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | AI models explained simply<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[{css}]]></b:skin>
+<script>//<![CDATA[
+(function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
+try{{set(localStorage.getItem(K));}}catch(e){{}}
+document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
+//]]></script>
+
 </head>
 <body>
 <header class='top'><div class='wrap'>
@@ -61,7 +67,7 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 </b:widget>
 </b:section>
 <ul class='menu'>{menu(True)}</ul>
-<form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search TechAI' name='q' placeholder='Search models…' type='search'/></form>
+<form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search TechAI' name='q' placeholder='Search models…' type='search'/></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button>
 </div></header>
 <b:if cond='data:view.isHomepage'>
 <section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' expr:href='data:blog.homepageUrl + &quot;search/label/Model%20Guides&quot;'>Browse model guides</a><a class='btn ghost' expr:href='data:blog.homepageUrl + &quot;search/label/New%20Releases&quot;'>What&#8217;s new</a></div></div>{MAP}</div></section>
@@ -131,9 +137,13 @@ pv = f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='
 <title>TechAI theme preview</title>
 <meta name="claude:search" content="A preview of the TechAI blog's homepage design: a dark hero with a map of AI model families, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'>
-<style>{css}.note{{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}}</style></head><body>
+<style>{css}.note{{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}}</style><script>
+(function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
+try{{set(localStorage.getItem(K));}}catch(e){{}}
+document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
+</script></head><body>
 <div class='note'>Preview of the TechAI homepage. Article cards below are samples.</div>
-<header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search models…' type='search'></form></div></header>
+<header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search models…' type='search'></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button></div></header>
 <section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' href='#'>Browse model guides</a><a class='btn ghost' href='#'>What&#8217;s new</a></div></div>{MAP}</div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>{cards}</div></div></section>
