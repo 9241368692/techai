@@ -100,3 +100,18 @@ test('tenant isolation: an article of site A never renders on site B; site role 
   await assert.rejects(sitePool.query(`SELECT * FROM expert_reviews`), /permission denied/);
   srv.close();
 });
+test('A09: with public_hide_demo on, demo articles and demo jobs vanish from every public view', async () => {
+  const m = await M(); const { sitePool } = m.db;
+  const d = await draft(siteId, { title: 'Demo Content Must Never Be Public In Production', demo: true }); await m.fc.verifyClaims(d.revisionId);
+  const q = await m.qc.auditRevision(d.revisionId); await m.rel.requestRelease(d.revisionId, q.reviewId, 'B01'); await m.ob.processOutbox(m.rel.releaseHandlers(new m.cms.InternalCms()));
+  const before = (await sitePool.query(`SELECT count(*)::int n FROM public_articles WHERE demo`)).rows[0].n; assert.ok(before >= 1);
+  await m.db.pool.query(`UPDATE app_state SET value='{"hide": true}' WHERE key='public_hide_demo'`);
+  assert.equal((await sitePool.query(`SELECT count(*)::int n FROM public_articles WHERE demo`)).rows[0].n, 0);
+  await m.db.pool.query(`UPDATE app_state SET value='{"hide": false}' WHERE key='public_hide_demo'`);
+});
+test('Caddy TLS ask: only known, unpaused site hosts get certificates; only local callers may ask', async () => {
+  const m = await M(); const srv = m.app.createSiteServer().listen(0); const base = `http://127.0.0.1:${(srv.address() as AddressInfo).port}`; m.app.resetSiteCache();
+  assert.equal((await fetch(`${base}/_tls_ask?domain=clouddesk.techai.example.test`)).status, 200);
+  assert.equal((await fetch(`${base}/_tls_ask?domain=attacker.example`)).status, 404);
+  srv.close();
+});

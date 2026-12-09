@@ -46,6 +46,11 @@ export function createSiteServer() {
     try {
       const url = new URL(req.url ?? '/', 'http://x'); let p: string; try { p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/'; } catch { res.writeHead(400, { 'content-type': 'text/plain' }); return res.end('Bad request'); }
       if (p.includes('\0') || p.length > 300) { res.writeHead(400, { 'content-type': 'text/plain' }); return res.end('Bad request'); }
+      if (p === '/_tls_ask') {     // Caddy on-demand TLS: certificates only for hosts of real, non-paused sites; localhost callers only
+        const ra = req.socket.remoteAddress ?? ''; if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ra)) { res.writeHead(403); return res.end(); }
+        const d = (url.searchParams.get('domain') ?? '').toLowerCase(); const ok = /^[a-z0-9.-]+$/.test(d) && (await sitePool.query('SELECT 1 FROM sites WHERE domain=$1 AND NOT paused', [d])).rows.length > 0;
+        res.writeHead(ok ? 200 : 404); return res.end();
+      }
       if (p === '/healthz') { await sitePool.query('SELECT 1'); res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"ok":true}'); }
       if (p === '/assets/site.css') { res.writeHead(200, { 'content-type': 'text/css; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' }); return res.end(CSS); }
       if (p === '/assets/site.js') { res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' }); return res.end(JS); }
