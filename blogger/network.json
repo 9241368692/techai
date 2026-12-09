@@ -12,8 +12,8 @@
     },
     {
       "key": "cyber",
-      "name": "Cybersecurity",
-      "topic": "online safety, data breaches, scams and practical security tools",
+      "name": "Safe Online India",
+      "topic": "plain-language online safety for India: scams, passwords, UPI and phone safety, checked against official sources",
       "blog_id": "6152081954766377735",
       "url": "https://cybersecuritykios.blogspot.com/",
       "color": "#8a1c1c",
@@ -21,8 +21,8 @@
     },
     {
       "key": "cloud",
-      "name": "Cloud & Hosting",
-      "topic": "cloud computing, VPS and web hosting, explained step by step",
+      "name": "Host Smart India",
+      "topic": "step-by-step web hosting, VPS, domain and cloud guides for small sites in India",
       "blog_id": "2938823786125073666",
       "url": "https://cloud-hosting-ai.blogspot.com/",
       "color": "#00668a",
@@ -70,7 +70,9 @@
     "jobs",
     "ecommerce",
     "education",
-    "marketing"
+    "marketing",
+    "cyber",
+    "cloud"
   ],
   "_active_note": "Only blogs listed in \"active\" get pages/posts published. techai and jobs are in progress (2026-12-09)."
 }

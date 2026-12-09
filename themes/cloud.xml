@@ -1,129 +1,209 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
-<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/><b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
-<b:skin><![CDATA[
-:root{--bg:#fff;--fg:#14181f;--muted:#4a5568;--line:#d9dee7;--brand:#00668a;--brand-fg:#fff;--soft:#f3f6fb;--focus:#d97706}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--fg:#e8ecf3;--muted:#a3adbd;--line:#2a3140;--soft:#161b24}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:clamp(1rem,.95rem + .25vw,1.1rem)/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;color:var(--fg);background:var(--bg)}
-a{color:var(--brand);text-underline-offset:.18em}
-@media(prefers-color-scheme:dark){a{color:#8fb8ff}}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
-header.site{border-bottom:3px solid var(--brand);background:var(--bg)}
-.bar{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;justify-content:space-between;padding:.8rem 0}
-.brand{font-weight:800;font-size:1.35rem;color:var(--fg);text-decoration:none}.brand span{color:var(--brand)}
-.tagline{color:var(--muted);font-size:.9rem;margin:0}
-form.search{display:flex;gap:.4rem}form.search input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.45rem .7rem;min-height:42px;width:12rem}
-button,.btn{font:inherit;background:var(--brand);color:var(--brand-fg);border:0;border-radius:.4rem;padding:.5rem 1rem;min-height:42px;cursor:pointer;text-decoration:none;display:inline-block}
-nav.net ul,footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin:0;padding:0 0 .6rem}
-nav.net a{display:inline-block;padding:.35rem .2rem;font-size:.95rem;text-decoration:none;color:var(--muted)}nav.net a.here{color:var(--brand);font-weight:700;border-bottom:2px solid var(--brand)}
-main{padding:1.5rem 0 3rem;min-height:60vh}
-h1{font-size:clamp(1.6rem,1.3rem + 1.6vw,2.4rem);line-height:1.2;margin:.2rem 0 .8rem}
-h2{font-size:clamp(1.25rem,1.1rem + .8vw,1.6rem);line-height:1.3;margin:2rem 0 .6rem}
-.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
-.card{border:1px solid var(--line);border-radius:.6rem;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
-.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.card .pad{padding:.9rem 1rem 1.1rem}.card h2{margin:.3rem 0 .4rem;font-size:1.15rem;line-height:1.35}.card h2 a{color:var(--fg);text-decoration:none}.card h2 a:hover{color:var(--brand)}
-.card p{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
-.meta{color:var(--muted);font-size:.9rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .65rem;font-size:.8rem;color:var(--muted);text-decoration:none;margin:0 .3rem .3rem 0}
-
-.hero{background:var(--brand);color:#fff;border-radius:.8rem;padding:clamp(1.4rem,4vw,2.6rem);margin:0 0 1.5rem}
-.hero h1{color:#fff;font-size:clamp(1.9rem,1.4rem + 2.4vw,3rem);margin:0 0 .6rem;letter-spacing:-.02em}
-.hero p{max-width:44rem;margin:0 0 1.1rem;opacity:.95}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem}.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.2rem .75rem;font-size:.88rem}
-.secs{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:0 0 2rem}
-.sec-card{display:block;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;text-decoration:none;color:var(--fg);background:var(--bg)}
-.sec-card:hover{border-color:var(--brand)}.sec-card b{display:block;color:var(--brand);font-size:1.05rem}.sec-card span{color:var(--muted);font-size:.92rem}
-h2.sec{font-size:1.4rem;margin:0 0 1rem}.empty{background:var(--soft);border:1px dashed var(--line);border-radius:.6rem;padding:1rem 1.1rem;color:var(--muted)}
-.intro{background:var(--soft);border-left:4px solid var(--brand);padding:.9rem 1.1rem;border-radius:.3rem;margin:0 0 1.5rem}
-article.post{max-width:44rem;margin:0 auto}article.post img{max-width:100%;height:auto}
-article.post p,article.post li{max-width:70ch}
-article.post table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}article.post td,article.post th{border:1px solid var(--line);padding:.4rem .6rem}
-.crumbs{font-size:.9rem;color:var(--muted)}.crumbs a{color:inherit}
-.pager{display:flex;justify-content:space-between;margin:2rem 0 0}
-.related{margin:2.5rem 0 0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--soft)}.related h2{margin:0 0 .5rem;font-size:1.1rem}
-footer.site{border-top:1px solid var(--line);background:var(--soft);padding:1.5rem 0;color:var(--muted);font-size:.92rem}
-footer h3{font-size:1rem;color:var(--fg);margin:1rem 0 .4rem}
-.ContactForm{max-width:30rem}.contact-form-name,.contact-form-email,.contact-form-email-message{width:100%;font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);margin:.2rem 0 .6rem}
-.contact-form-button-submit{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+<meta content='max-image-preview:large' name='robots'/>
+<meta content='##0369a1' name='theme-color'/>
+<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://cloud-hosting-ai.blogspot.com/#website","url":"https://cloud-hosting-ai.blogspot.com/","name":"Host Smart India","description":"Step-by-step web hosting, VPS, domain and cloud guides for small sites in India, checked on provider pages.","inLanguage":"en-IN","potentialAction":{"@type":"SearchAction","target":"https://cloud-hosting-ai.blogspot.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script></b:if>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Web hosting and cloud guides for India<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[:root{--bg:#ffffff;--ink:#0b1020;--mut:#4a5368;--line:#dde3f0;--zone:#eff8ff;--co:#0369a1;--co2:#075985;--deep:#0b1020;--mint:#f59e0b;--hbg:#eff8ff;--hink:#0b1020;--hmut:#46506a;--hacc:#0369a1;--ring:#d7ecfb;--ring2:#e3f1fc;--spoke:#bae6fd;--mapl:#2f3a58;--ghost:#bae6fd}
+html[data-theme=dark]{color-scheme:dark;--bg:#0a0d18;--ink:#e7ebf7;--mut:#9aa4bd;--line:#232c47;--zone:#111933;--co:#7dd3fc;--co2:#bae6fd;--hbg:#0b1020;--hink:#ffffff;--hmut:#c9d2ea;--hacc:#bae6fd;--ring:#26315a;--ring2:#1c2547;--spoke:#3a4a85;--mapl:#c9d2ea;--ghost:rgba(255,255,255,.35)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+a{color:var(--co)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.1rem}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}.brand em{font-style:normal;color:var(--co)}
+.menu{display:flex;gap:.2rem 1rem;flex-wrap:wrap;margin:0 0 0 auto;padding:0;list-style:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:500;font-size:.95rem}.menu a:hover{color:var(--co)}
+form.search{display:flex}form.search input{font:inherit;font-size:.95rem;color:inherit;background:var(--zone);border:1px solid transparent;border-radius:999px;padding:.45rem 1rem;min-height:40px;width:11rem}
+form.search input:focus{border-color:var(--co);background:var(--bg)}
+.menu li{flex:none}
+@media(max-width:760px){.menu{order:3;width:100%;margin:0 0 .2rem;overflow-x:auto;flex-wrap:nowrap;gap:1.1rem;scrollbar-width:none}.menu a{white-space:nowrap;min-height:40px}form.search{margin-left:auto}form.search input{width:8.5rem}}
+/* hero */
+.hero{background:var(--hbg);color:var(--hink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,4rem);padding-bottom:clamp(2rem,5vw,4rem)}
+.hero h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem);line-height:1.05;margin:0 0 .9rem;text-wrap:balance}
+.hero h1 span{color:var(--hacc)}
+.hero p{font-size:1.08rem;color:var(--hmut);margin:0 0 1.4rem;max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:.55rem;font-weight:600;text-decoration:none;background:var(--co);color:#fff}
+.btn.ghost{background:transparent;color:var(--hink);border:1px solid var(--ghost)}
+.map{width:100%;height:auto;display:block}.map .ring{fill:none;stroke:var(--ring);stroke-dasharray:3 6}.map .ring2{fill:none;stroke:var(--ring2)}.map .spokes{stroke:var(--spoke);stroke-width:1.2}.map .nl{fill:var(--mapl)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{max-width:420px;margin:0 auto}}
+/* sections */
+.band{padding:clamp(2rem,4vw,3.2rem) 0}.band.zone{background:var(--zone)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 1.2rem;flex-wrap:wrap}
+.head h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);margin:0}.head a{font-weight:600;text-decoration:none}
+.secs{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.secs{grid-template-columns:minmax(0,1fr)}}
+.sec{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.sec:hover{border-color:var(--co);transform:translateY(-2px)}
+.sec i{flex:none;width:42px;height:42px;border-radius:.6rem;background:var(--zone);display:grid;place-items:center;font-style:normal;color:var(--co);font:700 1.05rem "Space Grotesk",sans-serif}
+.band.zone .sec i{background:var(--zone);box-shadow:inset 0 0 0 1px var(--line)}
+.sec b{display:block;font-size:1.05rem}.sec span{color:var(--mut);font-size:.93rem}
+/* models strip */
+.fams{display:flex;flex-wrap:wrap;gap:.55rem}
+.fam{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem .35rem .45rem;background:var(--bg);font-weight:500;font-size:.95rem}
+.fam b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 .75rem "Space Grotesk",sans-serif}
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg)}
+.card .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--co),var(--deep));display:block;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb span{position:absolute;left:1rem;bottom:.8rem;color:#fff;font:700 1.1rem "Space Grotesk",sans-serif;opacity:.9}
+.card .pad{padding:.95rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem}
+.card .lab{font-size:.78rem;font-weight:600;color:var(--co);text-decoration:none;text-transform:none}
+.card h3{font-size:1.12rem;line-height:1.35;margin:0}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{color:var(--co)}
+.card p{margin:0;color:var(--mut);font-size:.94rem}.card time{color:var(--mut);font-size:.85rem}
+.empty{border:1px dashed var(--line);border-radius:.8rem;padding:1.2rem 1.3rem;color:var(--mut);background:var(--bg)}
+.pager{display:flex;justify-content:space-between;margin:1.6rem 0 0}.pager a{font-weight:600}
+/* article */
+.post{max-width:46rem;margin:0 auto;padding:2rem 0 3rem}
+.crumbs{font-size:.9rem;color:var(--mut)}.crumbs a{color:inherit}
+.post h1{font-size:clamp(1.8rem,1.4rem + 1.8vw,2.6rem);line-height:1.15;margin:.3rem 0 .6rem;text-wrap:balance}
+.post .meta{color:var(--mut);font-size:.92rem;margin:0 0 1.4rem}.post .meta a{font-weight:600;text-decoration:none}
+.post-body h2{font-size:1.5rem;margin:2rem 0 .6rem}.post-body h3{font-size:1.2rem;margin:1.5rem 0 .4rem}
+.post-body img{max-width:100%;height:auto;border-radius:.6rem}
+.post-body table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}.post-body td,.post-body th{border:1px solid var(--line);padding:.45rem .65rem;text-align:left}
+.post-body blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:4px solid var(--co);background:var(--zone);border-radius:0 .4rem .4rem 0}
+.related{margin:2.6rem 0 0;padding:1.1rem 1.2rem;border-radius:.8rem;background:var(--zone)}.related h2{font-size:1.1rem;margin:0 0 .5rem}
+/* footer */
+.foot{background:var(--deep);color:#aab4cf;padding:2.4rem 0 1.6rem;font-size:.93rem}
+.foot .cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:1.6rem}
+@media(max-width:700px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
+.foot h3{color:#fff;font-size:1rem;margin:0 0 .6rem}.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:.3rem 0}.foot a{color:#dbe2f5;text-decoration:none}.foot a:hover{text-decoration:underline}
+.foot .brand{color:#fff}.foot small{display:block;margin-top:1.6rem;border-top:1px solid #222b47;padding-top:1rem}
+.ContactForm input,.ContactForm textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid #2a3456;border-radius:.45rem;background:#121933;color:#fff;margin:.2rem 0 .6rem}
+.ContactForm .contact-form-button-submit{font:inherit;background:var(--co);color:#fff;border:0;border-radius:.45rem;padding:.55rem 1.1rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* light/dark switch */
+.mode{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer;padding:0}
+.mode svg{width:20px;height:20px}.mode .sun{display:none}html[data-theme=dark] .mode .sun{display:block}html[data-theme=dark] .mode .moon{display:none}
+.mode:hover{border-color:var(--co)}
+
+/* contact: compact button that opens a small form */
+.foot .ContactForm{max-width:360px}
+.foot .ContactForm h3{display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;background:var(--co);color:#fff;padding:.5rem 1.05rem;border-radius:2rem;font-size:.92rem;margin:0;line-height:1.2;user-select:none}
+.foot .ContactForm h3:before{content:"\2709"}.foot .ContactForm h3:after{content:"\25BE";font-size:.8rem}
+.foot .ContactForm.open h3:after{content:"\25B4"}
+.foot .ContactForm .widget-content{display:none;margin-top:.7rem}.foot .ContactForm.open .widget-content{display:block}
+.foot .ContactForm input,.foot .ContactForm textarea{padding:.4rem .6rem;font-size:.9rem;margin:.1rem 0 .4rem;max-width:100%}
+.foot .ContactForm textarea{height:4.2rem;min-height:0;resize:vertical}
+.foot .ContactForm .contact-form-button-submit{padding:.4rem 1rem;font-size:.9rem;width:auto}
+.foot .ContactForm p{margin:.2rem 0}
+.foot .ContactForm.open>*:not(h3){display:block!important}.foot .ContactForm.open .widget-content{display:block!important}
+.foot .ContactForm{max-width:320px;margin:.9rem 0 0}
+.foot .ContactForm.open .widget-content{background:#121933;border:1px solid #2a3456;border-radius:.7rem;padding:.7rem .8rem;margin-top:.6rem}
+.foot .ContactForm label,.foot .ContactForm .contact-form-name,.foot .ContactForm .contact-form-email,.foot .ContactForm .contact-form-email-message{font-size:.85rem}
+.foot .ContactForm form{margin:0}.foot .ContactForm form br{display:none}
+.foot .ContactForm input[type=text],.foot .ContactForm input[type=email]{height:2rem}
+.foot .ContactForm .contact-form-error-message,.foot .ContactForm .contact-form-success-message{font-size:.82rem}
+.foot .Attribution,.Attribution{font-size:.78rem;margin:.8rem 0 0;padding:0;opacity:.75;text-align:left}
+.Attribution .widget-content{text-align:left;font-size:.78rem}
+.Attribution svg,.Attribution img,.Attribution .blogger-logo,.Attribution a>*{width:1rem!important;height:1rem!important;max-width:1rem;vertical-align:middle;display:inline-block}
+.Attribution a{color:#aab4cf;text-decoration:none}
+
+/* v5: hide form parts wherever Blogger puts them, show only when footer has cf-open */
+.foot:not(.cf-open) .contact-form-widget,.foot:not(.cf-open) form[name=contact-form],.foot:not(.cf-open) .contact-form-name,.foot:not(.cf-open) .contact-form-email,.foot:not(.cf-open) .contact-form-email-message,.foot:not(.cf-open) .contact-form-button,.foot:not(.cf-open) .contact-form-error-message,.foot:not(.cf-open) .contact-form-success-message,.foot:not(.cf-open) .ContactForm label,.foot:not(.cf-open) .ContactForm input,.foot:not(.cf-open) .ContactForm textarea{display:none!important}
+.foot.cf-open .ContactForm input,.foot.cf-open .ContactForm textarea{display:block!important}
+.foot.cf-open .ContactForm label{display:block!important}
+
+/* v6: on the Contact page the form moves into the page body, always open */
+.post-body .ContactForm.cf-page{max-width:460px;margin:1.4rem 0 0;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:.9rem;background:var(--bg)}
+.post-body .ContactForm.cf-page h3{display:block;background:none;color:var(--ink);padding:0;margin:0 0 .6rem;font-size:1.15rem;cursor:default}
+.post-body .ContactForm.cf-page h3:before,.post-body .ContactForm.cf-page h3:after{content:none}
+.post-body .ContactForm.cf-page .widget-content,.post-body .ContactForm.cf-page .contact-form-widget,.post-body .ContactForm.cf-page form{display:block!important}
+.post-body .ContactForm.cf-page label,.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{display:block!important}
+.post-body .ContactForm.cf-page label{font-size:.9rem;color:var(--mut);margin-top:.5rem}
+.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.2rem 0 .3rem}
+.post-body .ContactForm.cf-page textarea{height:6rem}
+.post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
+
+.disc{font-size:.85rem;color:var(--mut);background:var(--zone);border-left:3px solid var(--co);padding:.5rem .8rem;border-radius:.4rem;margin:.4rem 0 1rem}
 ]]></b:skin>
+<script>//<![CDATA[
+(function(){var K='techai-theme',d=document.documentElement;function set(m){if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}
+try{set(localStorage.getItem(K));}catch(e){}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){var f=t.closest('.foot');if(f)f.classList.toggle('cf-open');t.parentNode.classList.toggle('open');}});if(/\/p\/contact/.test(location.pathname)){document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.foot .ContactForm'),b=document.querySelector('.post-body');if(c&&b){c.classList.add('cf-page');b.appendChild(c);}else if(c){c.classList.add('open');var f=document.querySelector('.foot');if(f)f.classList.add('cf-open');}});}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{localStorage.setItem(K,m);}catch(x){}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');});})();
+//]]></script>
+
 </head>
 <body>
-<header class='site'><div class='wrap'>
-<div class='bar'>
-<div>
+<header class='top'><div class='wrap'>
 <b:section id='header' maxwidgets='1' showaddelement='false'>
-<b:widget id='Header1' locked='true' title='Cloud &amp; Hosting' type='Header' version='2' visible='true'>
-<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><data:blog.title/></a></b:includable>
+<b:widget id='Header1' locked='true' title='Host Smart India' type='Header' version='2' visible='true'>
+<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#0369a1'/><path d='M12 28a6 6 0 0 1-.5-12 8 8 0 0 1 15-1.500A6 6 0 0 1 27 28z' fill='#fff'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg><span>Host<em>Smart</em></span></a></b:includable>
 </b:widget>
 </b:section>
-<p class='tagline'>Cloud computing, VPS and web hosting, explained step by step</p>
-</div>
-<form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search this site' name='q' placeholder='Search…' type='search'/><button type='submit'>Search</button></form>
-</div>
-<nav aria-label='Network' class='net'><ul><li><a class='' href='https://techailatest.blogspot.com/'>AI Models</a></li><li><a class='' href='https://cybersecuritykios.blogspot.com/'>Security</a></li><li><a class='here' href='https://cloud-hosting-ai.blogspot.com/'>Cloud</a></li><li><a class='' href='https://digitalmarketing-techai.blogspot.com/'>Marketing</a></li><li><a class='' href='https://e-commerce-techai.blogspot.com/'>E-commerce</a></li><li><a class='' href='https://education-skills-techai.blogspot.com/'>Skills</a></li><li><a class='' href='https://workfromhomejobsai.blogspot.com/'>Jobs</a></li></ul></nav>
+<ul class='menu'><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Hosting%20Guides&quot;'>Hosting Guides</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/VPS%20%26%20Cloud&quot;'>VPS &amp; Cloud</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Domains%20%26%20DNS&quot;'>Domains &amp; DNS</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Free%20Tiers&quot;'>Free Tiers</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li></ul>
+<form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search products and guides' name='q' placeholder='Search products and guides…' type='search'/></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button>
 </div></header>
-<main id='main'><div class='wrap'>
+<b:if cond='data:view.isHomepage'>
+<section class='hero'><div class='wrap'><div><h1>Host your site, <span>without the jargon.</span></h1><p>Step-by-step guides to web hosting, VPS, domains and cloud basics for small sites in India. Plans and limits come from the provider's own page, and affiliate links are always disclosed.</p><div class='cta'><a class='btn' expr:href='data:blog.homepageUrl + &quot;search/label/Hosting%20Guides&quot;'>Hosting guides</a><a class='btn ghost' expr:href='data:blog.homepageUrl + &quot;search/label/VPS%20%26%20Cloud&quot;'>VPS and cloud</a></div></div><svg class='map' viewBox='0 0 420 340' role='img' aria-label='Topics covered by Host Smart India'><circle cx='210' cy='170' r='128' class='ring'/><circle cx='210' cy='170' r='70' class='ring2'/><g class='spokes'><line x1='210' y1='170' x2='210' y2='42'/><line x1='210' y1='170' x2='301' y2='79'/><line x1='210' y1='170' x2='338' y2='170'/><line x1='210' y1='170' x2='301' y2='261'/><line x1='210' y1='170' x2='210' y2='298'/><line x1='210' y1='170' x2='119' y2='261'/><line x1='210' y1='170' x2='82' y2='170'/><line x1='210' y1='170' x2='119' y2='79'/></g><circle cx='210' cy='170' r='34' fill='##0369a1'/><text x='210' y='175' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>Host</text><g><circle cx='210' cy='42' r='17' fill='#0369a1'/><text x='210' y='46' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>We</text><text x='210' y='18' text-anchor='middle' font-size='12' class='nl'>Web Hosting</text></g><g><circle cx='301' cy='79' r='17' fill='#2563eb'/><text x='301' y='83' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>VP</text><text x='301' y='55' text-anchor='middle' font-size='12' class='nl'>VPS</text></g><g><circle cx='338' cy='170' r='17' fill='#7c3aed'/><text x='338' y='174' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Do</text><text x='338' y='146' text-anchor='middle' font-size='12' class='nl'>Domains</text></g><g><circle cx='301' cy='261' r='17' fill='#0891b2'/><text x='301' y='265' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Cl</text><text x='301' y='295' text-anchor='middle' font-size='12' class='nl'>Cloud Basics</text></g><g><circle cx='210' cy='298' r='17' fill='#16a34a'/><text x='210' y='302' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Fr</text><text x='210' y='332' text-anchor='middle' font-size='12' class='nl'>Free Tiers</text></g><g><circle cx='119' cy='261' r='17' fill='#f59e0b'/><text x='119' y='265' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Ba</text><text x='119' y='295' text-anchor='middle' font-size='12' class='nl'>Backups</text></g><g><circle cx='82' cy='170' r='17' fill='#db2777'/><text x='82' y='174' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Sp</text><text x='82' y='146' text-anchor='middle' font-size='12' class='nl'>Speed</text></g><g><circle cx='119' cy='79' r='17' fill='#475569'/><text x='119' y='83' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Se</text><text x='119' y='55' text-anchor='middle' font-size='12' class='nl'>Security</text></g></svg></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'><a class='sec' expr:href='data:blog.homepageUrl + &quot;search/label/Hosting%20Guides&quot;'><i>Hg</i><div><b>Hosting Guides</b><span>Pick a host without the jargon</span></div></a><a class='sec' expr:href='data:blog.homepageUrl + &quot;search/label/VPS%20%26%20Cloud&quot;'><i>Vp</i><div><b>VPS &amp; Cloud</b><span>Step by step, in plain words</span></div></a><a class='sec' expr:href='data:blog.homepageUrl + &quot;search/label/Domains%20%26%20DNS&quot;'><i>Dn</i><div><b>Domains &amp; DNS</b><span>Buy and connect a domain</span></div></a><a class='sec' expr:href='data:blog.homepageUrl + &quot;search/label/Free%20Tiers&quot;'><i>Fr</i><div><b>Free Tiers</b><span>What is free and what is not</span></div></a><a class='sec' expr:href='data:blog.homepageUrl + &quot;search/label/How%20We%20Review&quot;'><i>✓</i><div><b>How We Review</b><span>How we check plans and prices</span></div></a><a class='sec' expr:href='data:blog.homepageUrl + &quot;search/label/Backups%20%26%20Safety&quot;'><i>Bk</i><div><b>Backups &amp; Safety</b><span>Protect your site</span></div></a></div></div></section>
+</b:if>
+<main id='main'>
 <b:section id='content' showaddelement='false'>
 <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
 <b:includable id='main'>
 <b:if cond='data:view.isMultipleItems'>
-<b:if cond='data:view.isHomepage'><div class='intro'><b><data:blog.title/></b>: cloud computing, VPS and web hosting, explained step by step. Sourced facts, plain language. Part of the <a href='https://techailatest.blogspot.com/p/our-network.html'>TechAI network</a>.</div></b:if>
-<b:if cond='data:view.isHomepage'><h2 class='sec'>Latest articles</h2></b:if>
-<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what TechAI covers</a>.</p></b:if>
+<section class='band zone'><div class='wrap'>
+<div class='head'><h2><b:if cond='data:view.isHomepage'>Latest guides<b:else/><data:view.title/></b:if></h2></div>
+<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what Host Smart India covers</a>.</p></b:if>
 <div class='grid'>
 <b:loop values='data:posts' var='post'>
 <article class='card'>
-<b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/></a></b:if>
+<a class='thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/><b:else/><span>Host Smart India</span></b:if></a>
 <div class='pad'>
-<b:loop values='data:post.labels' var='label'><a class='pill' expr:href='data:label.url'><data:label.name/></a></b:loop>
-<h2><a expr:href='data:post.url'><data:post.title/></a></h2>
-<div class='meta'><data:post.date/></div>
+<b:if cond='data:post.labels'><a class='lab' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if>
+<h3><a expr:href='data:post.url'><data:post.title/></a></h3>
 <p><data:post.snippets.short/></p>
+<time><data:post.date/></time>
 </div>
 </article>
 </b:loop>
 </div>
-<div class='pager'>
-<b:if cond='data:newerPageUrl'><a class='btn' expr:href='data:newerPageUrl'>← Newer</a><b:else/><span/></b:if>
-<b:if cond='data:olderPageUrl'><a class='btn' expr:href='data:olderPageUrl'>Older →</a></b:if>
-</div>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Newer</a><b:else/><span/></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older &#8594;</a></b:if></div>
+</div></section>
 <b:else/>
+<div class='wrap'>
 <b:loop values='data:posts' var='post'>
 <article class='post'>
-<p class='crumbs'><a expr:href='data:blog.homepageUrl'>Home</a></p>
+<p class='crumbs'><a expr:href='data:blog.homepageUrl'>Host Smart India</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
 <h1><data:post.title/></h1>
-<b:if cond='data:view.isPost'><p class='meta'><data:post.date/> <b:loop values='data:post.labels' var='label'><a class='pill' expr:href='data:label.url'><data:label.name/></a></b:loop></p></b:if>
+<b:if cond='data:view.isPost'><p class='meta'>By Host Smart India Team · <data:post.date/></p><p class='disc'>Hosting plans and prices change. Some links may be affiliate links, and we say so in the article. <a expr:href='data:blog.homepageUrl + &quot;p/how-we-review-hosting.html&quot;'>How we review</a>.</p></b:if>
 <div class='post-body'><data:post.body/></div>
-<b:if cond='data:view.isPost'><aside class='related'><h2>More from our network</h2><ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a> — AI models explained simply: new releases, what each model is good at, prices and free options</li><li><a href='https://cybersecuritykios.blogspot.com/'>Cybersecurity</a> — online safety, data breaches, scams and practical security tools</li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Digital Marketing</a> — SEO, social media, content and online advertising for small businesses</li><li><a href='https://e-commerce-techai.blogspot.com/'>E-commerce</a> — starting and running an online store, payments, shipping and selling tips</li><li><a href='https://education-skills-techai.blogspot.com/'>Education &amp; Skills</a> — online courses, certifications and career skills that employers ask for</li><li><a href='https://workfromhomejobsai.blogspot.com/'>WorkFromHomeJobAI</a> — verified work-from-home jobs and staying safe from job scams</li></ul></aside></b:if>
+<b:if cond='data:view.isPost'><aside class='related'><h2>Keep reading</h2><ul><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Hosting%20Guides&quot;'>All hosting guides</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/VPS%20%26%20Cloud&quot;'>VPS and cloud</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Domains%20%26%20DNS&quot;'>Domains and DNS</a></li></ul></aside></b:if>
 </article>
 </b:loop>
+</div>
 </b:if>
 </b:includable>
 </b:widget>
 </b:section>
-</div></main>
-<footer class='site'><div class='wrap'>
-<ul>
-<li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li>
-<li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li>
-<li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li>
-<li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li>
-<li><a expr:href='data:blog.homepageUrl + &quot;p/terms-of-use.html&quot;'>Terms of Use</a></li>
-<li><a href='https://techailatest.blogspot.com/p/our-network.html'>Our Network</a></li>
-</ul>
-<h3>Our network</h3>
-<ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a></li><li><a href='https://cybersecuritykios.blogspot.com/'>Cybersecurity</a></li><li><a href='https://cloud-hosting-ai.blogspot.com/'>Cloud &amp; Hosting</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Digital Marketing</a></li><li><a href='https://e-commerce-techai.blogspot.com/'>E-commerce</a></li><li><a href='https://education-skills-techai.blogspot.com/'>Education &amp; Skills</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>WorkFromHomeJobAI</a></li></ul>
-<b:section id='footer' showaddelement='true'>
-<b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/>
-</b:section>
-<p>© 2026 Cloud &amp; Hosting. Hosted on Blogger.</p>
+<b:if cond='data:view.isHomepage'>
+<section class='band'><div class='wrap'><div class='head'><h2>Topics we cover</h2></div><div class='fams'><span class='fam'><b style='background:#0369a1'>We</b>Web Hosting <small style='color:var(--mut)'>· Shared and managed</small></span><span class='fam'><b style='background:#2563eb'>VP</b>VPS <small style='color:var(--mut)'>· Your own server</small></span><span class='fam'><b style='background:#7c3aed'>Do</b>Domains <small style='color:var(--mut)'>· Names and DNS</small></span><span class='fam'><b style='background:#0891b2'>Cl</b>Cloud Basics <small style='color:var(--mut)'>· Plain explanations</small></span><span class='fam'><b style='background:#16a34a'>Fr</b>Free Tiers <small style='color:var(--mut)'>· What is really free</small></span><span class='fam'><b style='background:#f59e0b'>Ba</b>Backups <small style='color:var(--mut)'>· Never lose a site</small></span><span class='fam'><b style='background:#db2777'>Sp</b>Speed <small style='color:var(--mut)'>· Faster pages</small></span><span class='fam'><b style='background:#475569'>Se</b>Security <small style='color:var(--mut)'>· Safe servers</small></span></div></div></section>
+</b:if>
+</main>
+<footer class='foot'><div class='wrap'>
+<div class='cols'>
+<div><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#0369a1'/><path d='M12 28a6 6 0 0 1-.5-12 8 8 0 0 1 15-1.500A6 6 0 0 1 27 28z' fill='#fff'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg><span>Host<em>Smart</em></span></a><p>Step-by-step hosting, VPS, domain and cloud guides for India, checked on the provider's own page. Affiliate links are disclosed.</p>
+<b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
+<div><h3>Host Smart India</h3><ul><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/terms-of-use.html&quot;'>Terms of Use</a></li></ul></div>
+<div><h3>Our network</h3><ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a></li><li><a href='https://cybersecuritykios.blogspot.com/'>Safe Online India</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Grow Online India</a></li><li><a href='https://e-commerce-techai.blogspot.com/'>Shop Smart India</a></li><li><a href='https://education-skills-techai.blogspot.com/'>Skill Up India</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>Work From Home Jobs</a></li></ul></div>
+</div>
+<small>&#169; 2026 Host Smart India. Plans, limits and prices change. Some links may be affiliate links.</small>
 </div></footer>
 </body>
 </html>
