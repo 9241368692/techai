@@ -35,3 +35,6 @@ Thumbnail: `python3 scripts/make-thumbnail.py OUT.jpg --kicker "NEW RELEASE · <
 
 ## NIGHT run steps
 Research, pick topic, write the draft + thumbnail, push assets and push the draft to main (drafts folder is ignored by the publisher). Final message: draft title, why, sources used, open doubts.
+
+## EVENING run (16:00 IST) and Sheet log
+TechAI also gets a second article every day. The 16:00 run is the EVENING slot: do the NIGHT research + write steps for a topic different from today's morning article, file `posts/drafts/<today>-pm-<slug>.html`, then follow the same publish / API-pause rules as the MORNING run. Every TechAI run (night, morning, evening) that finishes an article adds one row to the owner's Sheet as described in `docs/network-daily-playbook.md`, section "Sheet log" (Slot = Morning for the 09:00 article, Evening for the 16:00 one; the night run logs nothing).
