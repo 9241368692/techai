@@ -4,10 +4,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { BloggerClient } from '../src/publish/blogger.ts';
 
 const cfg = JSON.parse(readFileSync(new URL('../blogger/config.json', import.meta.url), 'utf8'));
-const blogs: Record<string, string> = { techai: cfg.techai?.blog_id, jobs: cfg.jobs?.blog_id };
+const net = JSON.parse(readFileSync(new URL('../blogger/network.json', import.meta.url), 'utf8'));
+const blogs: Record<string, string> = Object.fromEntries(net.blogs.map((b: any) => [b.key, b.blog_id]));
+// Spam safety: Blogger blocks new blogs that receive many items at once. Publish at most MAX_ITEMS per run (default 2).
+const MAX_ITEMS = Math.max(1, Number(process.env.MAX_ITEMS ?? 2)); let done = 0;
+const ORDER = ['about', 'privacy-policy', 'contact', 'disclaimer', 'terms-of-use', 'our-network'];
+const rank = (f: string) => { const m = f.match(/^pages\/[a-z]+-(.+)\.html$/); const i = m ? ORDER.indexOf(m[1]) : 99; return i < 0 ? 50 : i; };
 const client = new BloggerClient({ clientId: process.env.GOOGLE_CLIENT_ID ?? '', clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '', refreshToken: process.env.BLOGGER_REFRESH_TOKEN ?? '' });
 const dir = new URL('../posts/', import.meta.url);
-const files = [...readdirSync(new URL('pages/', dir)).filter((x) => x.endsWith('.html')).sort().map((x) => 'pages/' + x), ...readdirSync(dir).filter((x) => x.endsWith('.html')).sort()];
+const files = [...readdirSync(new URL('pages/', dir)).filter((x) => x.endsWith('.html')).map((x) => 'pages/' + x).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)), ...readdirSync(dir).filter((x) => x.endsWith('.html')).sort()];
 let failed = 0;
 try {   // diagnostics (no secrets): which blogs can this token's Google account manage?
   const u = await client.call('GET', '/users/self'); console.log('token account display name:', u?.displayName ?? '?');
@@ -15,6 +20,7 @@ try {   // diagnostics (no secrets): which blogs can this token's Google account
   console.log('token account blogs:', JSON.stringify((me?.items ?? []).map((b: any) => ({ id: b.id, name: b.name, url: b.url }))));
 } catch (e) { console.log('diagnostic users/self/blogs failed:', (e as Error).message); }
 for (const f of files) {
+  if (done >= MAX_ITEMS) { console.log(`limit ${MAX_ITEMS} reached; the rest go in the next run`); break; }
   const raw = readFileSync(new URL(f, dir), 'utf8'); const m = raw.match(/^<!--(\{.*?\})-->\s*/s);
   if (!m) { console.log(`skip ${f}: no header`); continue; }
   const h = JSON.parse(m[1]); const blogId = blogs[h.blog];
@@ -25,7 +31,7 @@ for (const f of files) {
       for (const q of ['status=live', 'status=draft&view=ADMIN']) { const r = await client.call('GET', `/blogs/${blogId}/pages?fetchBodies=false&${q}`); for (const p of r?.items ?? []) titles.add(String(p.title).trim()); }
       if (titles.has(h.title.trim())) { console.log(`exists page ${f} (${h.blog})`); continue; }
       const pg = await client.call('POST', `/blogs/${blogId}/pages?isDraft=false`, { kind: 'blogger#page', title: h.title, content: raw.slice(m[0].length) });
-      console.log(`PUBLISHED PAGE ${f} -> ${pg.url}`); continue;
+      console.log(`PUBLISHED PAGE ${f} -> ${pg.url}`); done++; continue;
     }
     for (const q of ['status=live', 'status=draft&view=AUTHOR']) {
       let page: string | undefined;
@@ -34,7 +40,7 @@ for (const f of files) {
     }
     if (titles.has(h.title.trim())) { console.log(`exists ${f} (${h.blog})`); continue; }
     const p = await client.insert(blogId, { title: h.title, content: raw.slice(m[0].length), labels: h.labels ?? [] }, false);
-    console.log(`PUBLISHED ${f} -> ${p.url}`);
-  } catch (e) { failed++; console.log(`FAILED ${f}: ${(e as Error).message}`); }
+    console.log(`PUBLISHED ${f} -> ${p.url}`); done++;
+  } catch (e) { failed++; console.log(`FAILED ${f}: ${(e as Error).message}`); if (/\b403\b/.test((e as Error).message)) { console.log('403: stopping this run to avoid looking like spam'); break; } }
 }
 process.exitCode = failed ? 1 : 0;

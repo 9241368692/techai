@@ -1,6 +1,8 @@
 name: Publish hand-written posts
-# Runs when a file in posts/ changes. Each posts/*.html goes LIVE on its blog once (titles already on the blog are skipped).
+# Every 2 hours (and when posts/ changes): publishes at most 2 new pages/posts per run, so new blogs are not flagged as spam.
 on:
+  schedule:
+    - cron: '41 */2 * * *'
   push:
     branches: [main]
     paths: ['posts/**']
