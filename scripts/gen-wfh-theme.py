@@ -58,6 +58,7 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <script>//<![CDATA[
 (function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
 try{{set(localStorage.getItem(K));}}catch(e){{}}
+document.addEventListener('click',function(e){{var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){{t.parentNode.classList.toggle('open');}}}});if(/\/p\/contact/.test(location.pathname)){{document.addEventListener('DOMContentLoaded',function(){{var c=document.querySelector('.foot .ContactForm');if(c)c.classList.add('open');}});}}
 document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
 //]]></script>
 
@@ -143,6 +144,7 @@ pv = f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='
 <style>{css}.note{{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}}</style><script>
 (function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
 try{{set(localStorage.getItem(K));}}catch(e){{}}
+document.addEventListener('click',function(e){{var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){{t.parentNode.classList.toggle('open');}}}});if(/\/p\/contact/.test(location.pathname)){{document.addEventListener('DOMContentLoaded',function(){{var c=document.querySelector('.foot .ContactForm');if(c)c.classList.add('open');}});}}
 document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
 </script></head><body>
 <div class='note'>Preview of the Work From Home Jobs homepage. Article cards below are samples.</div>

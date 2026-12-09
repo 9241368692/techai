@@ -83,9 +83,21 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .mode{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer;padding:0}
 .mode svg{width:20px;height:20px}.mode .sun{display:none}html[data-theme=dark] .mode .sun{display:block}html[data-theme=dark] .mode .moon{display:none}
 .mode:hover{border-color:var(--co)}
+
+/* contact: compact button that opens a small form */
+.foot .ContactForm{max-width:360px}
+.foot .ContactForm h3{display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;background:var(--co);color:#fff;padding:.5rem 1.05rem;border-radius:2rem;font-size:.92rem;margin:0;line-height:1.2;user-select:none}
+.foot .ContactForm h3:before{content:"\2709"}.foot .ContactForm h3:after{content:"\25BE";font-size:.8rem}
+.foot .ContactForm.open h3:after{content:"\25B4"}
+.foot .ContactForm .widget-content{display:none;margin-top:.7rem}.foot .ContactForm.open .widget-content{display:block}
+.foot .ContactForm input,.foot .ContactForm textarea{padding:.4rem .6rem;font-size:.9rem;margin:.1rem 0 .4rem;max-width:100%}
+.foot .ContactForm textarea{height:4.2rem;min-height:0;resize:vertical}
+.foot .ContactForm .contact-form-button-submit{padding:.4rem 1rem;font-size:.9rem;width:auto}
+.foot .ContactForm p{margin:.2rem 0}
 .note{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}</style><script>
 (function(){var K='techai-theme',d=document.documentElement;function set(m){if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}
 try{set(localStorage.getItem(K));}catch(e){}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){t.parentNode.classList.toggle('open');}});if(/\/p\/contact/.test(location.pathname)){document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.foot .ContactForm');if(c)c.classList.add('open');});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{localStorage.setItem(K,m);}catch(x){}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');});})();
 </script></head><body>
 <div class='note'>Preview of the TechAI homepage. Article cards below are samples.</div>
