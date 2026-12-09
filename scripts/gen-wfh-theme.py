@@ -1,0 +1,157 @@
+# Work From Home Jobs's own theme: builds themes/wfh.xml (Blogger) and themes/wfh-preview.html (static preview) from one design.
+import json, math, html
+css = open('themes/wfh.css').read()
+net = json.load(open('blogger/network.json'))
+X = lambda s: html.escape(s, quote=True)
+LOGO = "<svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#0e7a5f'/><path d='M9 19 20 9l11 10v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1z' fill='#fff'/><rect x='16' y='21' width='8' height='10' rx='1' fill='#0e7a5f'/><circle cx='30' cy='10' r='4' fill='#f59e0b'/></svg>"
+FAMS = [('Data Entry','Beginners','#0e7a5f'),('Typing','Students','#2563eb'),('Customer Support','Voice and chat','#7c3aed'),('Content Writing','English and Hindi','#db2777'),('Online Tutoring','Subject experts','#f59e0b'),('Freelancing','Skills first','#0891b2'),('AI Training Tasks','Language skills','#4d6bfe'),('Virtual Assistant','Organisers','#16a34a'),('Transcription','Audio and text','#ea580c')]
+# hero "model map": hub in the middle, families on a ring
+cx, cy, R = 210, 170, 128
+nodes, lines = [], []
+for i,(n,m,c) in enumerate(FAMS):
+    a = -math.pi/2 + i*2*math.pi/len(FAMS)
+    x, y = cx + R*math.cos(a), cy + R*math.sin(a)
+    lines.append(f"<line x1='{cx}' y1='{cy}' x2='{x:.0f}' y2='{y:.0f}'/>")
+    anchor = 'middle'; ty = y+34 if math.sin(a) > .3 else y-24
+    nodes.append(f"<g><circle cx='{x:.0f}' cy='{y:.0f}' r='17' fill='{c}'/><text x='{x:.0f}' y='{y+4:.0f}' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>{n[:2]}</text><text x='{x:.0f}' y='{ty:.0f}' text-anchor='{anchor}' font-size='12' class='nl'>{n}</text></g>")
+MAP = (f"<svg class='map' viewBox='0 0 420 340' role='img' aria-label='Job types covered by Work From Home Jobs'>"
+       f"<circle cx='{cx}' cy='{cy}' r='{R}' class='ring'/><circle cx='{cx}' cy='{cy}' r='70' class='ring2'/>"
+       f"<g class='spokes'>{''.join(lines)}</g>"
+       f"<circle cx='{cx}' cy='{cy}' r='34' fill='#0e7a5f'/><text x='{cx}' y='{cy+5}' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>WFH</text>"
+       f"{''.join(nodes)}</svg>")
+SECS = [('✓','Verified Jobs','Checked on the employer\u2019s own page'),('St','Part-Time & Students','Work that fits around classes'),('Hm','Homemakers','Flexible work from home'),('Fr','Freelancing','Skills, platforms and first clients'),('Sk','Skills & Courses','Free ways to get job-ready'),('!','Scam Alerts','Red flags and how to report fraud')]
+def lab_url(t, blogger):
+    q = t.replace('&','%26').replace(' ','%20')
+    return f"expr:href='data:blog.homepageUrl + &quot;search/label/{q}&quot;'" if blogger else f"href='#'"
+def sec_cards(blogger): return ''.join(f"<a class='sec' {lab_url(t,blogger)}><i>{X(g)}</i><div><b>{X(t)}</b><span>{X(d)}</span></div></a>" for g,t,d in SECS)
+FAMHTML = ''.join(f"<span class='fam'><b style='background:{c}'>{n[:2]}</b>{X(n)} <small style='color:var(--mut)'>· {X(m)}</small></span>" for n,m,c in FAMS)
+MENU = [('Verified Jobs',1),('Part-Time & Students',1),('Freelancing',1),('Scam Alerts',1),('About',0)]
+def menu(blogger):
+    out=[]
+    for t,is_label in MENU:
+        if blogger: href = f"expr:href='data:blog.homepageUrl + &quot;{'search/label/'+t.replace('&','%26').replace(' ','%20') if is_label else 'p/about.html'}&quot;'"
+        else: href = "href='#'"
+        out.append(f"<li><a {href}>{X(t)}</a></li>")
+    return ''.join(out)
+hub = next(b for b in net['blogs'] if b['key']=='jobs')
+others = [b for b in net['blogs'] if b['key']!='jobs']
+NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(b['name'])}</a></li>" for b in others)
+HERO_TEXT = ("<h1>Work from home jobs, <span>checked before we share.</span></h1>"
+             "<p>Real online jobs and earning options for people in India. We never ask for fees and we show you how each job was verified. Pay-to-join offers are listed as scams.</p>")
+def page_links(blogger):
+    items=[('About','about'),('Contact','contact'),('Privacy Policy','privacy-policy'),('Disclaimer','disclaimer'),('Terms of Use','terms-of-use')]
+    return ''.join(f"<li><a {('expr:href=' + chr(39) + 'data:blog.homepageUrl + &quot;p/'+s+'.html&quot;' + chr(39)) if blogger else 'href=#'}>{t}</a></li>" for t,s in items)
+
+# ---------- Blogger theme ----------
+xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<meta content='max-image-preview:large' name='robots'/>
+<meta content='#0e7a5f' name='theme-color'/>
+<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://workfromhomejobsai.blogspot.com/#website","url":"https://workfromhomejobsai.blogspot.com/","name":"Work From Home Jobs","description":"Verified work from home jobs and earning guides for India. No fees, no fake offers.","inLanguage":"en-IN","potentialAction":{{"@type":"SearchAction","target":"https://workfromhomejobsai.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Verified work from home jobs in India<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[{css}]]></b:skin>
+<script>//<![CDATA[
+(function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
+try{{set(localStorage.getItem(K));}}catch(e){{}}
+document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
+//]]></script>
+
+</head>
+<body>
+<header class='top'><div class='wrap'>
+<b:section id='header' maxwidgets='1' showaddelement='false'>
+<b:widget id='Header1' locked='true' title='Work From Home Jobs' type='Header' version='2' visible='true'>
+<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>WFH<em>Jobs</em></span></a></b:includable>
+</b:widget>
+</b:section>
+<ul class='menu'>{menu(True)}</ul>
+<form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search jobs' name='q' placeholder='Search jobs…' type='search'/></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button>
+</div></header>
+<b:if cond='data:view.isHomepage'>
+<section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' expr:href='data:blog.homepageUrl + &quot;search/label/Verified%20Jobs&quot;'>Browse verified jobs</a><a class='btn ghost' expr:href='data:blog.homepageUrl + &quot;search/label/Scam%20Alerts&quot;'>Spot a scam</a></div></div>{MAP}</div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(True)}</div></div></section>
+</b:if>
+<main id='main'>
+<b:section id='content' showaddelement='false'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:includable id='main'>
+<b:if cond='data:view.isMultipleItems'>
+<section class='band zone'><div class='wrap'>
+<div class='head'><h2><b:if cond='data:view.isHomepage'>Latest jobs and guides<b:else/><data:view.title/></b:if></h2></div>
+<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what Work From Home Jobs covers</a>.</p></b:if>
+<div class='grid'>
+<b:loop values='data:posts' var='post'>
+<article class='card'>
+<a class='thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/><b:else/><span>Work From Home Jobs</span></b:if></a>
+<div class='pad'>
+<b:if cond='data:post.labels'><a class='lab' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if>
+<h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+<p><data:post.snippets.short/></p>
+<time><data:post.date/></time>
+</div>
+</article>
+</b:loop>
+</div>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Newer</a><b:else/><span/></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older &#8594;</a></b:if></div>
+</div></section>
+<b:else/>
+<div class='wrap'>
+<b:loop values='data:posts' var='post'>
+<article class='post'>
+<p class='crumbs'><a expr:href='data:blog.homepageUrl'>Work From Home Jobs</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
+<h1><data:post.title/></h1>
+<b:if cond='data:view.isPost'><p class='meta'>By Work From Home Jobs Team · <data:post.date/></p></b:if>
+<div class='post-body'><data:post.body/></div>
+<b:if cond='data:view.isPost'><aside class='related'><h2>Keep reading</h2><ul><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Verified%20Jobs&quot;'>All verified jobs</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Scam%20Alerts&quot;'>Scam alerts</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Skills%20%26%20Courses&quot;'>Free skills and courses</a></li></ul></aside></b:if>
+</article>
+</b:loop>
+</div>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+<b:if cond='data:view.isHomepage'>
+<section class='band'><div class='wrap'><div class='head'><h2>Job types we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
+</b:if>
+</main>
+<footer class='foot'><div class='wrap'>
+<div class='cols'>
+<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>WFH<em>Jobs</em></span></a><p>Genuine work from home jobs and earning guides for India. No fees, no fake offers, and every job shows how we checked it.</p>
+<b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
+<div><h3>Work From Home Jobs</h3><ul>{page_links(True)}</ul></div>
+<div><h3>Our network</h3><ul>{NETLIST}</ul></div>
+</div>
+<small>&#169; 2026 Work From Home Jobs. We never charge to apply. Pay and openings change, so confirm on the employer&#8217;s official page before you apply.</small>
+</div></footer>
+</body>
+</html>
+"""
+open('themes/wfh.xml','w').write(xml)
+
+# ---------- static preview (same CSS, sample cards) ----------
+samples = [('Verified Jobs','7 genuine work from home jobs in India (checked)'),('Part-Time & Students','Part-time jobs for students: what is real'),('Scam Alerts','Is it a scam? 8 red flags in work from home offers')]
+cards = ''.join(f"<article class='card'><a class='thumb' href='#'><span>Work From Home Jobs</span></a><div class='pad'><a class='lab' href='#'>{X(l)}</a><h3><a href='#'>{X(t)}</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article>" for l,t in samples)
+pv = f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Work From Home Jobs theme preview</title>
+<meta name="claude:search" content="A preview of the Work From Home Jobs blog's homepage design: a hero with a map of job types, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'>
+<style>{css}.note{{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}}</style><script>
+(function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
+try{{set(localStorage.getItem(K));}}catch(e){{}}
+document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
+</script></head><body>
+<div class='note'>Preview of the Work From Home Jobs homepage. Article cards below are samples.</div>
+<header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>WFH<em>Jobs</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search jobs…' type='search'></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button></div></header>
+<section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' href='#'>Browse verified jobs</a><a class='btn ghost' href='#'>Spot a scam</a></div></div>{MAP}</div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
+<section class='band zone'><div class='wrap'><div class='head'><h2>Latest jobs and guides</h2></div><div class='grid'>{cards}</div></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Job types we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>WFH<em>Jobs</em></span></a><p>Genuine work from home jobs and earning guides for India. No fees, no fake offers, and every job shows how we checked it.</p></div><div><h3>Work From Home Jobs</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Work From Home Jobs. Facts are checked on official sources; prices and limits change.</small></div></footer>
+</body></html>"""
+open('themes/wfh-preview.html','w').write(pv)
+print('ok')
