@@ -13,10 +13,10 @@ for i,(n,m,c) in enumerate(FAMS):
     x, y = cx + R*math.cos(a), cy + R*math.sin(a)
     lines.append(f"<line x1='{cx}' y1='{cy}' x2='{x:.0f}' y2='{y:.0f}'/>")
     anchor = 'middle'; ty = y+34 if math.sin(a) > .3 else y-24
-    nodes.append(f"<g><circle cx='{x:.0f}' cy='{y:.0f}' r='17' fill='{c}'/><text x='{x:.0f}' y='{y+4:.0f}' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>{n[:2]}</text><text x='{x:.0f}' y='{ty:.0f}' text-anchor='{anchor}' font-size='12' fill='#c9d2ea'>{n}</text></g>")
+    nodes.append(f"<g><circle cx='{x:.0f}' cy='{y:.0f}' r='17' fill='{c}'/><text x='{x:.0f}' y='{y+4:.0f}' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>{n[:2]}</text><text x='{x:.0f}' y='{ty:.0f}' text-anchor='{anchor}' font-size='12' class='nl'>{n}</text></g>")
 MAP = (f"<svg class='map' viewBox='0 0 420 340' role='img' aria-label='AI model families covered by TechAI'>"
-       f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='none' stroke='#26315a' stroke-dasharray='3 6'/><circle cx='{cx}' cy='{cy}' r='70' fill='none' stroke='#1c2547'/>"
-       f"<g stroke='#3a4a85' stroke-width='1.2'>{''.join(lines)}</g>"
+       f"<circle cx='{cx}' cy='{cy}' r='{R}' class='ring'/><circle cx='{cx}' cy='{cy}' r='70' class='ring2'/>"
+       f"<g class='spokes'>{''.join(lines)}</g>"
        f"<circle cx='{cx}' cy='{cy}' r='34' fill='#1240e0'/><text x='{cx}' y='{cy+5}' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>TechAI</text>"
        f"{''.join(nodes)}</svg>")
 SECS = [('New','New Releases','Models that just launched, and what changed'),('Gd','Model Guides','One clear page per model, kept current'),('vs','Comparisons','Two or three models, side by side'),('★','Best For','The right model for writing, coding, study'),('₹','Free & Pricing','Free tiers, limits and paid plans'),('→','How To','Step by step: keys, apps and setup')]
