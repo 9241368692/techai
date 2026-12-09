@@ -19,12 +19,14 @@ try {   // diagnostics (no secrets): which blogs can this token's Google account
   const me = await client.call('GET', '/users/self/blogs');
   console.log('token account blogs:', JSON.stringify((me?.items ?? []).map((b: any) => ({ id: b.id, name: b.name, url: b.url }))));
 } catch (e) { console.log('diagnostic users/self/blogs failed:', (e as Error).message); }
+const blocked = new Set<string>(); let fails403 = 0;
 for (const f of files) {
   if (done >= MAX_ITEMS) { console.log(`limit ${MAX_ITEMS} reached; the rest go in the next run`); break; }
   const raw = readFileSync(new URL(f, dir), 'utf8'); const m = raw.match(/^<!--(\{.*?\})-->\s*/s);
   if (!m) { console.log(`skip ${f}: no header`); continue; }
   const h = JSON.parse(m[1]); const blogId = blogs[h.blog];
   if (!/^\d{5,25}$/.test(blogId ?? '')) { console.log(`skip ${f}: no blog_id for "${h.blog}"`); continue; }
+  if (blocked.has(h.blog)) continue;
   try {
     const titles = new Set<string>();
     if (h.type === 'page') {
@@ -41,6 +43,6 @@ for (const f of files) {
     if (titles.has(h.title.trim())) { console.log(`exists ${f} (${h.blog})`); continue; }
     const p = await client.insert(blogId, { title: h.title, content: raw.slice(m[0].length), labels: h.labels ?? [] }, false);
     console.log(`PUBLISHED ${f} -> ${p.url}`); done++;
-  } catch (e) { failed++; console.log(`FAILED ${f}: ${(e as Error).message}`); if (/\b403\b/.test((e as Error).message)) { console.log('403: stopping this run to avoid looking like spam'); break; } }
+  } catch (e) { failed++; console.log(`FAILED ${f}: ${(e as Error).message}`); if (/\b403\b/.test((e as Error).message)) { blocked.add(h.blog); fails403++; console.log(`403 on ${h.blog}: skipping that blog this run`); if (fails403 >= 3) { console.log('3 blogs refused: stopping this run'); break; } } }
 }
 process.exitCode = failed ? 1 : 0;
