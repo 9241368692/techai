@@ -146,11 +146,11 @@ img,iframe,video{max-width:100%}
 .post-body pre{overflow-x:auto;max-width:100%}
 .meta time,.card time{white-space:nowrap}
 /* 3d */
-.hero .wrap{perspective:1200px}
-.map{transform-style:preserve-3d;transition:transform .25s ease-out;animation:float3d 9s ease-in-out infinite;filter:drop-shadow(0 28px 36px rgba(0,0,0,.18))}
-@keyframes float3d{0%,100%{transform:rotateX(10deg) rotateY(-12deg) translateY(0)}50%{transform:rotateX(4deg) rotateY(12deg) translateY(-8px)}}
+
+.map{transition:transform .3s ease-out;animation:float3d 7s ease-in-out infinite}
+@keyframes float3d{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .map.t3d{animation:none}
-.card,.sec{transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 22px -14px rgba(0,0,0,.22)}
+.card,.sec{transition:transform .2s ease-out,box-shadow .2s ease-out,border-color .2s;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 22px -14px rgba(0,0,0,.22)}
 .card:hover,.sec:hover{box-shadow:0 2px 4px rgba(0,0,0,.06),0 26px 44px -20px rgba(0,0,0,.4)}
 .card .thumb{overflow:hidden}.card .thumb img{transition:transform .4s ease-out}.card:hover .thumb img{transform:scale(1.06)}
 .btn{box-shadow:0 4px 0 rgba(0,0,0,.28),0 12px 20px -10px rgba(0,0,0,.4);transition:transform .12s,box-shadow .12s}
@@ -163,9 +163,9 @@ img,iframe,video{max-width:100%}
 /* fx */
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero .wrap{position:relative;z-index:1}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;animation:blob 18s ease-in-out infinite alternate}
-.hero::before{background:var(--co);top:-22vmax;left:-12vmax}
-.hero::after{background:var(--hacc,var(--co));bottom:-26vmax;right:-14vmax;opacity:.2;animation-duration:23s;animation-direction:alternate-reverse}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;opacity:.28;pointer-events:none;animation:blob 18s ease-in-out infinite alternate}
+.hero::before{background:radial-gradient(closest-side,var(--co),transparent);top:-22vmax;left:-12vmax}
+.hero::after{background:radial-gradient(closest-side,var(--hacc,var(--co)),transparent);bottom:-26vmax;right:-14vmax;opacity:.2;animation-duration:23s;animation-direction:alternate-reverse}
 @keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,4vmax) scale(1.15)}100%{transform:translate(-4vmax,8vmax) scale(.95)}}
 .fxc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
 .hero h1,.hero p,.hero .cta,.hero .map{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
@@ -182,7 +182,7 @@ img,iframe,video{max-width:100%}
 .map g:nth-of-type(3) circle{animation-delay:.4s}.map g:nth-of-type(4) circle{animation-delay:.8s}.map g:nth-of-type(5) circle{animation-delay:1.2s}.map g:nth-of-type(6) circle{animation-delay:1.6s}.map g:nth-of-type(7) circle{animation-delay:2s}.map g:nth-of-type(8) circle{animation-delay:2.4s}.map g:nth-of-type(9) circle{animation-delay:2.8s}
 @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .map>circle:nth-of-type(3){transform-box:fill-box;transform-origin:center;animation:core 2.6s ease-in-out infinite}
-@keyframes core{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 14px var(--co))}}
+@keyframes core{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .fxbar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--co),var(--hacc,var(--co)));z-index:50;pointer-events:none}
 .card,.sec{position:relative}
 .card::after,.sec::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--co) 22%,transparent),transparent 70%)}
