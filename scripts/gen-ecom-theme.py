@@ -106,7 +106,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <article class='post'>
 <p class='crumbs'><a expr:href='data:blog.homepageUrl'>Shop Smart India</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
 <h1><data:post.title/></h1>
-<b:if cond='data:view.isPost'><p class='meta'>By Shop Smart India Team · <data:post.date/></p><p class='disc'>Some links on this page are affiliate links. We may earn a commission if you buy, at no extra cost to you. <a expr:href='data:blog.homepageUrl + &quot;p/affiliate-disclosure.html&quot;'>How this works</a>.</p></b:if>
+<b:if cond='data:view.isPost'><p class='meta'>By Shop Smart India Team · <data:post.date/></p><p class='disc'>This site may earn a commission from affiliate links in some articles, at no extra cost to you. We say so in the article when it applies. <a expr:href='data:blog.homepageUrl + &quot;p/affiliate-disclosure.html&quot;'>How this works</a>.</p></b:if>
 <div class='post-body'><data:post.body/></div>
 <b:if cond='data:view.isPost'><aside class='related'><h2>Keep reading</h2><ul><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Best%20Picks&quot;'>All best picks</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Buying%20Guides&quot;'>Buying guides</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Sell%20Online&quot;'>Sell online guides</a></li></ul></aside></b:if>
 </article>
