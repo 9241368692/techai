@@ -35,7 +35,8 @@ def menu(blogger):
     return ''.join(out)
 hub = next(b for b in net['blogs'] if b['key']=='ecommerce')
 others = [b for b in net['blogs'] if b['key']!='ecommerce']
-NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(b['name'])}</a></li>" for b in others)
+SHORT = {'techai':'TechAI','jobs':'WFHJobs','ecommerce':'ShopSmart','education':'SkillUp','marketing':'GrowOnline','cyber':'SafeOnline','cloud':'HostSmart'}
+NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(SHORT[b['key']])}</a></li>" for b in others)
 HERO_TEXT = ("<h1>Shop smarter, <span>buy what is worth it.</span></h1>"
              "<p>Plain-language buying guides and honest picks for shoppers in India. Some links earn us a small commission at no extra cost to you, and that never decides what we recommend.</p>")
 def page_links(blogger):
@@ -67,7 +68,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <header class='top'><div class='wrap'>
 <b:section id='header' maxwidgets='1' showaddelement='false'>
 <b:widget id='Header1' locked='true' title='Shop Smart India' type='Header' version='2' visible='true'>
-<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Shop Smart <em>India</em></span></a></b:includable>
+<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Shop<em>Smart</em></span></a></b:includable>
 </b:widget>
 </b:section>
 <ul class='menu'>{menu(True)}</ul>
@@ -122,7 +123,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 </main>
 <footer class='foot'><div class='wrap'>
 <div class='cols'>
-<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Shop Smart <em>India</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p>
+<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Shop<em>Smart</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
 <div><h3>Shop Smart India</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
@@ -148,12 +149,12 @@ document.addEventListener('click',function(e){{var t=e.target.closest&&e.target.
 document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
 </script></head><body>
 <div class='note'>Preview of the Shop Smart India homepage. Article cards below are samples.</div>
-<header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>Shop Smart <em>India</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search products and guides…' type='search'></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button></div></header>
+<header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>Shop<em>Smart</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search products and guides…' type='search'></form><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button></div></header>
 <section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' href='#'>See best picks</a><a class='btn ghost' href='#'>Buying guides</a></div></div>{MAP}</div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest picks and guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Categories we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Shop Smart <em>India</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p></div><div><h3>Quick links</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Shop Smart India. Prices and offers change; check the store. Some links are affiliate links.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Shop<em>Smart</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p></div><div><h3>Shop Smart India</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Shop Smart India. Prices and offers change; check the store. Some links are affiliate links.</small></div></footer>
 </body></html>"""
 open('themes/ecom-preview.html','w').write(pv)
 print('ok')

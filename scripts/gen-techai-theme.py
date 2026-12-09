@@ -35,7 +35,8 @@ def menu(blogger):
     return ''.join(out)
 hub = next(b for b in net['blogs'] if b['key']=='techai')
 others = [b for b in net['blogs'] if b['key']!='techai']
-NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(b['name'])}</a></li>" for b in others)
+SHORT = {'techai':'TechAI','jobs':'WFHJobs','ecommerce':'ShopSmart','education':'SkillUp','marketing':'GrowOnline','cyber':'SafeOnline','cloud':'HostSmart'}
+NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(SHORT[b['key']])}</a></li>" for b in others)
 HERO_TEXT = ("<h1>AI models, <span>explained simply.</span></h1>"
              "<p>Which new model just launched, what each one is good at, what it costs, and which one you should use. Every fact is checked on the maker&#8217;s official page.</p>")
 def page_links(blogger):
@@ -150,7 +151,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Models we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p></div><div><h3>Quick links</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p></div><div><h3>TechAI</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change.</small></div></footer>
 </body></html>"""
 open('themes/techai-preview.html','w').write(pv)
 print('ok')
