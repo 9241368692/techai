@@ -1,8 +1,8 @@
 name: Publish hand-written posts
-# Every 2 hours (and when posts/ changes): publishes at most 2 new pages/posts per run, so new blogs are not flagged as spam.
+# Every hour (and when posts/ changes): publishes at most 1 new page/post per run (hourly), so new blogs are not flagged as spam.
 on:
   schedule:
-    - cron: '41 */2 * * *'
+    - cron: '41 * * * *'
   push:
     branches: [main]
     paths: ['posts/**']

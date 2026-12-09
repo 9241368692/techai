@@ -6,8 +6,8 @@ import { BloggerClient } from '../src/publish/blogger.ts';
 const cfg = JSON.parse(readFileSync(new URL('../blogger/config.json', import.meta.url), 'utf8'));
 const net = JSON.parse(readFileSync(new URL('../blogger/network.json', import.meta.url), 'utf8'));
 const blogs: Record<string, string> = Object.fromEntries(net.blogs.map((b: any) => [b.key, b.blog_id]));
-// Spam safety: Blogger blocks new blogs that receive many items at once. Publish at most MAX_ITEMS per run (default 2).
-const MAX_ITEMS = Math.max(1, Number(process.env.MAX_ITEMS ?? 2)); let done = 0;
+// Spam safety: Blogger blocks new blogs that receive many items at once. Publish at most MAX_ITEMS per run (default 1).
+const MAX_ITEMS = Math.max(1, Number(process.env.MAX_ITEMS ?? 1)); let done = 0;
 const ORDER = ['about', 'privacy-policy', 'contact', 'disclaimer', 'terms-of-use', 'our-network'];
 const rank = (f: string) => { const m = f.match(/^pages\/[a-z]+-(.+)\.html$/); const i = m ? ORDER.indexOf(m[1]) : 99; return i < 0 ? 50 : i; };
 const client = new BloggerClient({ clientId: process.env.GOOGLE_CLIENT_ID ?? '', clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '', refreshToken: process.env.BLOGGER_REFRESH_TOKEN ?? '' });
