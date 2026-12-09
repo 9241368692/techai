@@ -66,7 +66,8 @@
     }
   ],
   "active": [
-    "techai"
+    "techai",
+    "jobs"
   ],
-  "_active_note": "Only blogs listed in \"active\" get pages/posts published. Owner wants one blog finished before the next (2026-12-09)."
+  "_active_note": "Only blogs listed in \"active\" get pages/posts published. techai and jobs are in progress (2026-12-09)."
 }
