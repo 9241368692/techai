@@ -83,3 +83,25 @@ test('API: malformed JSON is a 400, not a crash', async () => {
   const { auth } = await M(); const r = await fetch(base + '/api/tasks', { method: 'POST', headers: { authorization: `Bearer ${auth.signServiceToken('B01')}`, 'content-type': 'application/json' }, body: '{not json' });
   assert.equal(r.status, 400);
 });
+test('V5 pages render for the owner; missing integrations show as unavailable, never as zero', async () => {
+  const { db } = await M(); const ind = await import('../src/network/industries.ts'); const eng = await import('../src/engines/index.ts'); await ind.seedIndustries(); await eng.seedEngines();
+  for (const pth of ['/', '/sites', '/industries', '/engines', '/distribution', '/reviews', '/alerts', '/resources', '/setup']) {
+    const r = await fetch(base + pth, { headers: { cookie } }); assert.equal(r.status, 200, pth); const t = await r.text(); assert.doesNotMatch(t, /Internal error/, pth);
+  }
+  const ov = await (await fetch(base + '/', { headers: { cookie } })).text();
+  assert.match(ov, /unavailable \(no provider report imported\)/); assert.match(ov, /ENGAGED/); for (const e of ['viral', 'jobs', 'linkedin', 'distribution', 'organic', 'competitor', 'retention', 'repurposing', 'hybrid', 'formats']) assert.match(ov, new RegExp(`>${e}<`));
+  const st = await (await fetch(base + '/setup', { headers: { cookie } })).text(); assert.match(st, /none: drafting is blocked/); assert.match(st, /not configured: production readiness blocked/);
+  void db;
+});
+test('V5 site selector: per-site pause acts only on the selected site; setup stores secrets encrypted and never echoes them', async () => {
+  const { db } = await M();
+  const b = (await db.one(db.pool, `INSERT INTO sites(slug,name,paused) VALUES ('second','Second Site',false) RETURNING id`)).id;
+  const pg = await fetch(base + `/safety?site=${b}`, { headers: { cookie } }); const sc = pg.headers.get('set-cookie') ?? ''; assert.match(sc, /pubos_site=/);
+  const ck = `${cookie}; pubos_site=${b}`;
+  await fetch(base + `/safety?site=${b}`, { method: 'POST', redirect: 'manual', headers: { cookie: ck, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ _csrf: csrf, do: 'pause', paused: '1', reason: 'test' }) });
+  assert.equal((await db.one(db.pool, 'SELECT paused FROM sites WHERE id=$1', [b])).paused, true); assert.equal((await db.one(db.pool, 'SELECT paused FROM sites WHERE id=$1', [siteId])).paused, false, 'other site untouched');
+  const r = await fetch(base + '/setup', { method: 'POST', headers: { cookie, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ _csrf: csrf, do: 'llm', provider: 'gemini', kind: 'gemini', models: 'gemini-free-model', apikey: 'SECRET-KEY-123', terms: 'https://ai.google.dev/pricing', quota: '100', period: 'day', billing: 'no billing account on project', commercial: '1' }) });
+  const t = await r.text(); assert.doesNotMatch(t, /SECRET-KEY-123/); assert.match(t, /key stored/);
+  const row = await db.one(db.pool, `SELECT ciphertext FROM vault_secrets WHERE name='llm:gemini'`); assert.ok(row && !row.ciphertext.includes('SECRET-KEY-123'));
+  const logs = await db.one(db.pool, `SELECT count(*)::int n FROM audit_events WHERE details::text LIKE '%SECRET-KEY-123%'`); assert.equal(logs.n, 0, 'secret never reaches the audit log');
+});

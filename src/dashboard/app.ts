@@ -15,21 +15,19 @@ import { InternalCms } from '../publish/cms.ts';
 import { enqueueTopic } from '../agents/pipeline.ts';
 import { verifyJob } from '../monetization/workflows.ts';
 
-const CSS = `body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#0f1218;color:#e6e9ef}a{color:#7db3ff}header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:.7rem 1rem;background:#171c26;border-bottom:1px solid #2a3140;align-items:center}header a{padding:.3rem .2rem}main{padding:1rem;max-width:1200px;margin:auto}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.6rem}table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto}td,th{border-bottom:1px solid #2a3140;padding:.35rem .5rem;text-align:left;vertical-align:top}th{color:#9aa6ba}.card{background:#171c26;border:1px solid #2a3140;border-radius:8px;padding:.8rem 1rem;margin:.6rem 0}.grid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.k{font-size:1.5rem;font-weight:700}.m{color:#9aa6ba;font-size:.85rem}input,select,textarea,button{font:inherit;background:#0f1218;color:inherit;border:1px solid #3a4358;border-radius:6px;padding:.4rem .6rem}button{background:#2b5fd0;border-color:#2b5fd0;cursor:pointer}button.danger{background:#b3261e;border-color:#b3261e}form.inline{display:inline-flex;gap:.3rem;flex-wrap:wrap;align-items:center}.pill{border:1px solid #3a4358;border-radius:99px;padding:0 .5rem;font-size:.78rem}.ok{color:#5fd38d}.bad{color:#ff7b72}.warn{color:#f0b429}.demo{background:#4a3b00;color:#ffd666;padding:.1rem .4rem;border-radius:4px;font-size:.75rem}.flash{background:#1d3b2a;border:1px solid #2f7a4b;padding:.5rem .8rem;border-radius:6px}.flash.err{background:#3b1d1d;border-color:#7a2f2f}`;
-const NAV = [['/', 'Overview'], ['/queue', 'Queue'], ['/articles', 'Articles'], ['/agents', 'Agents'], ['/budget', 'Budget'], ['/monetization', 'Monetization'], ['/revenue', 'Revenue'], ['/traffic', 'Traffic'], ['/locales', 'Locales'], ['/jobs', 'Jobs'], ['/crm', 'CRM'], ['/safety', 'Safety'], ['/audit', 'Audit']];
-const page = (p: Principal | null, title: string, body: string, flash = '', err = false) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} · Publishing OS</title><style>${CSS}</style></head><body>${p ? `<header><strong>Publishing OS</strong>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}<form method="post" action="/logout" class="inline" style="margin-left:auto"><input type="hidden" name="_csrf" value="${esc(p.csrf)}"><button>Log out</button></form></header>` : ''}<main>${flash ? `<p class="flash${err ? ' err' : ''}" role="status">${esc(flash)}</p>` : ''}<h1>${esc(title)}</h1>${body}</main></body></html>`;
+import { CSS, NAV, page, csrfIn, tbl, statusCls, fmt } from './ui.ts';
+import { v5Get, v5Post } from './v5.ts';
 const cookieOf = (req: http.IncomingMessage, n: string) => (req.headers.cookie ?? '').split(/;\s*/).map((c) => c.split('=')).find(([k]) => k === n)?.[1];
 const readBody = (req: http.IncomingMessage, max = 2_000_000) => new Promise<Buffer>((res, rej) => { let n = 0; const c: Buffer[] = []; req.on('data', (d) => { n += d.length; if (n > max) { rej(new Error('too large')); req.destroy(); } else c.push(d); }); req.on('end', () => res(Buffer.concat(c))); req.on('error', rej); });
-const csrfIn = (p: Principal, c: string) => `<input type="hidden" name="_csrf" value="${esc(p.csrf)}">${c}`;
-const tbl = (head: string[], rows: string[][]) => `<table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" class="m">Nothing yet.</td></tr>`}</tbody></table>`;
-const statusCls = (s: string) => (['published', 'active', 'approved', 'approve'].includes(s) ? 'ok' : ['failed', 'blocked', 'rejected', 'reject'].includes(s) ? 'bad' : 'warn');
-async function mainSite() { return one(pool, 'SELECT * FROM sites ORDER BY created_at LIMIT 1'); }
-const fmt = (n: unknown) => Number(n ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+async function sitesAll() { return all(pool, 'SELECT id, slug, name, visibility, paused, site_kind FROM sites ORDER BY created_at'); }
+async function selectedSite(req: http.IncomingMessage, url: URL) { const q = url.searchParams.get('site') ?? cookieOf(req, 'pubos_site'); const s = q && /^[0-9a-f-]{36}$/.test(q) ? await one(pool, 'SELECT * FROM sites WHERE id=$1', [q]) : null; return s ?? one(pool, 'SELECT * FROM sites ORDER BY created_at LIMIT 1'); }
+void CSS; void NAV;
 
 const loginTries = new Map<string, { n: number; t: number }>();   // per-IP throttle in front of the per-account lockout
 export function createDashboardServer() {
   return http.createServer(async (req, res) => {
-    const send = (code: number, html: string, h: Record<string, string | string[]> = {}) => { res.writeHead(code, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", ...h }); res.end(html); };
+    let selectorHtml = '', extraCookie: string[] = [];
+    const send = (code: number, html: string, h: Record<string, string | string[]> = {}) => { html = html.replace('</header>', selectorHtml + '</header>'); if (extraCookie.length) h = { ...h, 'set-cookie': extraCookie }; res.writeHead(code, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", ...h }); res.end(html); };
     const json = (code: number, o: unknown) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
     try {
       const url = new URL(req.url ?? '/', 'http://x'); const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -39,7 +37,7 @@ export function createDashboardServer() {
         const sp = await servicePrincipal((req.headers.authorization ?? '').replace(/^Bearer /i, '')) ?? await sessionPrincipal(cookieOf(req, 'pubos_session'));
         if (!sp) return json(401, { error: 'unauthorized' });
         if (sp.kind === 'owner' && req.method !== 'GET' && req.headers['x-csrf'] !== sp.csrf) return json(403, { error: 'csrf' });
-        const site = await mainSite(); const m = path.split('/').filter(Boolean);
+        const site = await selectedSite(req, url); const m = path.split('/').filter(Boolean);
         let body: any = {}; if (req.method === 'POST') { try { body = JSON.parse((await readBody(req, 200_000)).toString() || '{}'); } catch { return json(400, { error: 'invalid JSON' }); } }
         try {
           if (m[1] === 'budget' && req.method === 'GET') { if (!can(sp, 'budget.read')) return json(403, { error: 'forbidden' }); return json(200, await budgetSnapshot()); }
@@ -76,9 +74,12 @@ export function createDashboardServer() {
         f = new URLSearchParams((await readBody(req)).toString());
         if (f.get('_csrf') !== p.csrf) return send(403, page(p, 'Forbidden', '<p>Invalid or missing CSRF token.</p>'));
         if (path === '/logout') { await logout(cookieOf(req, 'pubos_session')!); res.writeHead(303, { location: '/login', 'set-cookie': 'pubos_session=; Max-Age=0; Path=/' }); return res.end(); }
-        const site = await mainSite();
+        const site = await selectedSite(req, url);
         try {
           const a = path + ':' + (f.get('do') ?? '');
+          const v5 = await v5Post(a, f, p, site);
+          if (v5 !== null) { flash = v5.flash; err = !!v5.err; if (v5.redirect) { res.writeHead(303, { location: v5.redirect }); return res.end(); } }
+          else
           if (a === '/safety:kill') { await setKillSwitch(f.get('active') === '1', p.id, f.get('reason') || 'dashboard'); flash = f.get('active') === '1' ? 'Global kill switch ENGAGED. All publishing and active monetization paused.' : 'Kill switch released. Publishing still requires per-site un-pause.'; }
           else if (a === '/safety:pause') { await setSitePause(site.id, f.get('paused') === '1', p.id, f.get('reason') || 'dashboard'); flash = 'Site pause updated.'; }
           else if (a === '/safety:flag') { await setFeatureFlag(f.get('enabled') === '1', p.id); flash = 'Auto-publish flag updated.'; }
@@ -102,8 +103,13 @@ export function createDashboardServer() {
           else return send(404, page(p, 'Not found', ''));
         } catch (e: any) { flash = `Refused: ${e.code ?? e.message}`; err = true; }
       }
-      const site = await mainSite();
-      if (!site) return send(200, page(p, 'No site', '<p>No site configured. Run the seed script.</p>'));
+      const site = await selectedSite(req, url);
+      if (!site) return send(200, page(p, 'No site', '<p>No site configured. Create one under Sites or run the seed script.</p>'));
+      if (url.searchParams.get('site') === site.id) extraCookie.push(`pubos_site=${site.id}; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000`);
+      const allSites = await sitesAll();
+      selectorHtml = `<form method="get" class="inline" action="${esc(path)}"><label class="m" for="sitesel">Site</label><select id="sitesel" name="site">${allSites.map((x: any) => `<option value="${x.id}"${x.id === site.id ? ' selected' : ''}>${esc(x.name)}${x.visibility === 'private' ? ' (private)' : ''}${x.paused ? ' (paused)' : ''}</option>`).join('')}</select><button>Switch</button></form>`;
+      const v5html = await v5Get(path, url, p, site, allSites, flash, err);
+      if (v5html !== null) return send(200, v5html);
       const demo = url.searchParams.get('demo') === '1';
       const demoToggle = `<p class="m">Showing <strong>${demo ? 'DEMO' : 'LIVE'}</strong> data only. <a href="?demo=${demo ? '0' : '1'}">Switch to ${demo ? 'live' : 'demo'}</a></p>`;
       // ------------------------------------------------------------------ pages
