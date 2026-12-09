@@ -3,7 +3,7 @@
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<meta content='fx-v2' name='theme-build'/>
+<meta content='fx-v3' name='theme-build'/>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#0369a1' name='theme-color'/>
@@ -290,7 +290,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <div><h3>Host Smart India</h3><ul><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/terms-of-use.html&quot;'>Terms of Use</a></li></ul></div>
 <div><h3>Our network</h3><ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a></li><li><a href='https://cybersecuritykios.blogspot.com/'>SafeOnline</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>GrowOnline</a></li><li><a href='https://e-commerce-techai.blogspot.com/'>ShopSmart</a></li><li><a href='https://education-skills-techai.blogspot.com/'>SkillUp</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>WFHJobs</a></li></ul></div>
 </div>
-<small>&#169; 2026 Host Smart India. Plans, limits and prices change. Some links may be affiliate links.</small>
+<small>&#169; 2026 Host Smart India, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Plans, limits and prices change. Some links may be affiliate links.</small>
 </div></footer>
 </body>
 </html>

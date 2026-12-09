@@ -49,7 +49,7 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<meta content='fx-v2' name='theme-build'/>
+<meta content='fx-v3' name='theme-build'/>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#0e7a5f' name='theme-color'/>
@@ -134,7 +134,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <div><h3>Work From Home Jobs</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
 </div>
-<small>&#169; 2026 Work From Home Jobs. We never charge to apply. Pay and openings change, so confirm on the employer&#8217;s official page before you apply.</small>
+<small>&#169; 2026 Work From Home Jobs, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. We never charge to apply. Pay and openings change, so confirm on the employer&#8217;s official page before you apply.</small>
 </div></footer>
 </body>
 </html>
@@ -165,7 +165,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest jobs and guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Job types we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>WFH<em>Jobs</em></span></a><p>Genuine work from home jobs and earning guides for India. No fees, no fake offers, and every job shows how we checked it.</p></div><div><h3>Work From Home Jobs</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Work From Home Jobs. Facts are checked on official sources; prices and limits change.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>WFH<em>Jobs</em></span></a><p>Genuine work from home jobs and earning guides for India. No fees, no fake offers, and every job shows how we checked it.</p></div><div><h3>Work From Home Jobs</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Work From Home Jobs, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Facts are checked on official sources; prices and limits change.</small></div></footer>
 </body></html>"""
 open('themes/wfh-preview.html','w').write(pv)
 print('ok')

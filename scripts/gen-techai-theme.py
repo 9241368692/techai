@@ -49,7 +49,7 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<meta content='fx-v2' name='theme-build'/>
+<meta content='fx-v3' name='theme-build'/>
 <b:include data='blog' name='all-head-content'/>
 <title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | AI models explained simply<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
@@ -131,7 +131,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <div><h3>TechAI</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
 </div>
-<small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change, so always confirm on the maker&#8217;s site.</small>
+<small>&#169; 2026 TechAI network. Facts are checked on official sources; prices and limits change, so always confirm on the maker&#8217;s site.</small>
 </div></footer>
 </body>
 </html>
@@ -162,7 +162,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Models we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p></div><div><h3>TechAI</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p></div><div><h3>TechAI</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 TechAI network. Facts are checked on official sources; prices and limits change.</small></div></footer>
 </body></html>"""
 open('themes/techai-preview.html','w').write(pv)
 print('ok')

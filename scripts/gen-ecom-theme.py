@@ -49,7 +49,7 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<meta content='fx-v2' name='theme-build'/>
+<meta content='fx-v3' name='theme-build'/>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#c2410c' name='theme-color'/>
@@ -134,7 +134,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <div><h3>Shop Smart India</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
 </div>
-<small>&#169; 2026 Shop Smart India. Some links are affiliate links and may earn us a commission. Prices and offers change, so check the store before you buy.</small>
+<small>&#169; 2026 Shop Smart India, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Some links are affiliate links and may earn us a commission. Prices and offers change, so check the store before you buy.</small>
 </div></footer>
 </body>
 </html>
@@ -165,7 +165,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest picks and guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Categories we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Shop<em>Smart</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p></div><div><h3>Shop Smart India</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Shop Smart India. Prices and offers change; check the store. Some links are affiliate links.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Shop<em>Smart</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p></div><div><h3>Shop Smart India</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Shop Smart India, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Prices and offers change; check the store. Some links are affiliate links.</small></div></footer>
 </body></html>"""
 open('themes/ecom-preview.html','w').write(pv)
 print('ok')
