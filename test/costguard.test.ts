@@ -6,7 +6,7 @@ let ctx: Ctx; const OWNER = 'owner:t';
 const M = async () => ({ db: await import('../src/db.ts'), cg: await import('../src/core/costguard.ts'), em: await import('../src/core/emergency.ts') });
 before(async () => { ctx = await bootstrap(); const m = await M(); await m.db.pool.query(`UPDATE app_state SET value='{"active": false}' WHERE key='kill_switch'`); });
 after(async () => { await ctx.cleanup(); });
-const reg = async (p: string, o: Partial<{ quota: number; period: 'minute' | 'day' | 'month'; exp: Date }> = {}) => { const m = await M(); await m.cg.registerZeroCostProvider(m.db.pool, { provider: p, kind: 'model', evidenceUrl: 'https://provider.example/pricing', evidenceNote: 'free tier, billing disabled', expiresAt: o.exp ?? new Date(Date.now() + 864e5), approvedBy: OWNER, quotaLimit: o.quota ?? 100, quotaPeriod: o.period ?? 'day' }); };
+const reg = async (p: string, o: Partial<{ quota: number; period: 'minute' | 'day' | 'month'; exp: Date }> = {}) => { const m = await M(); await m.cg.registerZeroCostProvider(m.db.pool, { provider: p, kind: 'model', evidenceUrl: 'https://provider.example/pricing', evidenceNote: 'free tier, billing disabled', expiresAt: o.exp ?? new Date(Date.now() + 864e5), approvedBy: OWNER, quotaLimit: o.quota ?? 100, quotaPeriod: o.period ?? 'day', billingDisabledEvidence: '2026-12-09 owner: no billing account attached', commercialUseOk: true }); };
 
 test('positive estimated cost is ALWAYS denied (cap is INR 0)', async () => {
   const m = await M(); await reg('p1');
@@ -70,4 +70,19 @@ test('withZeroCost never falls back to another provider', async () => {
   const m = await M(); await reg('only', { quota: 1 });
   await m.cg.withZeroCost('only', null, async () => 1);
   await assert.rejects(m.cg.withZeroCost('only', null, async () => 2), { code: 'COST:quota_exhausted' });
+});
+
+test('V5: billable providers need billing-disabled evidence; per-site fair share; resource pressure stops non-essential calls', async () => {
+  const m = await M();
+  await m.cg.registerZeroCostProvider(m.db.pool, { provider: 'nobill', kind: 'model', evidenceUrl: 'https://p.example/pricing', evidenceNote: 'free tier', expiresAt: new Date(Date.now() + 864e5), approvedBy: OWNER, quotaLimit: 10, quotaPeriod: 'day' });
+  await assert.rejects(m.cg.guardCall({ provider: 'nobill', estimatedInr: 0 }), /billing_not_verified/);
+  await m.cg.registerZeroCostProvider(m.db.pool, { provider: 'fair', kind: 'other', evidenceUrl: 'https://p.example/free', evidenceNote: 'free', expiresAt: new Date(Date.now() + 864e5), approvedBy: OWNER, quotaLimit: 10, quotaPeriod: 'day', perSiteShare: 0.3 });
+  const { one, pool } = m.db; const a = (await one(pool, `INSERT INTO sites(slug,name) VALUES ('fa','A') RETURNING id`)).id, b = (await one(pool, `INSERT INTO sites(slug,name) VALUES ('fb','B') RETURNING id`)).id;
+  for (let i = 0; i < 3; i++) await m.cg.guardCall({ provider: 'fair', estimatedInr: 0, siteId: a });
+  await assert.rejects(m.cg.guardCall({ provider: 'fair', estimatedInr: 0, siteId: a }), /site_fair_share_exhausted/);
+  await m.cg.guardCall({ provider: 'fair', estimatedInr: 0, siteId: b });          // the other site still gets its share
+  await pool.query(`INSERT INTO resource_samples(at, load1, mem_free_mb, disk_free_mb, pressure) VALUES (now(), 9, 50, 100, true)`);
+  await assert.rejects(m.cg.guardCall({ provider: 'fair', estimatedInr: 0, siteId: b }), /resource_pressure/);
+  await m.cg.guardCall({ provider: 'fair', estimatedInr: 0, siteId: b, essential: true });   // essential work (e.g. takedown) continues
+  await pool.query(`DELETE FROM resource_samples`);
 });

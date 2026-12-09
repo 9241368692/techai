@@ -83,7 +83,7 @@ CREATE TABLE source_registry(
   domain text PRIMARY KEY CHECK (domain ~ '^[a-z0-9.-]+$'),
   label text NOT NULL, kind text NOT NULL CHECK (kind IN ('official','regulator','employer','publisher_feed','dataset','other')),
   terms_url text NOT NULL, terms_checked_at timestamptz NOT NULL, allowed boolean NOT NULL DEFAULT false,
-  min_interval_sec int NOT NULL DEFAULT 10 CHECK (min_interval_sec >= 1), last_fetch_at timestamptz,
+  min_interval_sec int NOT NULL DEFAULT 10 CHECK (min_interval_sec >= 0), last_fetch_at timestamptz,
   approved_by text, notes text NOT NULL DEFAULT ''
 );
 CREATE TABLE fetch_cache(

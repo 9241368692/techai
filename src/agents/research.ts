@@ -1,11 +1,11 @@
 import { pool, one, type Q } from '../db.ts';
-import { safeFetch, type FetchOpts } from '../lib/ssrf.ts';
-import { withZeroCost } from '../core/costguard.ts';
+import { type FetchOpts } from '../lib/ssrf.ts';
+import { authorizedFetch } from './fetcher.ts';
 import { scanInjection, wrapUntrusted } from '../lib/inject.ts';
 import { upsertSource } from '../content.ts';
 import { textOf } from '../lib/sanitize.ts';
 
-export const WEB_PROVIDER = 'web_fetch';     // allowlisted, zero-cost, quota-limited public fetching
+export { WEB_PROVIDER } from './fetcher.ts';
 const decode = (s: string) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
 export interface FeedItem { title: string; url: string; publishedAt: Date | null; summary: string; }
 /** Minimal RSS 2.0 / Atom parser (no external deps). Content is untrusted data. */
@@ -22,8 +22,8 @@ export function parseFeed(xml: string, allowHttp = false): FeedItem[] {
   return items;
 }
 /** B02: fetch an approved feed under the zero-cost guard; flag injection payloads; store dated source rows. */
-export async function discoverFromFeed(feedUrl: string, taskId: string | null, o: FetchOpts = {}) {
-  const r = await withZeroCost(WEB_PROVIDER, taskId, () => safeFetch(feedUrl, o));
+export async function discoverFromFeed(feedUrl: string, taskId: string | null, o: FetchOpts = {}, siteId: string | null = null) {
+  const r = await authorizedFetch(feedUrl, { taskId, siteId, fetchOpts: o, maxAgeSec: 1800 });
   if (r.status !== 200) throw new Error(`feed http ${r.status}`);
   const out: { title: string; url: string; sourceId: string; flagged: string[] }[] = [];
   for (const it of parseFeed(r.text, !!o.allowLoopbackForTests).slice(0, 25)) {
@@ -34,8 +34,8 @@ export async function discoverFromFeed(feedUrl: string, taskId: string | null, o
   return out;
 }
 /** Fetch a source page for fact-checking / plagiarism checks (untrusted; capped; stored as an excerpt). */
-export async function fetchSourceText(q: Q, url: string, taskId: string | null, o: FetchOpts = {}) {
-  const r = await withZeroCost(WEB_PROVIDER, taskId, () => safeFetch(url, o));
+export async function fetchSourceText(q: Q, url: string, taskId: string | null, o: FetchOpts = {}, siteId: string | null = null) {
+  const r = await authorizedFetch(url, { taskId, siteId, fetchOpts: o });
   if (r.status !== 200) throw new Error(`source http ${r.status}`);
   const text = textOf(r.text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')).slice(0, 40000);
   const scan = scanInjection(text);

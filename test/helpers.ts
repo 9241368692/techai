@@ -44,3 +44,8 @@ export const SRC_A = 'https://example.org/open-source-evaluation-guide';
 export const SRC_B = 'https://example.net/small-team-tooling-report';
 export const excerptA = 'The guide recommends a four week pilot with a defined success measure before any organisation commits to an open source tool, and advises reviewing licence terms and security defaults first.';
 export const excerptB = 'The report found that maintainer responsiveness and documented data export formats were the strongest predictors of successful migrations for teams with fewer than fifty staff.';
+/** Tests fetch from loopback fixture servers: authorise them like the owner would authorise a real source (interval 0 = no politeness delay for local fixtures only). */
+export async function authoriseLoopbackSources() {
+  const { pool } = await import('../src/db.ts'); const { registerSource } = await import('../src/agents/fetcher.ts');
+  for (const d of ['127.0.0.1', 'localhost']) await registerSource(pool, { domain: d, label: `test fixture ${d}`, kind: 'other', termsUrl: 'internal:test-fixture', approvedBy: 'owner:test', minIntervalSec: 0 });
+}

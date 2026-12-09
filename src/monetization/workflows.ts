@@ -4,6 +4,7 @@ import { audit } from '../core/audit.ts';
 import { sha256, token } from '../lib/crypto.ts';
 import { safeFetch, type FetchOpts } from '../lib/ssrf.ts';
 import { withZeroCost } from '../core/costguard.ts';
+import { authorizedFetch, registerSource } from '../agents/fetcher.ts';
 import { WEB_PROVIDER } from '../agents/research.ts';
 import { MonetizationError, isOwner } from './service.ts';
 
@@ -119,7 +120,8 @@ export async function verifyJob(jobId: string, actor: string, opts: FetchOpts = 
   const u = new URL(j.apply_url), dom = j.employer_domain.replace(/^www\./, '');
   const domainMatch = u.hostname === dom || u.hostname.endsWith('.' + dom);
   let confirmed = false, detail = '';
-  if (domainMatch) { try { const r = await withZeroCost(WEB_PROVIDER, null, () => safeFetch(j.apply_url, opts)); const toks = j.title.toLowerCase().split(/\s+/).filter((t: string) => t.length > 3); const hay = r.text.toLowerCase(); confirmed = r.status === 200 && toks.length > 0 && toks.filter((t: string) => hay.includes(t)).length / toks.length >= 0.6; detail = `http ${r.status}`; } catch (e) { detail = String((e as Error).message).slice(0, 100); } }
+  if (domainMatch && actor.startsWith('owner:')) await registerSource(pool, { domain: dom, label: `${j.employer_name} (employer)`, kind: 'employer', termsUrl: `https://${dom}/robots.txt`, approvedBy: actor, minIntervalSec: 30, notes: 'single-page job verification authorised by owner' }).catch(() => {});
+  if (domainMatch) { try { const r = await authorizedFetch(j.apply_url, { siteId: j.site_id, fetchOpts: opts, maxAgeSec: 3600 }); const toks = j.title.toLowerCase().split(/\s+/).filter((t: string) => t.length > 3); const hay = r.text.toLowerCase(); confirmed = r.status === 200 && toks.length > 0 && toks.filter((t: string) => hay.includes(t)).length / toks.length >= 0.6; detail = `http ${r.status}`; } catch (e) { detail = String((e as Error).message).slice(0, 100); } }
   const noFee = !/(registration fee|security deposit|processing fee|pay to apply)/i.test(j.description);
   const verification = { employer_domain_checked: true, apply_url_matches_domain: domainMatch, no_applicant_fee: noFee, listing_confirmed_at_source: confirmed, detail, checked_at: new Date().toISOString() };
   const pass = domainMatch && noFee && confirmed;

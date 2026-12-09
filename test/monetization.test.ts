@@ -2,7 +2,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
-import { bootstrap, type Ctx } from './helpers.ts';
+import { authoriseLoopbackSources, bootstrap, type Ctx } from './helpers.ts';
 import { setupSite } from './fixtures.ts';
 
 let ctx: Ctx; let siteId: string; let srv: http.Server; let base: string;
@@ -10,7 +10,7 @@ const OWNER = 'owner:test-founder';
 const T = { loopback: { allowLoopbackForTests: true } };
 const M = async () => ({ db: await import('../src/db.ts'), svc: await import('../src/monetization/service.ts'), wf: await import('../src/monetization/workflows.ts'), em: await import('../src/core/emergency.ts'), cg: await import('../src/core/costguard.ts') });
 before(async () => {
-  ctx = await bootstrap(); siteId = await setupSite();
+  ctx = await bootstrap(); await authoriseLoopbackSources(); siteId = await setupSite();
   srv = http.createServer((req, res) => {
     if (req.url === '/job') { res.setHeader('content-type', 'text/html'); res.end('<h1>Senior Data Engineer</h1><p>Apply for the Senior Data Engineer role</p>'); }
     else if (req.url === '/ok') res.end('fine'); else { res.statusCode = 404; res.end('nope'); }
