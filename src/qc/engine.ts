@@ -44,7 +44,7 @@ export async function runQc(q: Q, revisionId: string): Promise<QcResult> {
   // ---- V5 anti-slop: every statistic must be sourced; the article must carry concrete original value (A10)
   if (!isPage) {
     ran.push('unsourced_statistics');
-    const claimText = claims.filter((c: any) => c.verified).map((c: any) => String(c.text)).join(' | ').toLowerCase();
+    const claimText = claims.filter((c: any) => c.verified).map((c: any) => String(c.claim ?? '')).join(' | ').toLowerCase();
     const stats = [...text.matchAll(/(?:₹|rs\.?\s?|\$|€|£)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|m|bn|million|billion|crore|lakh))?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|percent|per cent|x\b|times\b|million|billion|crore|lakh)/gi)].map((m) => m[0]);
     const num = (x: string) => (x.match(/\d[\d,]*(?:\.\d+)?/) ?? [''])[0].replace(/,/g, '');
     const unsourced = [...new Set(stats)].filter((st) => { const n = num(st); return n && !claimText.replace(/,/g, '').includes(n); });

@@ -60,7 +60,7 @@ export async function runEditorialTask(taskId: string, deps: Deps): Promise<{ st
     // ---- B04 research: fetch + store sources (untrusted)
     await setTask(taskId, 'researching');
     const sources: { url: string; title: string | null; text: string }[] = [];
-    for (const u of t.sourceUrls) { const s = await fetchSourceText(pool, u, taskId, deps.fetchOpts); sources.push({ url: u, title: null, text: s.text }); }
+    for (const u of t.sourceUrls) { const s = await fetchSourceText(pool, u, taskId, deps.fetchOpts, task.site_id); sources.push({ url: u, title: null, text: s.text }); }
     await result(taskId, 'B04', 'completed', { evidence: sources.map((s) => ({ url: s.url, chars: s.text.length })) });
     // ---- B06 asset, B05 draft (+ bounded revision loop driven by independent QC feedback)
     await setTask(taskId, 'drafting');

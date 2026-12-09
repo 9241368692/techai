@@ -133,3 +133,16 @@ test('DB gate: no original value evidence can never be released, even with a for
   const r = await m.db.one(m.db.pool, `INSERT INTO reviews(revision_id,reviewer,kind,decision,score,hard_block,policy_version,content_hash,evidence) VALUES ($1,'B07','qc','approve',100,false,'pol-2026-12-v1',$2,'{"checks_run":["x"]}') RETURNING id`, [d.revisionId, rev.content_hash]);
   await assert.rejects(m.rel.requestRelease(d.revisionId, r.id, 'B01'), { code: 'GATE:no_original_value_evidence' });
 });
+test('A10 positive case: a statistic that appears in a verified, sourced claim is allowed', async () => {
+  const m = await M();
+  const body = goodBody().replace('</p>', ' The guide recommends a four week pilot, and the report covered teams with fewer than fifty staff.</p>');
+  const d = await draft(siteId, { title: 'Sourced Figures Are Fine When Verified', bodyHtml: body.replace('four week', '4 week').replace('</p>', ' Pilots ran 4 times longer in practice.</p>') });
+  await m.fc.verifyClaims(d.revisionId); const q = await m.qc.auditRevision(d.revisionId);
+  assert.ok(q.hardBlocks.some((h) => h.code === 'unsourced_statistic'), '"4 times" is not in any claim');
+  const { upsertSource } = await import('../src/content.ts'); const SRC_C = 'https://example.com/pilot-outcomes';
+  await upsertSource(m.db.pool, { url: SRC_C, title: 'Pilot outcomes', publishedAt: new Date(Date.now() - 10 * 864e5), excerpt: 'About 60% of pilots in the guide were judged successful by the teams that ran them, according to the follow-up survey.' });
+  const ok = await draft(siteId, { title: 'Verified Percentages Pass The Statistic Check', bodyHtml: goodBody().replace('</p>', ' Roughly 60% of pilots in the guide were judged successful.</p>'),
+    claims: [{ text: 'The guide recommends a four week pilot with a defined success measure before an organisation commits to an open source tool', sourceUrls: [SRC_A] }, { text: 'The report found maintainer responsiveness and documented data export formats were the strongest predictors of successful migrations', sourceUrls: ['https://example.net/small-team-tooling-report'] }, { text: 'About 60% of pilots in the guide were judged successful', sourceUrls: [SRC_C] }] });
+  await m.fc.verifyClaims(ok.revisionId); const q2 = await m.qc.auditRevision(ok.revisionId);
+  assert.equal(q2.hardBlocks.length, 0, JSON.stringify(q2.hardBlocks));
+});
