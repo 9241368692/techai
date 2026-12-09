@@ -116,11 +116,22 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .foot:not(.cf-open) .contact-form-widget,.foot:not(.cf-open) form[name=contact-form],.foot:not(.cf-open) .contact-form-name,.foot:not(.cf-open) .contact-form-email,.foot:not(.cf-open) .contact-form-email-message,.foot:not(.cf-open) .contact-form-button,.foot:not(.cf-open) .contact-form-error-message,.foot:not(.cf-open) .contact-form-success-message,.foot:not(.cf-open) .ContactForm label,.foot:not(.cf-open) .ContactForm input,.foot:not(.cf-open) .ContactForm textarea{display:none!important}
 .foot.cf-open .ContactForm input,.foot.cf-open .ContactForm textarea{display:block!important}
 .foot.cf-open .ContactForm label{display:block!important}
+
+/* v6: on the Contact page the form moves into the page body, always open */
+.post-body .ContactForm.cf-page{max-width:460px;margin:1.4rem 0 0;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:.9rem;background:var(--bg)}
+.post-body .ContactForm.cf-page h3{display:block;background:none;color:var(--ink);padding:0;margin:0 0 .6rem;font-size:1.15rem;cursor:default}
+.post-body .ContactForm.cf-page h3:before,.post-body .ContactForm.cf-page h3:after{content:none}
+.post-body .ContactForm.cf-page .widget-content,.post-body .ContactForm.cf-page .contact-form-widget,.post-body .ContactForm.cf-page form{display:block!important}
+.post-body .ContactForm.cf-page label,.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{display:block!important}
+.post-body .ContactForm.cf-page label{font-size:.9rem;color:var(--mut);margin-top:.5rem}
+.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.2rem 0 .3rem}
+.post-body .ContactForm.cf-page textarea{height:6rem}
+.post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
 ]]></b:skin>
 <script>//<![CDATA[
 (function(){var K='techai-theme',d=document.documentElement;function set(m){if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}
 try{set(localStorage.getItem(K));}catch(e){}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){var f=t.closest('.foot');if(f)f.classList.toggle('cf-open');t.parentNode.classList.toggle('open');}});if(/\/p\/contact/.test(location.pathname)){document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.foot .ContactForm');if(c)c.classList.add('open');var f=document.querySelector('.foot');if(f)f.classList.add('cf-open');});}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){var f=t.closest('.foot');if(f)f.classList.toggle('cf-open');t.parentNode.classList.toggle('open');}});if(/\/p\/contact/.test(location.pathname)){document.addEventListener('DOMContentLoaded',function(){var c=document.querySelector('.foot .ContactForm'),b=document.querySelector('.post-body');if(c&&b){c.classList.add('cf-page');b.appendChild(c);}else if(c){c.classList.add('open');var f=document.querySelector('.foot');if(f)f.classList.add('cf-open');}});}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{localStorage.setItem(K,m);}catch(x){}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');});})();
 //]]></script>
 

@@ -108,3 +108,14 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .foot:not(.cf-open) .contact-form-widget,.foot:not(.cf-open) form[name=contact-form],.foot:not(.cf-open) .contact-form-name,.foot:not(.cf-open) .contact-form-email,.foot:not(.cf-open) .contact-form-email-message,.foot:not(.cf-open) .contact-form-button,.foot:not(.cf-open) .contact-form-error-message,.foot:not(.cf-open) .contact-form-success-message,.foot:not(.cf-open) .ContactForm label,.foot:not(.cf-open) .ContactForm input,.foot:not(.cf-open) .ContactForm textarea{display:none!important}
 .foot.cf-open .ContactForm input,.foot.cf-open .ContactForm textarea{display:block!important}
 .foot.cf-open .ContactForm label{display:block!important}
+
+/* v6: on the Contact page the form moves into the page body, always open */
+.post-body .ContactForm.cf-page{max-width:460px;margin:1.4rem 0 0;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:.9rem;background:var(--bg)}
+.post-body .ContactForm.cf-page h3{display:block;background:none;color:var(--ink);padding:0;margin:0 0 .6rem;font-size:1.15rem;cursor:default}
+.post-body .ContactForm.cf-page h3:before,.post-body .ContactForm.cf-page h3:after{content:none}
+.post-body .ContactForm.cf-page .widget-content,.post-body .ContactForm.cf-page .contact-form-widget,.post-body .ContactForm.cf-page form{display:block!important}
+.post-body .ContactForm.cf-page label,.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{display:block!important}
+.post-body .ContactForm.cf-page label{font-size:.9rem;color:var(--mut);margin-top:.5rem}
+.post-body .ContactForm.cf-page input,.post-body .ContactForm.cf-page textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.2rem 0 .3rem}
+.post-body .ContactForm.cf-page textarea{height:6rem}
+.post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
