@@ -1,0 +1,52 @@
+<!--{"blog":"techai","title":"Gemini API Free Tier Explained: What You Get, the Limits, and When You Pay","labels":["AI","Gemini","Guides"]}-->
+<p>If you want to build something with Google's Gemini models — a chatbot, a writing helper, a small automation — you can start without paying anything. But "free" comes with rules that matter: how many requests you get, what happens to the data you send, and what flips your project into paid billing. This guide explains each of them in plain language, based on Google's own documentation (links at the end).</p>
+
+<h2>What the free tier actually includes</h2>
+<p>Google offers the Gemini API in two tiers. The free tier gives limited access to a set of models, with input and output tokens at no charge, and you also get Google AI Studio — the web tool where you create API keys and test prompts. The paid tier adds higher rate limits, the Batch API (which Google lists at a 50% lower cost), context caching and access to its most advanced models.</p>
+<p>Not every model is on the free tier. Google's pricing page marks each model as either available free of charge or paid-only, and the list changes as new models launch. Before you build, open the pricing page and check that the exact model you plan to call is marked free.</p>
+
+<h2>The most important difference: what happens to your data</h2>
+<p>This is the line many people miss. On the free tier, Google states that content you send is used to improve its products. On the paid tier, it is not. In practice:</p>
+<ul>
+<li><b>Fine for the free tier:</b> public information, blog drafts about public topics, experiments, learning projects.</li>
+<li><b>Not a good fit for the free tier:</b> customer data, private documents, anything covered by a confidentiality agreement or personal data of other people.</li>
+</ul>
+<p>If your project handles anything private, plan for the paid tier from day one rather than moving later.</p>
+
+<h2>How the limits work</h2>
+<p>Gemini API usage is limited in three ways at the same time:</p>
+<ul>
+<li><b>Requests per minute (RPM)</b></li>
+<li><b>Input tokens per minute (TPM)</b></li>
+<li><b>Requests per day (RPD)</b></li>
+</ul>
+<p>Going over any one of them returns a rate-limit error, even if you are well under the other two. Three details save a lot of confusion:</p>
+<ol>
+<li><b>Limits belong to the project, not the key.</b> Creating more API keys in the same Google Cloud project does not give you more quota.</li>
+<li><b>The daily count resets at midnight Pacific time.</b> For users in India that is around 1:30 pm IST (12:30 pm when US daylight saving time is in effect).</li>
+<li><b>The exact numbers live in AI Studio.</b> Google's documentation tells you to check your current limits on the rate-limit page inside AI Studio, which updates automatically if your tier changes.</li>
+</ol>
+
+<h2>What turns free into paid</h2>
+<p>Your project moves to the first paid tier when you set up billing in AI Studio and link an active billing account. Google says that upgrade usually takes effect almost immediately. Higher paid tiers are based on how much you have spent and how long ago your first payment was.</p>
+<p>The practical takeaway is simple: <b>if no billing account is linked, you stay on the free tier.</b> If you only want to experiment at zero cost, do not add billing to the project you use for the API — and be careful with Google Cloud "free trial credit" offers, which are a separate programme.</p>
+
+<h2>A sensible way to start</h2>
+<ol>
+<li>Create an API key in Google AI Studio inside a project with no billing account.</li>
+<li>Check the pricing page and pick a model marked free of charge.</li>
+<li>Open the rate-limit page in AI Studio and note your daily request limit.</li>
+<li>Build your app so it waits and retries when it gets a rate-limit error, instead of failing.</li>
+<li>Send only public or non-sensitive content while you are on the free tier.</li>
+</ol>
+
+<h2>Bottom line</h2>
+<p>The Gemini free tier is genuinely useful for learning, prototypes and small public projects. Treat it as a testing ground: watch the per-project limits, keep private data out of it, and move to a billed project deliberately — not by accident — when you need higher limits or data privacy.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Gemini API pricing — Google AI for Developers</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/rate-limits" rel="noopener" target="_blank">Gemini API rate limits — Google AI for Developers</a></li>
+<li><a href="https://ai.google.dev/gemini-api/terms" rel="noopener" target="_blank">Gemini API Additional Terms of Service</a></li>
+</ul>
+<p><small>Checked against Google's documentation on 9 December 2026. Limits and model lists change; always confirm on the linked pages.</small></p>

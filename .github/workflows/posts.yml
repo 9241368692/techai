@@ -1,0 +1,41 @@
+name: Publish hand-written posts
+# Runs when a file in posts/ changes. Each posts/*.html goes LIVE on its blog once (titles already on the blog are skipped).
+on:
+  push:
+    branches: [main]
+    paths: ['posts/**']
+  workflow_dispatch: {}
+concurrency:
+  group: techai-posts
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - name: Publish
+        id: publish
+        shell: bash
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: node scripts/publish-posts.ts 2>&1 | tee "$RUNNER_TEMP/posts.log"; exit ${PIPESTATUS[0]}
+      - name: Report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          d="$RUNNER_TEMP/r"; mkdir -p "$d"; cd "$d"
+          { echo "run ${{ github.run_id }} at $(date -u +%FT%TZ) result=${{ steps.publish.outcome }}"; grep -vE 'ya29\.|1//0|GOCSPX|AIza' "$RUNNER_TEMP/posts.log" 2>/dev/null | tail -n 40; } > posts-report.txt
+          git init -q -b techai-posts-log && git add -A
+          git -c user.name="techai-bot" -c user.email="techai-bot@users.noreply.github.com" commit -qm "posts run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:techai-posts-log
