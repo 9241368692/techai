@@ -90,3 +90,16 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .foot .ContactForm textarea{height:4.2rem;min-height:0;resize:vertical}
 .foot .ContactForm .contact-form-button-submit{padding:.4rem 1rem;font-size:.9rem;width:auto}
 .foot .ContactForm p{margin:.2rem 0}
+/* v4: collapse everything under the Contact button, small Powered by Blogger */
+.foot .ContactForm>*:not(h3):not(.widget-content),.foot .ContactForm .widget-content{display:none!important}
+.foot .ContactForm.open>*:not(h3){display:block!important}.foot .ContactForm.open .widget-content{display:block!important}
+.foot .ContactForm{max-width:320px;margin:.9rem 0 0}
+.foot .ContactForm.open .widget-content{background:#121933;border:1px solid #2a3456;border-radius:.7rem;padding:.7rem .8rem;margin-top:.6rem}
+.foot .ContactForm label,.foot .ContactForm .contact-form-name,.foot .ContactForm .contact-form-email,.foot .ContactForm .contact-form-email-message{font-size:.85rem}
+.foot .ContactForm form{margin:0}.foot .ContactForm form br{display:none}
+.foot .ContactForm input[type=text],.foot .ContactForm input[type=email]{height:2rem}
+.foot .ContactForm .contact-form-error-message,.foot .ContactForm .contact-form-success-message{font-size:.82rem}
+.foot .Attribution,.Attribution{font-size:.78rem;margin:.8rem 0 0;padding:0;opacity:.75;text-align:left}
+.Attribution .widget-content{text-align:left;font-size:.78rem}
+.Attribution svg,.Attribution img,.Attribution .blogger-logo,.Attribution a>*{width:1rem!important;height:1rem!important;max-width:1rem;vertical-align:middle;display:inline-block}
+.Attribution a{color:#aab4cf;text-decoration:none}
