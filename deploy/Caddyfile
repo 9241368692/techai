@@ -1,0 +1,8 @@
+# Caddy obtains and renews a free Let's Encrypt certificate automatically (ports 80/443 must be open).
+# Replace techai.duckdns.org with your final domain later; nothing else changes.
+techai.duckdns.org {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:8081
+}
+# The dashboard is NOT exposed publicly. Reach it with:  ssh -L 8082:127.0.0.1:8082 ubuntu@<server-ip>  then open http://localhost:8082

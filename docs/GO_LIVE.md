@@ -1,19 +1,32 @@
 # Go live and start earning (owner checklist)
 Everything below needs YOUR action or approval. Nothing is bought or activated automatically.
 
-## 1. Decide two things (cost decisions)
-- **Domain** (~a few hundred ₹/year; only unavoidable cost). AdSense and most networks expect your own domain with HTTPS. Choose the site name first.
-- **Hosting (free option):** Oracle Cloud Always Free VM (needs a Visa/Mastercard for a temporary verification hold, no charge on Always Free resources) or a server you already pay for. Free DNS + TLS via Cloudflare.
+## 1. Free domain now: techai.duckdns.org (₹0)
+1. Sign in at duckdns.org (Google/GitHub login), create subdomain **techai**, copy the token.
+2. Optional, in parallel: request **techai.eu.org** at nic.eu.org (free, but approval can take months). Switch to it later by changing one line in the Caddyfile and `--domain`.
+3. Later, when you approve a paid domain (e.g. techai.in), only the domain changes — no code change.
 
-## 2. Deploy (≈1 hour once you have server + domain)
+## 2. Free server and deploy (≈1 hour)
+1. Create an Oracle Cloud **Always Free** account (Visa/Mastercard needed for a temporary verification hold; RuPay usually fails). Create an Ubuntu VM (Ampere A1 or E2.1.Micro), open ports 80 and 443 in the security list and in the VM firewall.
+2. Point DuckDNS `techai` to the VM public IP (DuckDNS page or `deploy/duckdns-update.sh`).
+3. On the VM:
 ```
-git clone <this repo> && cd publishing-os && npm ci
-# Postgres 16 on the VM; then:
-APP_ENV=production PUBOS_DATABASE_URL=... PUBOS_SITE_DATABASE_URL=... npm run migrate
-# systemd units for: npm run site (8081), npm run dashboard (8082, localhost only), npm run worker
-# Reverse proxy (Caddy/nginx) with HTTPS: domain → :8081; dashboard only via SSH tunnel or a protected subdomain
+sudo apt update && sudo apt install -y postgresql caddy git    # Node 22: install from nodesource
+sudo useradd -r -m pubos && sudo mkdir -p /opt/publishing-os /var/lib/pubos && sudo chown pubos /opt/publishing-os /var/lib/pubos
+sudo -u postgres createuser pubos && sudo -u postgres createdb -O pubos pubos
+# copy this repo to /opt/publishing-os, then:
+cd /opt/publishing-os && npm ci
+sudo cp deploy/pubos.env.example /etc/pubos.env && sudo nano /etc/pubos.env      # set the two random secrets
+set -a; . /etc/pubos.env; set +a
+npm run migrate && node scripts/set-site.ts --name TechAI --domain techai.duckdns.org
+sudo cp deploy/pubos-*.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now pubos-site pubos-dashboard pubos-worker
+sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy       # HTTPS certificate is automatic
 ```
-Then in SQL/dashboard: set `sites.domain`, `sites.name`, `sites.publisher_identity` (legal name, address, contact email). Create the owner (`createOwner`), scan the TOTP QR, log in.
+4. Create your owner login (scan the TOTP QR in an authenticator app):
+`node -e "import('./src/core/auth.ts').then(async a=>console.log(await a.createOwner('you@example.com', process.argv[1])))" 'a-long-password'`
+5. Dashboard via SSH tunnel: `ssh -L 8082:127.0.0.1:8082 ubuntu@<vm-ip>` → http://localhost:8082. Set publisher identity, release the kill switch, un-pause the site.
+
+Note: AdSense approval is usually harder on a free subdomain than on your own domain. Build content on DuckDNS now; move to a real domain before applying if AdSense is refused.
 
 ## 3. Content first (weeks 1–8)
 - Add a free LLM key + zero-cost evidence (B05 drafting), or write/edit articles yourself.

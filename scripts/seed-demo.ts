@@ -21,7 +21,7 @@ import { goodBody, SRC_A, SRC_B, excerptA, excerptB } from '../test/helpers.ts';
 
 if (config.appEnv === 'production') throw new Error('Refusing to seed demo content in production');
 await migrateUp(config.databaseUrl);
-const site = await one(pool, `INSERT INTO sites(slug,name,publisher_identity,paused) VALUES ('signal-desk','The Signal Desk (working name)', '{}'::jsonb, false)
+const site = await one(pool, `INSERT INTO sites(slug,name,publisher_identity,paused) VALUES ('techai','TechAI', '{}'::jsonb, false)
   ON CONFLICT (slug) DO UPDATE SET paused=false RETURNING id`);
 await upsertSource(pool, { url: SRC_A, title: 'Open source evaluation guide (demo source)', publishedAt: new Date(Date.now() - 30 * 864e5), excerpt: excerptA });
 await upsertSource(pool, { url: SRC_B, title: 'Small team tooling report (demo source)', publishedAt: new Date(Date.now() - 60 * 864e5), excerpt: excerptB });

@@ -1,0 +1,15 @@
+[Unit]
+Description=TechAI Publishing OS (worker)
+After=network-online.target postgresql.service
+[Service]
+User=pubos
+WorkingDirectory=/opt/publishing-os
+EnvironmentFile=/etc/pubos.env
+ExecStart=/usr/bin/node src/worker.ts
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
