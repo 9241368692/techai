@@ -7,6 +7,9 @@ pg.types.setTypeParser(20, (v: string) => Number(v)); // bigint counts
 const opts = (url: string) => ({ connectionString: url, max: 10, options: '-c search_path=publishing,public' });
 export const pool = new pg.Pool(opts(config.databaseUrl));
 export const sitePool = new pg.Pool(opts(config.siteDatabaseUrl));
+// An idle client can be dropped by the server (restart, failover, admin termination). Without these handlers pg emits an
+// unhandled 'error' and the whole process crashes; with them the broken client is discarded and the pool reconnects.
+for (const [name, p] of [['main', pool], ['site', sitePool]] as const) p.on('error', (e) => console.error(`[db:${name}] idle client error: ${e.message}`));
 
 export type Q = { query: (text: string, params?: unknown[]) => Promise<pg.QueryResult<any>> };
 
