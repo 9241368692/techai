@@ -1,0 +1,69 @@
+<!--{"blog":"techai","title":"Qwen4-35B-A3B Explained (December 2026): Free Open Model From Alibaba","labels":["New Releases","Alibaba Qwen"],"topic_why":"Alibaba's first open Qwen4 model (Apache-2.0, 1M context) is new this week, free to download, and Qwen was not yet covered on TechAI.","sources":["https://huggingface.co/Qwen/Qwen4-35B-A3B"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/qwen4-35b-a3b-explained.jpg" alt="Qwen4-35B-A3B explained - TechAI new release, December 2026" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Qwen4-35B-A3B is a new open AI model from Alibaba's Qwen team that you can download for free under the Apache-2.0 licence. It reads text and images, handles very long inputs (about 1 million tokens), and is built so that only a small part of it works on each word. That makes it cheaper to run than its size suggests.</p>
+
+<h2>Quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Alibaba (Qwen team)</td></tr>
+<tr><th>Model name</th><td>Qwen4-35B-A3B</td></tr>
+<tr><th>Released</th><td>December 2026. The model card has an update note dated 7 December 2026 and gives no separate launch date</td></tr>
+<tr><th>Size</th><td>35 billion parameters, of which about 3 billion are active at a time</td></tr>
+<tr><th>Context window</th><td>1,048,576 tokens natively (about 1 million)</td></tr>
+<tr><th>Input</th><td>Text and images; the card's example code also shows video</td></tr>
+<tr><th>Licence</th><td>Apache-2.0 (free to use, including for business)</td></tr>
+<tr><th>Official page</th><td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener" target="_blank">Hugging Face model card</a></td></tr>
+</table>
+
+<h2>What is new, in simple words</h2>
+<p>"Open" means the model files are public. You can download them, run them on your own computer or server, and even build products on them. This is different from ChatGPT, Gemini or Claude, where the model stays on the company's servers.</p>
+<p>The name tells you the design. "35B" is the total size. "A3B" means only about 3 billion parts are active for each token (a token is roughly a short word). This is called a mixture-of-experts model. The model card says it has 256 experts and uses 8 of them, plus 1 shared one, for each token. Less work per token usually means faster and cheaper answers.</p>
+<p>Other points from the model card:</p>
+<ul>
+<li><b>Very long input:</b> a native 1 million token window, so you can give it long documents or big code projects at once.</li>
+<li><b>Thinking control:</b> you can set how hard it reasons: "xhigh", "high" (the default), "low" or "off". Turn it off for quick answers.</li>
+<li><b>Long output:</b> reasoning of up to 262,144 tokens and a final answer of up to 131,072 tokens.</li>
+<li><b>Qwen4 family:</b> the card calls Qwen4-Max the flagship of the series. This 35B model is the open one covered here.</li>
+</ul>
+
+<h2>Limits and things to know</h2>
+<ul>
+<li><b>Indian languages:</b> the model card does not list supported languages. We cannot say how well it handles Hindi or other Indian languages. Test it yourself before relying on it.</li>
+<li><b>Hardware:</b> the card gives no memory or GPU needs. The file is listed as 57 billion parameters in total (35B main model plus extra parts), so it is not a model for an ordinary laptop unless you use a smaller compressed version. Check the compressed (quantized) versions linked from the card.</li>
+<li><b>Benchmarks:</b> the card shows charts and scores, but many come from third parties or runs we could not check. We are not quoting any, so you are not misled by numbers.</li>
+<li><b>Setup is technical:</b> running it yourself needs tools such as vLLM, SGLang, llama.cpp or Ollama, and some options need extra code to be trusted (trust_remote_code).</li>
+<li><b>It can be wrong:</b> check important facts yourself. Do not use any AI for medical, legal or money decisions without a professional.</li>
+</ul>
+
+<h2>Price and free access</h2>
+<p>The model files are free to download under Apache-2.0, so the software itself costs ₹0. You pay only for the computer that runs it. The model card also recommends Alibaba's hosted service, Qwen Cloud, under the model name qwen4-35b-a3b. We did not verify a price page for it, so we do not quote any price. Check the official Qwen Cloud page for current rates and any free quota.</p>
+
+<h2>Who should use it</h2>
+<ul>
+<li><b>Developers and startups</b> who want an open model they can host themselves, with no per-word fee to a vendor.</li>
+<li><b>Teams with private data</b> who prefer to keep documents on their own servers.</li>
+<li><b>Students and hobbyists</b> who like to experiment, if they have suitable hardware or a hosted option.</li>
+</ul>
+<p>If you only want a simple chat app for daily use, the free plans of the big assistants are easier. Our guides to Claude and Google Gemini explain those.</p>
+
+<h2>How to try it</h2>
+<ol>
+<li>Open the <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener" target="_blank">official model card</a> and read the licence and usage notes.</li>
+<li>To run it yourself, follow the card's examples for vLLM or SGLang, or look at the compressed versions for llama.cpp or Ollama.</li>
+<li>To skip setup, use the hosted Qwen Cloud service named on the card, after checking its price page.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<h3>Is Qwen4-35B-A3B free?</h3>
+<p>The model files are free under the Apache-2.0 licence. Running them costs hardware or hosting money. A hosted service may charge.</p>
+<h3>Can I use it for my business?</h3>
+<p>Apache-2.0 generally allows commercial use. Read the licence text on the model card to be sure about your case.</p>
+<h3>What does "A3B" mean?</h3>
+<p>About 3 billion of the 35 billion parameters are active for each token. This keeps it faster and cheaper than a model that uses all its parts every time.</p>
+<h3>Does it work in Hindi?</h3>
+<p>The model card does not say which languages are supported, so we cannot confirm. Try your own Hindi examples first.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener" target="_blank">Qwen4-35B-A3B model card, Qwen on Hugging Face</a></li>
+</ul>
+<p><small>Facts checked on 9 December 2026 against the official Qwen model card. Release details, hosted prices and licence terms can change, so confirm on the official pages before you build or pay.</small></p>
