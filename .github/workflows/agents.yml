@@ -2,6 +2,9 @@ name: TechAI agents
 # Runs every 4 hours (and on demand). Free: GitHub Actions minutes on a private repo + a throwaway Postgres container.
 # State (the database) is kept ENCRYPTED on the branch "techai-state" between runs.
 on:
+  push:
+    branches: [main]
+    paths: ['blogger/config.json']
   schedule:
     - cron: '17 */4 * * *'
   workflow_dispatch: {}
@@ -36,6 +39,7 @@ jobs:
           cache: npm
 
       - name: Check secrets
+        id: secrets
         env:
           P: ${{ secrets.TECHAI_PASSPHRASE }}
         run: |
@@ -50,6 +54,7 @@ jobs:
           echo "PG=${{ job.services.postgres.id }}" >> "$GITHUB_ENV"
           echo "PUBOS_MASTER_KEY_FILE=$RUNNER_TEMP/master.key" >> "$GITHUB_ENV"
           echo "PUBOS_MEDIA_DIR=$RUNNER_TEMP/media" >> "$GITHUB_ENV"
+          echo "STATUS_FILE=$RUNNER_TEMP/status.md" >> "$GITHUB_ENV"
           echo "PUBOS_BACKUP_DIR=$RUNNER_TEMP/backups" >> "$GITHUB_ENV"
           echo "STATE_PASS=$(printf 'state:%s' "$P" | sha256sum | cut -c1-64)" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/media" "$RUNNER_TEMP/backups"
@@ -75,13 +80,15 @@ jobs:
         run: node src/migrate.ts up
 
       - name: Run agents
+        id: agents
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node src/blogger/run.ts
+        run: node src/blogger/run.ts 2>&1 | tee "$RUNNER_TEMP/run.log"; exit ${PIPESTATUS[0]}
+        shell: bash
 
       - name: Save state
         if: always() && steps.migrate.outcome == 'success'
@@ -105,3 +112,20 @@ jobs:
           path: ${{ runner.temp }}/state.dump.enc
           retention-days: 7
           if-no-files-found: ignore
+
+      # Plain-text run report (no secrets: step results, status page, last log lines) on branch "techai-log".
+      - name: Publish run report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          d="$RUNNER_TEMP/logbranch"; mkdir -p "$d"; cd "$d"
+          {
+            echo "run: ${{ github.run_id }}  at: $(date -u +%FT%TZ)  trigger: ${{ github.event_name }}"
+            echo "steps: secrets=${{ steps.secrets.outcome }} restore=${{ steps.restore.outcome }} migrate=${{ steps.migrate.outcome }} agents=${{ steps.agents.outcome }}"
+          } > last-run.txt
+          [ -f "$RUNNER_TEMP/status.md" ] && cp "$RUNNER_TEMP/status.md" status.md || echo "(no status page this run)" > status.md
+          [ -f "$RUNNER_TEMP/run.log" ] && tail -n 150 "$RUNNER_TEMP/run.log" | grep -vE 'ya29\.|1//0|GOCSPX|AIza' > run-log-tail.txt || true
+          git init -q -b techai-log && git add -A
+          git -c user.name="techai-bot" -c user.email="techai-bot@users.noreply.github.com" commit -qm "run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:techai-log

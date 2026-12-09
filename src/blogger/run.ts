@@ -5,7 +5,7 @@
 //    Deleting the draft = rejection. Expert-review industries are never drafted here (they need a qualified expert).
 //  - Verified jobs: DRAFTS on the jobs blog. Owner publishes = listing approved. Closed/stale jobs are reverted to draft.
 //  - Everything is reported in one GitHub issue ("TechAI status") + the run summary.
-import { readFileSync, appendFileSync } from 'node:fs';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
 import { pool, all, one } from '../db.ts';
 import { processOutbox } from '../core/outbox.ts';
 import { releaseHandlers, ownerReview, releaseReviewed, GateError } from '../publish/release.ts';
@@ -197,6 +197,7 @@ async function report(needs: Need[], log: string[], out: Record<string, unknown>
     ...(fail.length ? ['## Recent task problems', ...fail.map((f: any) => `- ${f.status}: ${String(f.err ?? '').slice(0, 160)}`), ''] : []),
     `<details><summary>Raw run output</summary>\n\n\`\`\`json\n${JSON.stringify(out, null, 1).slice(0, 6000)}\n\`\`\`\n</details>`].join('\n');
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, md);
+  if (env.STATUS_FILE) writeFileSync(env.STATUS_FILE, md);
   if (env.GITHUB_TOKEN && env.GITHUB_REPOSITORY) {
     const gh = (path: string, init: RequestInit = {}) => fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}${path}`, { ...init, headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' } });
     try {
