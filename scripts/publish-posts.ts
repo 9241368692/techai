@@ -8,6 +8,10 @@ const blogs: Record<string, string> = { techai: cfg.techai?.blog_id, jobs: cfg.j
 const client = new BloggerClient({ clientId: process.env.GOOGLE_CLIENT_ID ?? '', clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '', refreshToken: process.env.BLOGGER_REFRESH_TOKEN ?? '' });
 const dir = new URL('../posts/', import.meta.url);
 let failed = 0;
+try {   // diagnostics (no secrets): which blogs can this token's Google account manage?
+  const me = await client.call('GET', '/users/self/blogs?view=ADMIN');
+  console.log('token account can manage:', JSON.stringify((me?.items ?? []).map((b: any) => ({ id: b.id, name: b.name, url: b.url }))));
+} catch (e) { console.log('diagnostic users/self/blogs failed:', (e as Error).message); }
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.html')).sort()) {
   const raw = readFileSync(new URL(f, dir), 'utf8'); const m = raw.match(/^<!--(\{.*?\})-->\s*/s);
   if (!m) { console.log(`skip ${f}: no header`); continue; }
