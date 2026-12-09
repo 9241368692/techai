@@ -153,7 +153,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest jobs and guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Job types we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Work From Home <em>Jobs</em></span></a><p>Genuine work from home jobs and earning guides for India. No fees, no fake offers, and every job shows how we checked it.</p></div><div><h3>Work From Home Jobs</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Work From Home Jobs. Facts are checked on official sources; prices and limits change.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Work From Home <em>Jobs</em></span></a><p>Genuine work from home jobs and earning guides for India. No fees, no fake offers, and every job shows how we checked it.</p></div><div><h3>Quick links</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Work From Home Jobs. Facts are checked on official sources; prices and limits change.</small></div></footer>
 </body></html>"""
 open('themes/wfh-preview.html','w').write(pv)
 print('ok')

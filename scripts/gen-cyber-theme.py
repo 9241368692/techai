@@ -153,7 +153,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Safety topics</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Safe Online <em>India</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p></div><div><h3>Safe Online India</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Safe Online India. Threats and advice change; check official sources.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Safe Online <em>India</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p></div><div><h3>Quick links</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Safe Online India. Threats and advice change; check official sources.</small></div></footer>
 </body></html>"""
 open('themes/cyber-preview.html','w').write(pv)
 print('ok')
