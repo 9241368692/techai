@@ -14,6 +14,7 @@ Two scheduled runs share this playbook:
 6. Plain words for a non-technical Indian reader, short sentences, no hype. Say limits and downsides too. Medical/legal/money advice: no.
 7. When the article is about Anthropic/Claude, end with the disclosure line used in `posts/2026-12-09-claude-models-explained.html`.
 8. Copyright: write in your own words; at most one short quote (under 15 words) per source.
+9. Blogger API pause: read `blogger/network.json` first. If `techai` is NOT in `"active"` (Google restricted API access on 9 Dec 2026, appeal pending), keep today's article in `posts/drafts/` with "Facts checked on" updated, push the draft, and report "API paused, draft ready". Do not move it to `posts/`, do not edit `network.json`, do not trigger workflows.
 
 ## Picking the topic (NIGHT run)
 Search the web for the last 7 days: new model releases/updates from Google, OpenAI, Anthropic, Meta, xAI, Mistral, DeepSeek, Alibaba Qwen, Sarvam, Microsoft, Amazon, NVIDIA and others. Confirm each candidate on the maker's own announcement/docs page. Prefer: (1) a brand-new model, (2) a big change in price or free access, (3) a new feature that changes which model to pick. Choose the one most useful to Indian readers. Note in the draft's JSON a `"topic_why"` field (one line) and `"sources"` list.

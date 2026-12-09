@@ -1,0 +1,55 @@
+# Network daily article playbook (6 blogs, read fully before every run)
+
+Owner: Anshu (replies in Hinglish). Repo: 9241368692/techai (this repo). Images repo: 9241368692/techai-assets (public, folder img/).
+TechAI has its own playbook (`docs/daily-article-playbook.md`). This one covers the other six blogs. Each blog has its own scheduled run, one hour apart, so Blogger never sees a burst:
+
+| IST | key | Blog | URL |
+|---|---|---|---|
+| 09:00 | techai | TechAI | techailatest.blogspot.com (own playbook) |
+| 10:00 | jobs | Work From Home Jobs | workfromhomejobsai.blogspot.com |
+| 11:00 | ecommerce | Shop Smart India | e-commerce-techai.blogspot.com |
+| 12:00 | education | Skill Up India | education-skills-techai.blogspot.com |
+| 13:00 | marketing | Grow Online India | digitalmarketing-techai.blogspot.com |
+| 14:00 | cyber | Safe Online India | cybersecuritykios.blogspot.com |
+| 15:00 | cloud | Host Smart India | cloud-hosting-ai.blogspot.com |
+
+Each run handles ONLY its own blog key and makes at most ONE article.
+
+## Rule 0: Blogger API pause (check first, every run)
+Google restricted Blogger API post access on 9 Dec 2026 and an appeal is pending. Read `blogger/network.json`:
+* If your blog key is NOT in `"active"`: write and verify the article as usual, but keep it in `posts/drafts/<today>-<slug>.html` (do not move it to `posts/`). Commit and push the draft. Report "API paused, draft ready" in the final message. Never edit `network.json` yourself.
+* If your key IS in `"active"`: move the article to `posts/` so the posts workflow publishes it. Also, if older drafts of your blog from paused days are waiting, leave them in drafts; publish only today's one article.
+* Never trigger workflows by API, never retry in a loop. If the posts report shows a 403 or 429 for your blog, stop and report it.
+
+## Hard rules
+1. Facts only from official pages opened in THIS run. Third-party sites may help find what is new; every figure (fee, price, limit, date, deadline, phone number, eligibility) must be confirmed on an official page and linked. Add "Facts checked on <date>" at the end.
+2. ₹0 spend: no paid tools, purchases or sign-ups. Never print, commit or ask for secrets. Never edit workflows or secrets. Never delete posts.
+3. No filler and no fake news. If nothing new and solid, write a useful evergreen guide for the blog's topic that is not yet covered.
+4. No repeated topics: list `posts/*.html` and `posts/drafts/*.html` (header `"blog"` = your key) first.
+5. Plain words for a non-technical Indian reader, short sentences, no hype. Say limits and downsides. No personal medical, legal or investment advice.
+6. Copyright: own words; at most one quote under 15 words per source.
+7. No affiliate links anywhere until the owner says a programme is approved (none is approved yet). No invented reviews, testimonials, ratings or "we tested" claims.
+
+## Per-blog rules
+* **jobs (Work From Home Jobs)** — topic: genuine work-from-home jobs and avoiding job scams. Only list a job with the employer's own official careers page link, opened this run; never a job that asks for any fee. Scam-alert posts cite official sources (cybercrime.gov.in, 1930, government/PIB advisories). Never promise income. Labels: Verified Jobs, Scam Alerts, Freelancing, Part-Time & Students, Homemakers, Skills & Courses.
+* **ecommerce (Shop Smart India)** — topic: honest buying guides and selling online in India. Specs from the brand's official page; never quote a live price as fixed (say "price on <date> was … on <official store>" or skip). Seller guides from the marketplace's official seller help pages. Labels: Buying Guides, Best Picks, Reviews, Offers & Sales, Sell Online, How We Choose.
+* **education (Skill Up India)** — topic: free courses, career skills, scholarships. Fees, dates and eligibility only from the provider's or government portal's official page (SWAYAM, NPTEL, NSP, university pages). Labels: Free Courses, Career Skills, Scholarships, Study Tips, Course Scams, How We Check.
+* **marketing (Grow Online India)** — topic: plain digital marketing for small businesses and creators in India. Platform rules and tool features only from official docs/help centres (Google, Meta, YouTube, LinkedIn). Labels: SEO, Social Media, Paid Ads, Analytics, Marketing Scams, How We Review Tools.
+* **cyber (Safe Online India)** — topic: everyday online safety. Sources: RBI, NPCI, CERT-In, cybercrime.gov.in, DoT/Sanchar Saathi, official app/vendor security pages. Always end with where to report fraud (1930 / cybercrime.gov.in). Labels: Scam Alerts, Account Safety, Phone & UPI, Data Breaches, Report Fraud, How We Check.
+* **cloud (Host Smart India)** — topic: hosting, VPS, domains, cloud basics for small sites. Plans, limits and prices only from the provider's own pricing/docs page; state currency as shown. Labels: Hosting Guides, VPS & Cloud, Domains & DNS, Free Tiers, Backups & Safety, How We Review.
+
+## Article format
+File: `posts/drafts/<YYYY-MM-DD IST today>-<slug>.html` (moved to `posts/` only if Rule 0 allows). First line is the header comment:
+`<!--{"blog":"<key>","title":"…","labels":["<1-2 labels from the list above>"],"topic_why":"…","sources":["url", …]}-->`
+Follow the style of the blog's existing posts (for example `posts/2026-12-09-upi-safety-6-rules-before-you-pay.html`): poster image, bold one-line answer, short sections with clear headings, a simple table or checklist where useful, "Questions people ask" (3–4 short answers), Sources list, "Facts checked on <date>". 600–900 words. Title plain, under 70 characters if possible.
+
+## Poster (unique for every article, never reuse an image)
+`python3 scripts/make-thumbnail.py OUT.jpg --kicker "<SHORT LABEL · MON YYYY>" --title "<short title>" --sub "<short line>" --fact "Label|Value" …` using only verified facts. Open the image with the Read tool and fix overlaps. Upload to `techai-assets/img/<slug>.jpg` (clone with `git clone --depth 1`, commit, `git -c push.negotiate=true push origin HEAD:main`). In the article use `https://raw.githubusercontent.com/9241368692/techai-assets/main/img/<slug>.jpg`, width 1280 height 720, with a descriptive alt.
+
+## Steps
+1. Read this playbook and `blogger/network.json` (Rule 0).
+2. Check existing topics for your key. Research (web search), confirm every fact on official pages, pick the most useful topic for Indian readers.
+3. Write the article and poster, verify, push the poster.
+4. Commit the article: in `posts/drafts/` if paused; else `git mv` to `posts/`. `git pull --rebase origin main` then `git -c push.negotiate=true push origin HEAD:main`.
+5. If published: wait ~90 s, `git fetch origin techai-posts-log && git show FETCH_HEAD:posts-report.txt`, find the `PUBLISHED … -> <url>` line for your title (check again up to 3 times, 20 min apart).
+6. Final message (short Hinglish): blog, title, live link or "draft ready (API paused)", why this topic, anything not verified.
