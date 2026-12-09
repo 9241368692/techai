@@ -1,0 +1,36 @@
+# TechAI daily article playbook (read fully before every run)
+
+Blog: TechAI, techailatest.blogspot.com — AI models explained simply for readers in India. Repo: 9241368692/techai (this repo). Images repo: 9241368692/techai-assets (public, folder img/).
+Two scheduled runs share this playbook:
+* **NIGHT run (23:12 IST)** researches and writes tomorrow's article as a DRAFT in `posts/drafts/`. It never publishes.
+* **MORNING run (09:00 IST)** re-checks the draft and publishes it (move to `posts/`, push). One article per day, never more.
+
+## Hard rules
+1. Facts only from the maker's official pages (docs, pricing, blog, model card) opened in THIS run. No rumours, leaks, "reportedly", benchmark claims you did not see on an official page, or numbers from memory. Third-party sites may only help you find what is new; every figure in the article must be confirmed on an official page.
+2. Every price, limit, date, model ID and plan needs the official source link and "Facts checked on <date>" in the article. Prices: say what currency the page shows; do not convert.
+3. Free-only: ₹0 spend, no paid tools or APIs, no purchases, no sign-ups. Never print, commit or ask for secrets. Never edit workflows or secrets. Never delete posts.
+4. No filler and no fake news. If nothing genuinely new happened, write a useful evergreen Model Guide for a family not yet covered (OpenAI/ChatGPT, xAI Grok, Meta Llama, Mistral, DeepSeek, Qwen, Sarvam, others) — never pad a thin story.
+5. Do not repeat a topic: list `posts/*.html`, `posts/drafts/*.html` and the live blog titles first. A big update to an already covered model may get a short "What changed" post, not a copy.
+6. Plain words for a non-technical Indian reader, short sentences, no hype. Say limits and downsides too. Medical/legal/money advice: no.
+7. When the article is about Anthropic/Claude, end with the disclosure line used in `posts/2026-12-09-claude-models-explained.html`.
+8. Copyright: write in your own words; at most one short quote (under 15 words) per source.
+
+## Picking the topic (NIGHT run)
+Search the web for the last 7 days: new model releases/updates from Google, OpenAI, Anthropic, Meta, xAI, Mistral, DeepSeek, Alibaba Qwen, Sarvam, Microsoft, Amazon, NVIDIA and others. Confirm each candidate on the maker's own announcement/docs page. Prefer: (1) a brand-new model, (2) a big change in price or free access, (3) a new feature that changes which model to pick. Choose the one most useful to Indian readers. Note in the draft's JSON a `"topic_why"` field (one line) and `"sources"` list.
+
+## Article format (Model Guide / New Release)
+File `posts/drafts/<YYYY-MM-DD of publish day>-<slug>.html`, first line is the header comment, then HTML like `posts/2026-12-09-claude-models-explained.html`:
+`<!--{"blog":"techai","title":"…","labels":["New Releases","<Family name>"],"topic_why":"…","sources":["url"]}-->`
+Allowed labels: New Releases, Model Guides, Comparisons, Best For, Free & Pricing, How To (+ one family label). Title: plain, includes the model name and month/year, under 70 characters if possible.
+Structure: thumbnail image, one-line answer in bold, Quick facts table, what's new/what it does well, limits, price and free access (with date checked), who should use it, how to try it, compared with (link to our earlier posts where relevant), Sources list, small note "Facts checked on <date>…". 600–900 words. Add 3–4 "Questions people ask" with short direct answers (good for search and AI answer engines).
+Thumbnail: `python3 scripts/make-thumbnail.py OUT.jpg --kicker "NEW RELEASE · <MON YYYY>" --title "<Model name>" --sub "<short line>" --fact "Label|Value" …` using ONLY verified facts. View the image (Read tool) and fix overlaps. Upload to `techai-assets/img/<slug>.jpg` (clone with `git clone --depth 1`, commit, push). Use `https://raw.githubusercontent.com/9241368692/techai-assets/main/img/<slug>.jpg` in the article, width 1280 height 720.
+
+## MORNING run steps
+1. Find the draft dated today in `posts/drafts/`. If none: do the NIGHT steps now (research + write), then continue.
+2. Re-open the official pages for every price/limit/date in the draft. If anything changed, fix the text; if you cannot verify something, remove the claim; if the whole article cannot be verified, do NOT publish — report why.
+3. Update "Facts checked on" to today's date. `git mv posts/drafts/<file> posts/<file>`, remove `topic_why`/`sources` from the header comment only if the publisher rejects extra keys (it ignores them), commit, push to main (`git -c push.negotiate=true push origin HEAD:main`).
+4. Wait ~90 seconds, then `git fetch origin techai-posts-log && git show FETCH_HEAD:posts-report.txt`. Expect a `PUBLISHED … -> <url>` line. If it says limit reached because setup pages are queued, wait for the next hourly run (check again up to 3 times, 20 min apart). If a 403 appears, Blogger's spam limiter is active: report it and do not retry in a loop.
+5. Final message (Hinglish, short): title, live link, one line why this topic, anything that could not be verified.
+
+## NIGHT run steps
+Research, pick topic, write the draft + thumbnail, push assets and push the draft to main (drafts folder is ignored by the publisher). Final message: draft title, why, sources used, open doubts.
