@@ -1,0 +1,357 @@
+{
+ "started_at": "2026-12-09T07:24:05.499Z",
+ "label": "STAGING FIXTURES — fictional \"Example\" organisations served locally; no real source, employer or provider was contacted",
+ "baseline_sites": {
+  "techai": "f6a8365a-2266-41ed-91b7-f4ebca3f2d7b",
+  "jobs": "cc45efc2-2815-4f81-8b60-b259df1ef36b"
+ },
+ "industries": {
+  "seeded": 51,
+  "added": 51
+ },
+ "engines_registered": 10,
+ "engine_viral": {
+  "feeds": 2,
+  "new_signals": 4,
+  "industry_evidence": 4,
+  "ranked_candidates": [
+   {
+    "topic": "Small businesses report surprise cloud bills in 2026 survey",
+    "industry": "cloud-computing",
+    "independent_sources": 2,
+    "age_hours": 5,
+    "evidence": "http://localhost:46499/survey"
+   },
+   {
+    "topic": "Example Cloud adds budget caps for small accounts",
+    "industry": "cloud-computing",
+    "independent_sources": 2,
+    "age_hours": 5,
+    "evidence": "http://127.0.0.1:46499/pricing"
+   },
+   {
+    "topic": "Universities expand quantum networking research",
+    "industry": "quantum-networking",
+    "independent_sources": 2,
+    "age_hours": 5,
+    "evidence": "http://localhost:46499/q2"
+   },
+   {
+    "topic": "Quantum networking testbed opens to startups",
+    "industry": "quantum-networking",
+    "independent_sources": 2,
+    "age_hours": 5,
+    "evidence": "http://127.0.0.1:46499/q1"
+   }
+  ],
+  "errors": [],
+  "note": "Signals are dated feed items; engagement is not measured or inferred."
+ },
+ "new_industry_discovered": {
+  "id": "quantum-networking",
+  "name": "Quantum Networking",
+  "state": "exploring",
+  "origin": "discovered",
+  "risk": "standard",
+  "evidence": 2
+ },
+ "engine_competitor": {
+  "observations": [
+   {
+    "publisher": "127.0.0.1",
+    "sample": 4,
+    "formats": {
+     "listicle": 1,
+     "how-to": 1,
+     "comparison": 1,
+     "explainer": 1
+    },
+    "cadence_per_week": null,
+    "patterns": {
+     "avg_title_words": 5.3,
+     "share_with_numbers": 25,
+     "share_questions": 25
+    }
+   }
+  ],
+  "hypotheses": [
+   "127.0.0.1: most frequent format \"listicle\" in a sample of 4 items — a hypothesis to pilot, not evidence of revenue."
+  ],
+  "limitations": "Public feed metadata only; no text copied; engagement and earnings are not inferred."
+ },
+ "engine_hybrid": {
+  "industries": [
+   {
+    "industry": "cloud-computing",
+    "score": null,
+    "queue": "exploratory",
+    "confidence": "partial",
+    "missing": [
+     "revenue",
+     "feasibility",
+     "affiliate"
+    ],
+    "exploratoryRank": 55.2,
+    "components": {
+     "revenue": null,
+     "demand": 40,
+     "feasibility": null,
+     "affiliate": null,
+     "evidence": 68,
+     "freshness": 93
+    }
+   },
+   {
+    "industry": "quantum-networking",
+    "score": null,
+    "queue": "exploratory",
+    "confidence": "partial",
+    "missing": [
+     "revenue",
+     "feasibility",
+     "affiliate"
+    ],
+    "exploratoryRank": 55.2,
+    "components": {
+     "revenue": null,
+     "demand": 40,
+     "feasibility": null,
+     "affiliate": null,
+     "evidence": 68,
+     "freshness": 93
+    }
+   }
+  ],
+  "scored": 0,
+  "exploratory": 4,
+  "rule": "Forecast components are labelled; RPM comes only from measured provider data (>=1000 pageviews / 28 days); missing => exploratory queue."
+ },
+ "b01_plan": {
+  "planned": 3,
+  "capacity": 3,
+  "used_this_week": 0,
+  "skipped": []
+ },
+ "cloud_task_sources": [
+  "http://127.0.0.1:46499/pricing",
+  "http://localhost:46499/survey"
+ ],
+ "llm_blocked_without_credentials": {
+  "status": "deferred",
+  "reason": "LLM blocked: no free model provider configured (owner: Setup → Models)"
+ },
+ "pipeline_run": {
+  "status": "approved",
+  "revisionId": "5c29f275-897b-428a-b945-2b974332e4df",
+  "releaseId": "012b6c9e-38c5-4213-a509-7be973d270ba"
+ },
+ "outbox_publish": {
+  "processed": 1,
+  "failed": 0,
+  "dead": 0
+ },
+ "published_article": {
+  "slug": "cloud-budget-caps-a-practical-routine-for-small-teams",
+  "industry_id": "cloud-computing",
+  "title": "Cloud Budget Caps: A Practical Routine for Small Teams",
+  "qc": 100,
+  "reviewer": "B07"
+ },
+ "task_trace": [
+  {
+   "agent_id": "B03",
+   "status": "completed",
+   "artifacts": "{\"note\": \"search volume is never invented\", \"intent\": \"informational\", \"search_volume\": null, \"canonical_slug\": \"example-cloud-adds-budget-caps-for-small-accoun"
+  },
+  {
+   "agent_id": "B04",
+   "status": "completed",
+   "artifacts": "{}"
+  },
+  {
+   "agent_id": "B03",
+   "status": "completed",
+   "artifacts": "{\"note\": \"search volume is never invented\", \"intent\": \"informational\", \"search_volume\": null, \"canonical_slug\": \"example-cloud-adds-budget-caps-for-small-accoun"
+  },
+  {
+   "agent_id": "B04",
+   "status": "completed",
+   "artifacts": "{}"
+  },
+  {
+   "agent_id": "B05",
+   "status": "completed",
+   "artifacts": "{\"hash\": \"a0c29dbd5a28ac6ddee25129811e09d125c5bab92ba7400a9ebb304a701f4127\", \"round\": 1, \"revision_id\": \"5c29f275-897b-428a-b945-2b974332e4df\"}"
+  },
+  {
+   "agent_id": "B07",
+   "status": "completed",
+   "artifacts": "{\"score\": 100, \"subscores\": {\"seo\": 10, \"facts\": 30, \"sources\": 20, \"language\": 15, \"originality\": 25}, \"hard_blocks\": []}"
+  },
+  {
+   "agent_id": "B01",
+   "status": "completed",
+   "artifacts": "{\"release_id\": \"012b6c9e-38c5-4213-a509-7be973d270ba\"}"
+  }
+ ],
+ "rejected_low_value": [
+  {
+   "title": "[FIXTURE] Padded Cloud Article With No Substance",
+   "score": 68,
+   "decision": "reject",
+   "hard_blocks": [
+    "no_original_value"
+   ],
+   "warnings": [
+    "boilerplate phrasing: 144 filler phrase(s)",
+    "low vocabulary diversity (0.05)",
+    "repeated sentences: only 7% unique",
+    "no internal link"
+   ]
+  },
+  {
+   "title": "[FIXTURE] Article With Invented Statistics",
+   "score": 77,
+   "decision": "reject",
+   "hard_blocks": [
+    "unsourced_statistic",
+    "no_original_value"
+   ],
+   "warnings": [
+    "no internal link"
+   ]
+  }
+ ],
+ "high_stakes_held": {
+  "needs_owner_review": true,
+  "expert_reviews_recorded": 0,
+  "state": "review (blocked until owner + qualified expert)"
+ },
+ "new_tenant": {
+  "domain": "clouddesk.techai.staging.test",
+  "created": true,
+  "visibility": "private"
+ },
+ "engine_jobs": {
+  "sources": 1,
+  "verified": 2,
+  "blocked": 1,
+  "blocked_reasons": {
+   "applicant_fee": 1
+  },
+  "expired": 0,
+  "hidden_stale": 0,
+  "awaiting_owner_publish": 2,
+  "errors": []
+ },
+ "jobs_owner_published": [
+  "Remote Data Annotator (Hindi)",
+  "Customer Support Associate"
+ ],
+ "engine_linkedin": {
+  "drafts_created": 1,
+  "delivery": "manual_required — LinkedIn article/newsletter publishing has no supported endpoint for this account; drafts are exported for the owner to post"
+ },
+ "engine_repurposing": {
+  "revisions_repurposed": 1,
+  "rights": "All variants are original, generated locally from approved text; every point maps to a verified claim (claim_refs)."
+ },
+ "engine_distribution": {
+  "accounts": 2,
+  "newly_queued": 1,
+  "sent": 1,
+  "retry": 0,
+  "blocked": 0,
+  "manual_drafts_waiting": 1
+ },
+ "mailer": {
+  "sent": 1,
+  "failed": 0,
+  "suppressed": 0,
+  "deferred": 0
+ },
+ "smtp_inbox": [
+  "reader@staging.test"
+ ],
+ "first_party_pageviews": {
+  "pv": 3
+ },
+ "fixture_revenue_import": {
+  "inserted": 1,
+  "updated": 0,
+  "duplicates": 0,
+  "ignored_stale_estimate": 0,
+  "rejected": []
+ },
+ "revenue_live_vs_demo": {
+  "live": "0",
+  "demo_fixture": "12.500000000000",
+  "note": "fixture import is flagged demo and excluded from live totals"
+ },
+ "cost_denials": [
+  "COST:positive_cost estimate=2",
+  "COST:provider_not_allowlisted",
+  "COST:unknown_cost"
+ ],
+ "isolation": {
+  "techai_article_on_jobs_host": 404,
+  "private_tenant_without_token": 404,
+  "private_tenant_with_token": 200
+ },
+ "backup_restore": {
+  "local_restore_ok": true,
+  "audit_chain_ok": true,
+  "offsite": {
+   "status": "ok",
+   "dest": "/tmp/pubos-offsite-staging-1R96QP/pubos-2026-12-09T07-24-08-146Z.sql.enc",
+   "sha256": "ad63c2c7db1669495115ed870d58318f33b475be95d03cae81aadd83db19a897"
+  }
+ },
+ "audit_chain": {
+  "ok": true,
+  "checked": 50,
+  "brokenAt": null
+ },
+ "engine_organic": {
+  "articles_checked": 1,
+  "hubs": {
+   "promoted": 0,
+   "demoted": 0
+  },
+  "noindex_hubs": 1,
+  "fixes": [],
+  "search_console": "unavailable (not connected)",
+  "built_in": [
+   "canonical",
+   "reciprocal hreflang + x-default",
+   "XML sitemap",
+   "RSS",
+   "NewsArticle/Breadcrumb/JobPosting data",
+   "max-image-preview:large"
+  ]
+ },
+ "engine_retention": {
+  "newsletter_cohorts": [
+   {
+    "week": "2026-12-07",
+    "confirmed": 1,
+    "unsubscribed": 0,
+    "retained_pct": 100
+   }
+  ],
+  "returning_readers": "unavailable — analytics are cookieless by design (no reader identifiers are stored)",
+  "experiment": "not proposed: 1 confirmed subscribers (< 200 needed for a meaningful test)"
+ },
+ "engine_formats": {
+  "decisions": [
+   {
+    "format": "explainer",
+    "articles": 1,
+    "views_28d": 3,
+    "decision": "pilot"
+   }
+  ],
+  "note": "Scaling a format needs >=3 published articles and measured first-party views; quality gates never change."
+ },
+ "finished_at": "2026-12-09T07:24:09.089Z"
+}

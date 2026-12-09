@@ -48,7 +48,7 @@ export async function hybrid(ctx: EngineCtx) {
     for (const sg of list.slice(0, 5)) {
       await pool.query(`INSERT INTO industry_opportunities(industry_id,site_id,locale,topic,topic_key,components,score,queue,confidence,evidence,expires_at) VALUES ($1,$2,'en',$3,$4,$5,$6,$7,$8,$9,now() + interval '72 hours')
         ON CONFLICT (industry_id,locale,topic_key) DO UPDATE SET components=$5, score=$6, queue=$7, confidence=$8, evidence=$9, expires_at=now() + interval '72 hours'`,
-        [ind, ctx.siteId, sg.topic, sg.topic_key, JSON.stringify(comp), s.score, s.queue, s.confidence, JSON.stringify({ sources: [...domains], signals: list.length, rpm_sample: rpm, missing: s.missing })]);
+        [ind, ctx.siteId, sg.topic, sg.topic_key, JSON.stringify(comp), s.score, s.queue, s.confidence, JSON.stringify({ sources: [...domains], signals: list.length, rpm_sample: rpm, missing: s.missing, exploratory_rank: (s as any).exploratoryRank ?? null })]);
       s.queue === 'scored' ? scored++ : exploratory++;
     }
     out.push({ industry: ind, ...s, components: comp });

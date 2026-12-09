@@ -56,13 +56,19 @@ export async function planFromOpportunities(siteId: string, enqueue: (t: { topic
   const s = await one(pool, 'SELECT weekly_capacity, site_kind FROM sites WHERE id=$1', [siteId]); if (!s || s.site_kind === 'jobs') return { planned: 0, reason: 'not a blog site' };
   const used = (await one(pool, `SELECT count(*)::int n FROM tasks WHERE site_id=$1 AND kind='editorial' AND created_at > now() - interval '7 days'`, [siteId])).n;
   const room = Math.max(0, s.weekly_capacity - used); if (!room) return { planned: 0, reason: `weekly capacity ${s.weekly_capacity} reached` };
-  const explore = Math.round(room * 0.2) || (room > 1 ? 1 : 0);
-  const pick = async (queue: string, n: number) => n <= 0 ? [] : all(pool, `SELECT * FROM industry_opportunities WHERE site_id=$1 AND queue=$2 AND state='open' AND (expires_at IS NULL OR expires_at > now()) ORDER BY ${queue === 'scored' ? 'score DESC' : 'created_at DESC'} LIMIT $3`, [siteId, queue, n]);
-  const chosen = [...await pick('scored', room - explore), ...await pick('exploratory', explore)];
+  const pick = async (queue: string, n: number) => n <= 0 ? [] : all(pool, `SELECT * FROM industry_opportunities WHERE site_id=$1 AND queue=$2 AND state='open' AND (expires_at IS NULL OR expires_at > now()) ORDER BY ${queue === 'scored' ? 'score DESC' : "(evidence->>'exploratory_rank')::numeric DESC NULLS LAST, created_at DESC"} LIMIT $3`, [siteId, queue, n]);
+  // ~20% of capacity is reserved for exploration; if there is not enough measured (scored) work, exploration fills the remaining room
+  const reserve = Math.max(room > 1 ? 1 : 0, Math.round(room * 0.2)); const scored = await pick('scored', room - reserve);
+  const chosen = [...scored, ...await pick('exploratory', room - scored.length)];
   let planned = 0; const skipped: string[] = [];
   for (const o of chosen) {
-    const words = o.topic_key.split(' ').slice(0, 4);
-    const srcs = await all(pool, `SELECT DISTINCT ON (split_part(split_part(source_url,'://',2),'/',1)) source_url FROM growth_signals WHERE site_id=$1 AND industry_id=$2 AND (${words.map((_: string, i: number) => `topic_key LIKE '%' || $${i + 3} || '%'`).join(' OR ') || 'true'}) LIMIT 4`, [siteId, o.industry_id, ...words]);
+    // sources: same industry, fresh, ranked by word overlap with the topic; one per independent domain
+    const words = new Set<string>(o.topic_key.split(' ').filter((w: string) => w.length > 3));
+    const cand = await all(pool, `SELECT source_url, topic_key FROM growth_signals WHERE site_id=$1 AND industry_id=$2 AND (expires_at IS NULL OR expires_at > now())`, [siteId, o.industry_id]);
+    const seenHost = new Set<string>(); const srcs: { source_url: string }[] = [];
+    for (const c of cand.map((c: any) => ({ ...c, overlap: c.topic_key.split(' ').filter((w: string) => words.has(w)).length })).sort((a: any, b: any) => b.overlap - a.overlap)) {
+      const h = new URL(c.source_url).hostname; if (seenHost.has(h)) continue; if (c.overlap < 1 && srcs.length === 0) continue; seenHost.add(h); srcs.push(c); if (srcs.length >= 4) break;
+    }
     if (srcs.length < 2) { skipped.push(`${o.topic}: fewer than 2 independent sources`); await pool.query(`UPDATE industry_opportunities SET state='rejected' WHERE id=$1`, [o.id]); continue; }
     const id = await enqueue({ topic: o.topic, locale: o.locale, category: 'technology', sourceUrls: srcs.map((x: any) => x.source_url), industryId: o.industry_id, angle: `What a reader in ${o.industry_id.replace(/-/g, ' ')} needs to know` });
     await pool.query(`UPDATE industry_opportunities SET state='queued' WHERE id=$1`, [o.id]); if (id) planned++;
