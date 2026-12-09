@@ -130,6 +130,8 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
 
 .disc{font-size:.85rem;color:var(--mut);background:var(--zone);border-left:3px solid var(--co);padding:.5rem .8rem;border-radius:.4rem;margin:.4rem 0 1rem}
+
+@media(max-width:520px){.brand{font-size:1.1rem}.foot .brand{font-size:1.2rem}}
 ]]></b:skin>
 <script>//<![CDATA[
 (function(){var K='techai-theme',d=document.documentElement;function set(m){if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}
@@ -143,7 +145,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <header class='top'><div class='wrap'>
 <b:section id='header' maxwidgets='1' showaddelement='false'>
 <b:widget id='Header1' locked='true' title='Shop Smart India' type='Header' version='2' visible='true'>
-<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#c2410c'/><path d='M11 16h18l-1.5 14a1 1 0 0 1-1 .9h-13a1 1 0 0 1-1-.9z' fill='#fff'/><path d='M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16' fill='none' stroke='#fff' stroke-width='2'/><circle cx='30' cy='10' r='4' fill='#0f766e'/></svg><span>Shop<em>Smart</em></span></a></b:includable>
+<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#c2410c'/><path d='M11 16h18l-1.5 14a1 1 0 0 1-1 .9h-13a1 1 0 0 1-1-.9z' fill='#fff'/><path d='M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16' fill='none' stroke='#fff' stroke-width='2'/><circle cx='30' cy='10' r='4' fill='#0f766e'/></svg><span>Shop Smart <em>India</em></span></a></b:includable>
 </b:widget>
 </b:section>
 <ul class='menu'><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Best%20Picks&quot;'>Best Picks</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Buying%20Guides&quot;'>Buying Guides</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Reviews&quot;'>Reviews</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Sell%20Online&quot;'>Sell Online</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li></ul>
@@ -198,7 +200,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 </main>
 <footer class='foot'><div class='wrap'>
 <div class='cols'>
-<div><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#c2410c'/><path d='M11 16h18l-1.5 14a1 1 0 0 1-1 .9h-13a1 1 0 0 1-1-.9z' fill='#fff'/><path d='M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16' fill='none' stroke='#fff' stroke-width='2'/><circle cx='30' cy='10' r='4' fill='#0f766e'/></svg><span>Shop<em>Smart</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p>
+<div><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#c2410c'/><path d='M11 16h18l-1.5 14a1 1 0 0 1-1 .9h-13a1 1 0 0 1-1-.9z' fill='#fff'/><path d='M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16' fill='none' stroke='#fff' stroke-width='2'/><circle cx='30' cy='10' r='4' fill='#0f766e'/></svg><span>Shop Smart <em>India</em></span></a><p>Honest buying guides and picks for India. Affiliate links are always disclosed, and we explain how we choose.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
 <div><h3>Shop Smart India</h3><ul><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/terms-of-use.html&quot;'>Terms of Use</a></li></ul></div>
 <div><h3>Our network</h3><ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a></li><li><a href='https://cybersecuritykios.blogspot.com/'>Safe Online India</a></li><li><a href='https://cloud-hosting-ai.blogspot.com/'>Host Smart India</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Grow Online India</a></li><li><a href='https://education-skills-techai.blogspot.com/'>Skill Up India</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>Work From Home Jobs</a></li></ul></div>

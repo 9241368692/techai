@@ -119,3 +119,5 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
 
 .disc{font-size:.85rem;color:var(--mut);background:var(--zone);border-left:3px solid var(--co);padding:.5rem .8rem;border-radius:.4rem;margin:.4rem 0 1rem}
+
+@media(max-width:520px){.brand{font-size:1.1rem}.foot .brand{font-size:1.2rem}}

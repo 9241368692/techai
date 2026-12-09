@@ -130,6 +130,8 @@ form.search input:focus{border-color:var(--co);background:var(--bg)}
 .post-body .ContactForm.cf-page .contact-form-button-submit{width:auto;background:var(--co);color:#fff;border:0;border-radius:.5rem;padding:.55rem 1.2rem;cursor:pointer;margin-top:.5rem}
 
 .disc{font-size:.85rem;color:var(--mut);background:var(--zone);border-left:3px solid var(--co);padding:.5rem .8rem;border-radius:.4rem;margin:.4rem 0 1rem}
+
+@media(max-width:520px){.brand{font-size:1.1rem}.foot .brand{font-size:1.2rem}}
 ]]></b:skin>
 <script>//<![CDATA[
 (function(){var K='techai-theme',d=document.documentElement;function set(m){if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}
@@ -143,7 +145,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 <header class='top'><div class='wrap'>
 <b:section id='header' maxwidgets='1' showaddelement='false'>
 <b:widget id='Header1' locked='true' title='Safe Online India' type='Header' version='2' visible='true'>
-<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#b91c1c'/><path d='M20 8 31 12v8c0 6-4.5 10.500-11 12-6.500-1.500-11-6-11-12v-8z' fill='#fff'/><path d='M15 20l4 4 7-8' fill='none' stroke='#b91c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg><span>Safe<em>Online</em></span></a></b:includable>
+<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#b91c1c'/><path d='M20 8 31 12v8c0 6-4.5 10.500-11 12-6.500-1.500-11-6-11-12v-8z' fill='#fff'/><path d='M15 20l4 4 7-8' fill='none' stroke='#b91c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg><span>Safe Online <em>India</em></span></a></b:includable>
 </b:widget>
 </b:section>
 <ul class='menu'><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Scam%20Alerts&quot;'>Scam Alerts</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Account%20Safety&quot;'>Account Safety</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Phone%20%26%20UPI&quot;'>Phone &amp; UPI</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Data%20Breaches&quot;'>Data Breaches</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li></ul>
@@ -198,7 +200,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 </main>
 <footer class='foot'><div class='wrap'>
 <div class='cols'>
-<div><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#b91c1c'/><path d='M20 8 31 12v8c0 6-4.5 10.500-11 12-6.500-1.500-11-6-11-12v-8z' fill='#fff'/><path d='M15 20l4 4 7-8' fill='none' stroke='#b91c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg><span>Safe<em>Online</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p>
+<div><a class='brand' expr:href='data:blog.homepageUrl'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#b91c1c'/><path d='M20 8 31 12v8c0 6-4.5 10.500-11 12-6.500-1.500-11-6-11-12v-8z' fill='#fff'/><path d='M15 20l4 4 7-8' fill='none' stroke='#b91c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg><span>Safe Online <em>India</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
 <div><h3>Safe Online India</h3><ul><li><a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>About</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/contact.html&quot;'>Contact</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/privacy-policy.html&quot;'>Privacy Policy</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/disclaimer.html&quot;'>Disclaimer</a></li><li><a expr:href='data:blog.homepageUrl + &quot;p/terms-of-use.html&quot;'>Terms of Use</a></li></ul></div>
 <div><h3>Our network</h3><ul><li><a href='https://techailatest.blogspot.com/'>TechAI</a></li><li><a href='https://cloud-hosting-ai.blogspot.com/'>Host Smart India</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Grow Online India</a></li><li><a href='https://e-commerce-techai.blogspot.com/'>Shop Smart India</a></li><li><a href='https://education-skills-techai.blogspot.com/'>Skill Up India</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>Work From Home Jobs</a></li></ul></div>

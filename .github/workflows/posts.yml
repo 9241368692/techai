@@ -1,5 +1,5 @@
 name: Publish hand-written posts
-# Every hour (and when posts/ changes): publishes at most 1 new page/post per run (hourly), so new blogs are not flagged as spam.
+# Every hour (and when posts/ changes): publishes at most 1 new page/post per blog per run (hourly), so new blogs are not flagged as spam.
 on:
   schedule:
     - cron: '41 * * * *'
