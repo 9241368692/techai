@@ -27,6 +27,15 @@ h2{font-size:clamp(1.25rem,1.1rem + .8vw,1.6rem);line-height:1.3;margin:2rem 0 .
 .card .pad{padding:.9rem 1rem 1.1rem}.card h2{margin:.3rem 0 .4rem;font-size:1.15rem;line-height:1.35}.card h2 a{color:var(--fg);text-decoration:none}.card h2 a:hover{color:var(--brand)}
 .card p{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
 .meta{color:var(--muted);font-size:.9rem}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .65rem;font-size:.8rem;color:var(--muted);text-decoration:none;margin:0 .3rem .3rem 0}
+
+.hero{background:var(--brand);color:#fff;border-radius:.8rem;padding:clamp(1.4rem,4vw,2.6rem);margin:0 0 1.5rem}
+.hero h1{color:#fff;font-size:clamp(1.9rem,1.4rem + 2.4vw,3rem);margin:0 0 .6rem;letter-spacing:-.02em}
+.hero p{max-width:44rem;margin:0 0 1.1rem;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.2rem .75rem;font-size:.88rem}
+.secs{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:0 0 2rem}
+.sec-card{display:block;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;text-decoration:none;color:var(--fg);background:var(--bg)}
+.sec-card:hover{border-color:var(--brand)}.sec-card b{display:block;color:var(--brand);font-size:1.05rem}.sec-card span{color:var(--muted);font-size:.92rem}
+h2.sec{font-size:1.4rem;margin:0 0 1rem}.empty{background:var(--soft);border:1px dashed var(--line);border-radius:.6rem;padding:1rem 1.1rem;color:var(--muted)}
 .intro{background:var(--soft);border-left:4px solid var(--brand);padding:.9rem 1.1rem;border-radius:.3rem;margin:0 0 1.5rem}
 article.post{max-width:44rem;margin:0 auto}article.post img{max-width:100%;height:auto}
 article.post p,article.post li{max-width:70ch}
@@ -47,6 +56,15 @@ for b in net['blogs']:
         f"<li><a class='{'here' if o['key']==b['key'] else ''}' href='{x(o['url'])}'>{x(o['short'])}</a></li>" for o in others)
     related = ''.join(f"<li><a href='{x(o['url'])}'>{x(o['name'])}</a> — {x(o['topic'])}</li>" for o in others if o['key'] != b['key'])
     hub = next(o for o in others if o['key'] == net['hub'])
+    if b['key'] == 'techai':
+        secs = [('New Releases','Models that just launched, and what changed'),('Model Guides','One clear page per model'),('Comparisons','Two or three models side by side'),('Best For','The right model for writing, coding, study'),('Free &amp; Pricing','Free tiers, limits and plans'),('How To','Step-by-step: keys, apps, setup')]
+        fams = ['OpenAI GPT','Google Gemini','Anthropic Claude','Meta Llama','Mistral','DeepSeek','Alibaba Qwen','xAI Grok','Sarvam (India)']
+        cards = ''.join(f"<a class='sec-card' expr:href='data:blog.homepageUrl + &quot;search/label/{t.replace('&amp;','%26').replace(' ','%20')}&quot;'><b>{t}</b><span>{d}</span></a>" for t,d in secs)
+        chips = ''.join(f"<span class='chip'>{f}</span>" for f in fams)
+        HERO = f"<section class='hero'><h1>AI models, explained simply.</h1><p>Which new model just launched, what each one is good at, what it costs, and which one you should use. Every fact checked on the maker's official page.</p><div class='chips'>{chips}</div></section><div class='secs'>{cards}</div>"
+    else:
+        HERO = f"<div class='intro'><b><data:blog.title/></b>: {x(b['topic'])}. Sourced facts, plain language. Part of the <a href='{x(hub['url'])}p/our-network.html'>TechAI network</a>.</div>"
+
     xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
@@ -76,7 +94,9 @@ for b in net['blogs']:
 <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
 <b:includable id='main'>
 <b:if cond='data:view.isMultipleItems'>
-<b:if cond='data:view.isHomepage'><div class='intro'><b><data:blog.title/></b>: {x(b['topic'])}. Sourced facts, plain language. Part of the <a href='{x(hub['url'])}p/our-network.html'>TechAI network</a>.</div></b:if>
+<b:if cond='data:view.isHomepage'>{HERO}</b:if>
+<b:if cond='data:view.isHomepage'><h2 class='sec'>Latest articles</h2></b:if>
+<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what TechAI covers</a>.</p></b:if>
 <div class='grid'>
 <b:loop values='data:posts' var='post'>
 <article class='card'>
