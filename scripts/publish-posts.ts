@@ -12,7 +12,7 @@ const ORDER = ['about', 'privacy-policy', 'contact', 'disclaimer', 'terms-of-use
 const rank = (f: string) => { const m = f.match(/^pages\/[a-z]+-(.+)\.html$/); const i = m ? ORDER.indexOf(m[1]) : 99; return i < 0 ? 50 : i; };
 const client = new BloggerClient({ clientId: process.env.GOOGLE_CLIENT_ID ?? '', clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '', refreshToken: process.env.BLOGGER_REFRESH_TOKEN ?? '' });
 const dir = new URL('../posts/', import.meta.url);
-const files = [...readdirSync(new URL('pages/', dir)).filter((x) => x.endsWith('.html')).map((x) => 'pages/' + x).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)), ...readdirSync(dir).filter((x) => x.endsWith('.html')).sort()];
+const files = [...readdirSync(dir).filter((x) => x.endsWith('.html')).sort(), ...readdirSync(new URL('pages/', dir)).filter((x) => x.endsWith('.html')).map((x) => 'pages/' + x).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))];   // articles first, then setup pages
 let failed = 0;
 try {   // diagnostics (no secrets): which blogs can this token's Google account manage?
   const u = await client.call('GET', '/users/self'); console.log('token account display name:', u?.displayName ?? '?');
