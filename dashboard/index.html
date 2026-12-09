@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechAI Network Dashboard</title>
+<meta name="claude:search" content="A status dashboard for a network of seven topic blogs on Blogger. It shows how far each blog's setup has got, what the automated publisher and writing agents are doing, and the owner's to-do list, as a snapshot with a timestamp. Laid out like an engineering datasheet with a blue title strip, progress bars per blog and quick links.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: work — an operations datasheet, calm and exact.
+   IDEA: an engineering datasheet: title strip, dense panels on one baseline.
+   PICTURE: the network itself — seven blog rows with setup progress bars.
+   COLOUR+TYPE: cobalt strip, white, ink, pale #eef2ff zones; Space Grotesk titles, Inter body.
+   LAYOUT: strip → headline figures → network table → agents + to-do → links. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e7ebf7);--mut:light-dark(#4a5368,#9aa4bd);--line:light-dark(#d8deec,#243050);--zone:light-dark(#eef2ff,#121a33);--co:#1240e0;--ok:light-dark(#137a3d,#4fd08a);--warn:light-dark(#a15c00,#f0b45a);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.in{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:var(--co);color:#fff}.strip .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+.strip h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;text-wrap:balance}.strip p{margin:6px 0 0;opacity:.9}
+.stamp{font-size:14px;background:rgba(255,255,255,.14);padding:6px 10px;border-radius:6px;white-space:nowrap}
+</style>
+<header class="band strip"><div class="in">
+  <div><h1>Network setup is underway; agents are still off</h1><p>7 blogs on Blogger · pages going live one per hour · writing agents wait for 3 owner decisions</p></div>
+  <span class="stamp">Snapshot: 9 Dec 2026, 18:55 IST</span>
+</div></header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--bg);padding:16px 18px}.kpi b{display:block;font:700 clamp(28px,4vw,40px)/1 "Space Grotesk",sans-serif}.kpi span{color:var(--mut);font-size:14px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="in">
+  <div class="kpis">
+    <div class="kpi"><b>7</b><span>blogs in the network</span></div>
+    <div class="kpi"><b id="k-pages">5 / 36</b><span>setup pages live</span></div>
+    <div class="kpi"><b>0</b><span>articles live (old two moved to Trash)</span></div>
+    <div class="kpi"><b style="color:var(--warn)">OFF</b><span>writing agents (publishing switch)</span></div>
+  </div>
+</div></section>
+
+<style>
+.net{background:var(--zone)}.net h2{font-size:24px;margin-bottom:4px}.net .sub{color:var(--mut);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font:600 13px Inter,sans-serif;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.bar{height:10px;background:var(--zone);border-radius:5px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--co)}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.warn{color:var(--warn);border-color:currentColor}.tag.ok{color:var(--ok);border-color:currentColor}.tag.bad{color:var(--bad);border-color:currentColor}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--mut)}.stack td:empty{display:none}.num{text-align:start}}
+</style>
+<section class="band net"><div class="in">
+  <h2>Blogs</h2><p class="sub">Each blog gets About, Contact, Privacy Policy, Disclaimer and Terms; TechAI also gets “Our Network”.</p>
+  <table class="stack"><thead><tr><th>Blog</th><th>Setup pages</th><th></th><th>Theme</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:8px;padding:18px}.panel h3{font-size:20px;margin-bottom:10px}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+.todo{list-style:none;padding:0!important}.todo li{display:flex;gap:10px;align-items:flex-start}
+.todo input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--co)}
+</style>
+<section class="band"><div class="in two">
+  <div class="panel"><h3>Automation</h3><ul>
+    <li><b>Page publisher</b>: runs every hour, publishes 1 page; skips a blog that Blogger refuses (403) and tries the next.</li>
+    <li><b>Cybersecurity</b> and <b>TechAI</b> are refusing new pages for now; Cloud and WorkFromHomeJobAI accepted.</li>
+    <li><b>Writing agents</b>: run every 4 hours, but publishing stays off until the decisions on the right are made.</li>
+    <li><b>Articles</b> will be written one at a time, per blog, after setup.</li>
+  </ul></div>
+  <div class="panel"><h3>Needs you</h3><ul class="todo" id="todo"></ul></div>
+</div></section>
+
+<style>
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--zone);font-weight:500}
+footer{color:var(--mut);font-size:14px}
+</style>
+<section class="band"><div class="in">
+  <h2 style="font-size:20px;margin-bottom:10px">Live status</h2>
+  <div class="links">
+    <a href="https://github.com/9241368692/techai/issues">TechAI status issue (updated every run)</a>
+    <a href="https://github.com/9241368692/techai/actions">Agent runs</a>
+    <a href="https://claude.ai/artifact/KVzTPiaZ7kuxhub8WCX6QR">Network plan sheet</a>
+  </div>
+  <footer><p>This page is a snapshot; ask Claude to refresh it. Ticks on the to-do list are saved only in this browser.</p></footer>
+</div></section>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blogs=[
+ {n:'TechAI (hub)',u:'https://techailatest.blogspot.com/',c:'#0b3d91',done:0,total:6,note:'Blogger refusing new pages for now',st:'bad'},
+ {n:'WorkFromHomeJobAI',u:'https://workfromhomejobsai.blogspot.com/',c:'#0b6e6e',done:4,total:5,note:'Title now shows “TECH AI DUNIYA” — confirm',st:'warn'},
+ {n:'Cybersecurity',u:'https://cybersecuritykios.blogspot.com/',c:'#8a1c1c',done:0,total:5,note:'Blogger refusing new pages for now',st:'bad'},
+ {n:'Cloud & Hosting',u:'https://cloud-hosting-ai.blogspot.com/',c:'#00668a',done:1,total:5,note:'About page live',st:'ok'},
+ {n:'Digital Marketing',u:'https://digitalmarketing-techai.blogspot.com/',c:'#7a2e8e',done:0,total:5,note:'Queued',st:''},
+ {n:'E-commerce',u:'https://e-commerce-techai.blogspot.com/',c:'#9a4d00',done:0,total:5,note:'Queued',st:''},
+ {n:'Education & Skills',u:'https://education-skills-techai.blogspot.com/',c:'#1f6b3a',done:0,total:5,note:'Queued',st:''}];
+document.getElementById('rows').innerHTML=blogs.map(b=>`<tr><td><span class="dot" style="background:${esc(b.c)}"></span><a href="${esc(b.u)}">${esc(b.n)}</a></td><td><div class="bar"><i style="width:${Math.round(b.done/b.total*100)}%"></i></div></td><td class="num">${b.done} / ${b.total}</td><td><span class="tag warn">Upload theme</span></td><td>${b.st?`<span class="tag ${b.st}">${esc(b.note)}</span>`:esc(b.note)}</td></tr>`).join('');
+const todo=[
+ ['theme','Upload techai.xml on TechAI (Theme → ▾ → Restore) and send a screenshot'],
+ ['themes','After TechAI looks right: upload the other 6 theme files'],
+ ['name','Confirm: did you rename WorkFromHomeJobAI to “TECH AI DUNIYA”?'],
+ ['cyber','Optional: change the Cybersecurity address (it contains “kios”)'],
+ ['d1','Decision: are the trend sources’ terms OK (Google Blog, GitHub Blog)?'],
+ ['d2','Decision: is the Gemini free tier OK for writing?'],
+ ['d3','Decision: publisher name and contact email for the blogs']];
+let saved={};try{saved=JSON.parse(localStorage.getItem('techai-todo')||'{}')}catch(e){}
+const ul=document.getElementById('todo');
+ul.innerHTML=todo.map(([id,t])=>`<li><input type="checkbox" id="t-${id}" ${saved[id]?'checked':''}><label for="t-${id}">${esc(t)}</label></li>`).join('');
+ul.addEventListener('change',e=>{const id=e.target.id.slice(2);saved[id]=e.target.checked;try{localStorage.setItem('techai-todo',JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>

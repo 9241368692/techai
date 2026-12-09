@@ -4,11 +4,11 @@
     {
       "key": "techai",
       "name": "TechAI",
-      "topic": "artificial intelligence, machine learning and the tools built on them",
+      "topic": "AI models explained simply: new releases, what each model is good at, prices and free options",
       "blog_id": "2203552965418392998",
       "url": "https://techailatest.blogspot.com/",
       "color": "#0b3d91",
-      "short": "AI"
+      "short": "AI Models"
     },
     {
       "key": "cyber",
@@ -65,6 +65,8 @@
       "short": "Jobs"
     }
   ],
-  "active": [],
+  "active": [
+    "techai"
+  ],
   "_active_note": "Only blogs listed in \"active\" get pages/posts published. Owner wants one blog finished before the next (2026-12-09)."
 }

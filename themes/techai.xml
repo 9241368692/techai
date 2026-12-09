@@ -54,18 +54,18 @@ footer h3{font-size:1rem;color:var(--fg);margin:1rem 0 .4rem}
 <b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'><data:blog.title/></a></b:includable>
 </b:widget>
 </b:section>
-<p class='tagline'>Artificial intelligence, machine learning and the tools built on them</p>
+<p class='tagline'>AI models explained simply: new releases, what each model is good at, prices and free options</p>
 </div>
 <form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search this site' name='q' placeholder='Search…' type='search'/><button type='submit'>Search</button></form>
 </div>
-<nav aria-label='Network' class='net'><ul><li><a class='here' href='https://techailatest.blogspot.com/'>AI</a></li><li><a class='' href='https://cybersecuritykios.blogspot.com/'>Security</a></li><li><a class='' href='https://cloud-hosting-ai.blogspot.com/'>Cloud</a></li><li><a class='' href='https://digitalmarketing-techai.blogspot.com/'>Marketing</a></li><li><a class='' href='https://e-commerce-techai.blogspot.com/'>E-commerce</a></li><li><a class='' href='https://education-skills-techai.blogspot.com/'>Skills</a></li><li><a class='' href='https://workfromhomejobsai.blogspot.com/'>Jobs</a></li></ul></nav>
+<nav aria-label='Network' class='net'><ul><li><a class='here' href='https://techailatest.blogspot.com/'>AI Models</a></li><li><a class='' href='https://cybersecuritykios.blogspot.com/'>Security</a></li><li><a class='' href='https://cloud-hosting-ai.blogspot.com/'>Cloud</a></li><li><a class='' href='https://digitalmarketing-techai.blogspot.com/'>Marketing</a></li><li><a class='' href='https://e-commerce-techai.blogspot.com/'>E-commerce</a></li><li><a class='' href='https://education-skills-techai.blogspot.com/'>Skills</a></li><li><a class='' href='https://workfromhomejobsai.blogspot.com/'>Jobs</a></li></ul></nav>
 </div></header>
 <main id='main'><div class='wrap'>
 <b:section id='content' showaddelement='false'>
 <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
 <b:includable id='main'>
 <b:if cond='data:view.isMultipleItems'>
-<b:if cond='data:view.isHomepage'><div class='intro'><b><data:blog.title/></b>: artificial intelligence, machine learning and the tools built on them. Sourced facts, plain language. Part of the <a href='https://techailatest.blogspot.com/p/our-network.html'>TechAI network</a>.</div></b:if>
+<b:if cond='data:view.isHomepage'><div class='intro'><b><data:blog.title/></b>: AI models explained simply: new releases, what each model is good at, prices and free options. Sourced facts, plain language. Part of the <a href='https://techailatest.blogspot.com/p/our-network.html'>TechAI network</a>.</div></b:if>
 <div class='grid'>
 <b:loop values='data:posts' var='post'>
 <article class='card'>
