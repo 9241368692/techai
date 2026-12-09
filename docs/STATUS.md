@@ -2,7 +2,7 @@
 
 Legend: **Implemented+Tested** = code exists and automated tests pass against real PostgreSQL 16. **Blocked** = internal workflow is built; the external integration needs a credential, approval or access that only the owner can provide. **Proposed** = design only.
 
-Test suite: `npm test` → 82 tests, 82 passing (gate, monetization, cost guard, pipeline, public site, dashboard).
+Test suite: `npm test` → 126 tests, 126 passing (V5). See docs/V5_VERIFICATION.md for the current traceability matrix.
 
 ## Core
 | Area | Status | Notes |

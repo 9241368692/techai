@@ -1,0 +1,847 @@
+TAP version 13
+# Subtest: backup is consistent and restore-tested against its own manifest, even while the live DB keeps changing
+ok 1 - backup is consistent and restore-tested against its own manifest, even while the live DB keeps changing
+  ---
+  duration_ms: 1264.574562
+  type: 'test'
+  ...
+# Subtest: a backup cannot be read without the right key
+ok 2 - a backup cannot be read without the right key
+  ---
+  duration_ms: 120.942094
+  type: 'test'
+  ...
+# Subtest: positive estimated cost is ALWAYS denied (cap is INR 0)
+ok 3 - positive estimated cost is ALWAYS denied (cap is INR 0)
+  ---
+  duration_ms: 277.454282
+  type: 'test'
+  ...
+# Subtest: unknown cost fails closed
+ok 4 - unknown cost fails closed
+  ---
+  duration_ms: 7.992911
+  type: 'test'
+  ...
+# Subtest: non-allowlisted provider, expired zero-cost evidence and open circuit are denied; owner approval required for evidence
+ok 5 - non-allowlisted provider, expired zero-cost evidence and open circuit are denied; owner approval required for evidence
+  ---
+  duration_ms: 1713.057795
+  type: 'test'
+  ...
+# Subtest: quota exhaustion queues (never switches to paid); window rolls over
+ok 6 - quota exhaustion queues (never switches to paid); window rolls over
+  ---
+  duration_ms: 17.497261
+  type: 'test'
+  ...
+# Subtest: parallel reservations cannot exceed quota (DB-level guarantee)
+ok 7 - parallel reservations cannot exceed quota (DB-level guarantee)
+  ---
+  duration_ms: 81.443678
+  type: 'test'
+  ...
+# Subtest: budget_month can never hold a non-zero cap, spend or reservation
+ok 8 - budget_month can never hold a non-zero cap, spend or reservation
+  ---
+  duration_ms: 7.038687
+  type: 'test'
+  ...
+# Subtest: an actual overrun is recorded, opens the circuit and flags paid work as paused; failures open the breaker
+ok 9 - an actual overrun is recorded, opens the circuit and flags paid work as paused; failures open the breaker
+  ---
+  duration_ms: 36.61002
+  type: 'test'
+  ...
+# Subtest: kill switch denies every call; denials are logged; existing costs are tracked separately and never counted against the cap
+ok 10 - kill switch denies every call; denials are logged; existing costs are tracked separately and never counted against the cap
+  ---
+  duration_ms: 9.838883
+  type: 'test'
+  ...
+# Subtest: withZeroCost never falls back to another provider
+ok 11 - withZeroCost never falls back to another provider
+  ---
+  duration_ms: 7.581675
+  type: 'test'
+  ...
+# Subtest: V5: billable providers need billing-disabled evidence; per-site fair share; resource pressure stops non-essential calls
+ok 12 - V5: billable providers need billing-disabled evidence; per-site fair share; resource pressure stops non-essential calls
+  ---
+  duration_ms: 39.070526
+  type: 'test'
+  ...
+# Subtest: unauthenticated access redirects to login; API returns 401
+ok 13 - unauthenticated access redirects to login; API returns 401
+  ---
+  duration_ms: 479.222361
+  type: 'test'
+  ...
+# Subtest: wrong password and wrong TOTP are refused with a uniform message
+ok 14 - wrong password and wrong TOTP are refused with a uniform message
+  ---
+  duration_ms: 71.395192
+  type: 'test'
+  ...
+# Subtest: login with valid password + TOTP sets HttpOnly SameSite=Strict cookie; replayed code refused
+ok 15 - login with valid password + TOTP sets HttpOnly SameSite=Strict cookie; replayed code refused
+  ---
+  duration_ms: 87.76532
+  type: 'test'
+  ...
+# Subtest: POST without CSRF token is rejected and changes nothing
+ok 16 - POST without CSRF token is rejected and changes nothing
+  ---
+  duration_ms: 3.359632
+  type: 'test'
+  ...
+# Subtest: all pages render for the owner without error
+ok 17 - all pages render for the owner without error
+  ---
+  duration_ms: 50.277127
+  type: 'test'
+  ...
+# Subtest: monetization: activation without evidence/approval is refused through the UI; nothing becomes active
+ok 18 - monetization: activation without evidence/approval is refused through the UI; nothing becomes active
+  ---
+  duration_ms: 10.643211
+  type: 'test'
+  ...
+# Subtest: kill switch can be released and re-engaged from the dashboard and is audited
+ok 19 - kill switch can be released and re-engaged from the dashboard and is audited
+  ---
+  duration_ms: 8.848069
+  type: 'test'
+  ...
+# Subtest: audit chain verifies, then detects tampering
+ok 20 - audit chain verifies, then detects tampering
+  ---
+  duration_ms: 9.711416
+  type: 'test'
+  ...
+# Subtest: service API: agent token scoped by permission; B05 cannot publish; owner pause needs owner
+ok 21 - service API: agent token scoped by permission; B05 cannot publish; owner pause needs owner
+  ---
+  duration_ms: 8.600874
+  type: 'test'
+  ...
+# Subtest: security headers: CSP locks down, no framing, no caching
+ok 22 - security headers: CSP locks down, no framing, no caching
+  ---
+  duration_ms: 1.029895
+  type: 'test'
+  ...
+# Subtest: a locked account answers exactly like a wrong password (no enumeration)
+ok 23 - a locked account answers exactly like a wrong password (no enumeration)
+  ---
+  duration_ms: 33.571346
+  type: 'test'
+  ...
+# Subtest: API: malformed JSON is a 400, not a crash
+ok 24 - API: malformed JSON is a 400, not a crash
+  ---
+  duration_ms: 3.132249
+  type: 'test'
+  ...
+# Subtest: V5 pages render for the owner; missing integrations show as unavailable, never as zero
+ok 25 - V5 pages render for the owner; missing integrations show as unavailable, never as zero
+  ---
+  duration_ms: 100.614947
+  type: 'test'
+  ...
+# Subtest: V5 site selector: per-site pause acts only on the selected site; setup stores secrets encrypted and never echoes them
+ok 26 - V5 site selector: per-site pause acts only on the selected site; setup stores secrets encrypted and never echoes them
+  ---
+  duration_ms: 16.331443
+  type: 'test'
+  ...
+# Subtest: engines: registry has all ten; a disabled or paused engine never runs; kill switch stops outward engines
+ok 27 - engines: registry has all ten; a disabled or paused engine never runs; kill switch stops outward engines
+  ---
+  duration_ms: 484.954408
+  type: 'test'
+  ...
+# Subtest: viral: dated signals from authorised feeds, corroboration across independent domains, unknown industry discovered from feed categories
+ok 28 - viral: dated signals from authorised feeds, corroboration across independent domains, unknown industry discovered from feed categories
+  ---
+  duration_ms: 47.567251
+  type: 'test'
+  ...
+# Subtest: competitor: format/cadence patterns only, no text copied, limitations recorded
+ok 29 - competitor: format/cadence patterns only, no text copied, limitations recorded
+  ---
+  duration_ms: 12.506575
+  type: 'test'
+  ...
+# Subtest: hybrid + planner: scores with explicit nulls; planner respects weekly capacity and needs 2 independent sources
+ok 30 - hybrid + planner: scores with explicit nulls; planner respects weekly capacity and needs 2 independent sources
+  ---
+  duration_ms: 20.31591
+  type: 'test'
+  ...
+# Subtest: jobs: verified from employer JSON-LD; fee, closed, discriminatory and misleading-remote postings blocked; duplicates merged; closed listing expires and hides
+ok 31 - jobs: verified from employer JSON-LD; fee, closed, discriminatory and misleading-remote postings blocked; duplicates merged; closed listing expires and hides
+  ---
+  duration_ms: 33.044622
+  type: 'test'
+  ...
+# Subtest: linkedin, repurposing, distribution: drafts bound to the approved revision; unsupported channel => manual draft; revised article stops queued delivery; ambiguous send never retried blindly
+ok 32 - linkedin, repurposing, distribution: drafts bound to the approved revision; unsupported channel => manual draft; revised article stops queued delivery; ambiguous send never retried blindly
+  ---
+  duration_ms: 811.85074
+  type: 'test'
+  ...
+# Subtest: organic, retention, formats: measured or explicitly unavailable
+ok 33 - organic, retention, formats: measured or explicitly unavailable
+  ---
+  duration_ms: 14.163864
+  type: 'test'
+  ...
+# Subtest: a well-formed, verified, independently audited revision scores >= 95 and releases
+ok 34 - a well-formed, verified, independently audited revision scores >= 95 and releases
+  ---
+  duration_ms: 520.85332
+  type: 'test'
+  ...
+# Subtest: unverified claim -> hard block, rejected by QC and refused by the DB gate
+ok 35 - unverified claim -> hard block, rejected by QC and refused by the DB gate
+  ---
+  duration_ms: 140.575296
+  type: 'test'
+  ...
+# Subtest: score 94 is rejected, 95 accepted (boundary) at the database gate
+ok 36 - score 94 is rejected, 95 accepted (boundary) at the database gate
+  ---
+  duration_ms: 151.64547
+  type: 'test'
+  ...
+# Subtest: stale hash, self-review, non-auditor reviewer, missing evidence, wrong policy are all refused
+ok 37 - stale hash, self-review, non-auditor reviewer, missing evidence, wrong policy are all refused
+  ---
+  duration_ms: 179.738386
+  type: 'test'
+  ...
+# Subtest: editing creates a new revision: old approval can no longer release (any edit invalidates approval)
+ok 38 - editing creates a new revision: old approval can no longer release (any edit invalidates approval)
+  ---
+  duration_ms: 156.362495
+  type: 'test'
+  ...
+# Subtest: kill switch and site pause stop releases; owner can resume
+ok 39 - kill switch and site pause stop releases; owner can resume
+  ---
+  duration_ms: 197.728065
+  type: 'test'
+  ...
+# Subtest: sensitive topics need an owner review; direct release inserts are impossible
+ok 40 - sensitive topics need an owner review; direct release inserts are impossible
+  ---
+  duration_ms: 158.773611
+  type: 'test'
+  ...
+# Subtest: publish: duplicate queue messages and CMS ambiguity never create duplicate posts
+ok 41 - publish: duplicate queue messages and CMS ambiguity never create duplicate posts
+  ---
+  duration_ms: 146.668331
+  type: 'test'
+  ...
+# Subtest: padding: an article that repeats its own sentences cannot reach 95 (QC self-repetition check)
+ok 42 - padding: an article that repeats its own sentences cannot reach 95 (QC self-repetition check)
+  ---
+  duration_ms: 140.969621
+  type: 'test'
+  ...
+# Subtest: A10 anti-slop: unsourced statistics, missing original value, and boilerplate are rejected
+ok 43 - A10 anti-slop: unsourced statistics, missing original value, and boilerplate are rejected
+  ---
+  duration_ms: 655.539979
+  type: 'test'
+  ...
+# Subtest: DB gate: no original value evidence can never be released, even with a forged 100 review
+ok 44 - DB gate: no original value evidence can never be released, even with a forged 100 review
+  ---
+  duration_ms: 130.29242
+  type: 'test'
+  ...
+# Subtest: A10 positive case: a statistic that appears in a verified, sourced claim is allowed
+ok 45 - A10 positive case: a statistic that appears in a verified, sourced claim is allowed
+  ---
+  duration_ms: 253.825033
+  type: 'test'
+  ...
+# Subtest: jobs site is resolved by its own domain and starts empty; blog Jobs link points to the jobs domain
+ok 46 - jobs site is resolved by its own domain and starts empty; blog Jobs link points to the jobs domain
+  ---
+  duration_ms: 340.133459
+  type: 'test'
+  ...
+# Subtest: publishing is refused unless verified AND by the owner (DB trigger)
+ok 47 - publishing is refused unless verified AND by the owner (DB trigger)
+  ---
+  duration_ms: 31.470724
+  type: 'test'
+  ...
+# Subtest: job detail has JobPosting structured data (TELECOMMUTE), canonical slug redirect, apply link nofollow
+ok 48 - job detail has JobPosting structured data (TELECOMMUTE), canonical slug redirect, apply link nofollow
+  ---
+  duration_ms: 13.558941
+  type: 'test'
+  ...
+# Subtest: expired listings disappear automatically
+ok 49 - expired listings disappear automatically
+  ---
+  duration_ms: 7.489696
+  type: 'test'
+  ...
+# Subtest: employers can submit through the form; fee-charging listings refused; submission lands on the jobs site unpublished
+ok 50 - employers can submit through the form; fee-charging listings refused; submission lands on the jobs site unpublished
+  ---
+  duration_ms: 1724.947718
+  type: 'test'
+  ...
+# Subtest: site role cannot read raw submissions or contact emails; blog articles are not served on the jobs domain
+ok 51 - site role cannot read raw submissions or contact emails; blog articles are not served on the jobs domain
+  ---
+  duration_ms: 13.187733
+  type: 'test'
+  ...
+# Subtest: all 25 methods are registered, match the registry file, and start disabled
+ok 52 - all 25 methods are registered, match the registry file, and start disabled
+  ---
+  duration_ms: 336.075388
+  type: 'test'
+  ...
+# Subtest: M01: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 53 - M01: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 40.301194
+  type: 'test'
+  ...
+# Subtest: M02: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 54 - M02: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 27.210161
+  type: 'test'
+  ...
+# Subtest: M03: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 55 - M03: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 24.491279
+  type: 'test'
+  ...
+# Subtest: M04: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 56 - M04: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 25.321323
+  type: 'test'
+  ...
+# Subtest: M05: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 57 - M05: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 25.837609
+  type: 'test'
+  ...
+# Subtest: M06: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 58 - M06: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 22.186489
+  type: 'test'
+  ...
+# Subtest: M07: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 59 - M07: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 22.635437
+  type: 'test'
+  ...
+# Subtest: M08: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 60 - M08: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 25.271295
+  type: 'test'
+  ...
+# Subtest: M09: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 61 - M09: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 21.516481
+  type: 'test'
+  ...
+# Subtest: M10: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 62 - M10: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 23.736221
+  type: 'test'
+  ...
+# Subtest: M11: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 63 - M11: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 20.756743
+  type: 'test'
+  ...
+# Subtest: M12: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 64 - M12: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 25.332715
+  type: 'test'
+  ...
+# Subtest: M13: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 65 - M13: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 23.427537
+  type: 'test'
+  ...
+# Subtest: M14: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 66 - M14: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 25.207502
+  type: 'test'
+  ...
+# Subtest: M15: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 67 - M15: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 24.244857
+  type: 'test'
+  ...
+# Subtest: M16: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 68 - M16: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 35.439003
+  type: 'test'
+  ...
+# Subtest: M17: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 69 - M17: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 30.251555
+  type: 'test'
+  ...
+# Subtest: M18: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 70 - M18: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 27.595493
+  type: 'test'
+  ...
+# Subtest: M19: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 71 - M19: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 26.512595
+  type: 'test'
+  ...
+# Subtest: M20: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 72 - M20: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 31.805267
+  type: 'test'
+  ...
+# Subtest: M21: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 73 - M21: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 32.730334
+  type: 'test'
+  ...
+# Subtest: M22: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 74 - M22: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 35.624378
+  type: 'test'
+  ...
+# Subtest: M23: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 75 - M23: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 26.290383
+  type: 'test'
+  ...
+# Subtest: M24: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 76 - M24: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 27.941018
+  type: 'test'
+  ...
+# Subtest: M25: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+ok 77 - M25: lifecycle gates — cannot skip states, needs terms+evidence, owner approval, credentials/contract, fee disclosure
+  ---
+  duration_ms: 30.238957
+  type: 'test'
+  ...
+# Subtest: revenue: non-demo revenue is refused for a disabled method; blocked state is explicit
+ok 78 - revenue: non-demo revenue is refused for a disabled method; blocked state is explicit
+  ---
+  duration_ms: 3.722355
+  type: 'test'
+  ...
+# Subtest: revenue ledger: estimated→final→paid, stale estimates ignored, refunds, FX evidence, payout reconciliation, no double counting
+ok 79 - revenue ledger: estimated→final→paid, stale estimates ignored, refunds, FX evidence, payout reconciliation, no double counting
+  ---
+  duration_ms: 65.323069
+  type: 'test'
+  ...
+# Subtest: CSV export neutralises formula injection and CSV parser handles quotes
+ok 80 - CSV export neutralises formula injection and CSV parser handles quotes
+  ---
+  duration_ms: 8.521329
+  type: 'test'
+  ...
+# Subtest: ads: placements need an ACTIVE method, approved creative for direct ads, no custom interstitials, reserved height
+ok 81 - ads: placements need an ACTIVE method, approved creative for direct ads, no custom interstitials, reserved height
+  ---
+  duration_ms: 48.693189
+  type: 'test'
+  ...
+# Subtest: affiliate: only owner-approved programs on active methods; rel=sponsored enforced; broken links auto-deactivate; disclosure text exists
+ok 82 - affiliate: only owner-approved programs on active methods; rel=sponsored enforced; broken links auto-deactivate; disclosure text exists
+  ---
+  duration_ms: 81.976182
+  type: 'test'
+  ...
+# Subtest: B2B leads need explicit consent and an owner-approved recipient; erasure supported
+ok 83 - B2B leads need explicit consent and an owner-approved recipient; erasure supported
+  ---
+  duration_ms: 14.70372
+  type: 'test'
+  ...
+# Subtest: sponsorship: paid label, signed contract, independent verdict (M16), issuer verification (M17), published labelled article (delivery)
+ok 84 - sponsorship: paid label, signed contract, independent verdict (M16), issuer verification (M17), published labelled article (delivery)
+  ---
+  duration_ms: 91.132643
+  type: 'test'
+  ...
+# Subtest: newsletter: double opt-in, token-hashed, unsubscribe works, only confirmed exported, sponsored issue needs agreed order + label
+ok 85 - newsletter: double opt-in, token-hashed, unsubscribe works, only confirmed exported, sponsored issue needs agreed order + label
+  ---
+  duration_ms: 10.229368
+  type: 'test'
+  ...
+# Subtest: jobs: fee-charging listings are rejected; verification requires domain match + live source listing
+ok 86 - jobs: fee-charging listings are rejected; verification requires domain match + live source listing
+  ---
+  duration_ms: 26.295787
+  type: 'test'
+  ...
+# Subtest: membership + products + courses + licensing workflows enforce their gates; no card data; refunds invalidate download tokens
+ok 87 - membership + products + courses + licensing workflows enforce their gates; no card data; refunds invalidate download tokens
+  ---
+  duration_ms: 140.653525
+  type: 'test'
+  ...
+# Subtest: media kit uses measured data only and reports unavailable metrics honestly
+ok 88 - media kit uses measured data only and reports unavailable metrics honestly
+  ---
+  duration_ms: 8.963325
+  type: 'test'
+  ...
+# Subtest: CRM public inquiry: validated, spam flagged, never auto-replied
+ok 89 - CRM public inquiry: validated, spam flagged, never auto-replied
+  ---
+  duration_ms: 5.287403
+  type: 'test'
+  ...
+# Subtest: all 51 seed industries registered with risk; seeding is idempotent
+ok 90 - all 51 seed industries registered with risk; seeding is idempotent
+  ---
+  duration_ms: 598.229268
+  type: 'test'
+  ...
+# Subtest: discovery: unknown industry from fixture evidence becomes a candidate; synonyms dedupe; 2 independent domains => exploring; restricted classified
+ok 91 - discovery: unknown industry from fixture evidence becomes a candidate; synonyms dedupe; 2 independent domains => exploring; restricted classified
+  ---
+  duration_ms: 15.096507
+  type: 'test'
+  ...
+# Subtest: scoring: missing components stay null and go to the exploratory queue; RPM needs >=1000 measured pageviews
+ok 92 - scoring: missing components stay null and go to the exploratory queue; RPM needs >=1000 measured pageviews
+  ---
+  duration_ms: 4.369817
+  type: 'test'
+  ...
+# Subtest: hubs: idempotent provisioning, empty hub is noindex, promoted only with enough real articles; paused hub blocks release
+ok 93 - hubs: idempotent provisioning, empty hub is noindex, promoted only with enough real articles; paused hub blocks release
+  ---
+  duration_ms: 362.802991
+  type: 'test'
+  ...
+# Subtest: high-stakes: expert_review industry content needs owner review AND a qualified expert sign-off bound to the hash
+ok 94 - high-stakes: expert_review industry content needs owner review AND a qualified expert sign-off bound to the hash
+  ---
+  duration_ms: 147.113792
+  type: 'test'
+  ...
+# Subtest: factory: new tenant is private (404 without preview token, noindex with it); cannot be activated until checks pass and owner approves
+ok 95 - factory: new tenant is private (404 without preview token, noindex with it); cannot be activated until checks pass and owner approves
+  ---
+  duration_ms: 120.169298
+  type: 'test'
+  ...
+# Subtest: tenant isolation: an article of site A never renders on site B; site role cannot write hubs or industries
+ok 96 - tenant isolation: an article of site A never renders on site B; site role cannot write hubs or industries
+  ---
+  duration_ms: 16.069122
+  type: 'test'
+  ...
+# Subtest: A09: with public_hide_demo on, demo articles and demo jobs vanish from every public view
+ok 97 - A09: with public_hide_demo on, demo articles and demo jobs vanish from every public view
+  ---
+  duration_ms: 147.962531
+  type: 'test'
+  ...
+# Subtest: Caddy TLS ask: only known, unpaused site hosts get certificates; only local callers may ask
+ok 98 - Caddy TLS ask: only known, unpaused site hosts get certificates; only local callers may ask
+  ---
+  duration_ms: 3.797981
+  type: 'test'
+  ...
+# Subtest: A06: no SMTP configured => nothing sent, mail stays queued, one deduplicated owner alert
+ok 99 - A06: no SMTP configured => nothing sent, mail stays queued, one deduplicated owner alert
+  ---
+  duration_ms: 493.207556
+  type: 'test'
+  ...
+# Subtest: A06: authorised SMTP sends transactional mail; consent re-checked; unsubscribe and bounces suppress; retries bounded
+ok 100 - A06: authorised SMTP sends transactional mail; consent re-checked; unsubscribe and bounces suppress; retries bounded
+  ---
+  duration_ms: 804.908387
+  type: 'test'
+  ...
+# Subtest: A07: simulated outage raises one critical alert after two failed checks; recovery resolves it; owner is emailed
+ok 101 - A07: simulated outage raises one critical alert after two failed checks; recovery resolves it; owner is emailed
+  ---
+  duration_ms: 13.438505
+  type: 'test'
+  ...
+# Subtest: A07: backup failure / staleness alert; A04 off-site copy is checksum-verified and restore-tested FROM the off-site copy
+ok 102 - A07: backup failure / staleness alert; A04 off-site copy is checksum-verified and restore-tested FROM the off-site copy
+  ---
+  duration_ms: 772.007179
+  type: 'test'
+  ...
+# Subtest: resource sampling records measured headroom; pressure thresholds raise an alert
+ok 103 - resource sampling records measured headroom; pressure thresholds raise an alert
+  ---
+  duration_ms: 4.68135
+  type: 'test'
+  ...
+# Subtest: end to end: sources fetched → drafted → fact-checked → independently audited → released → published from the outbox
+ok 104 - end to end: sources fetched → drafted → fact-checked → independently audited → released → published from the outbox
+  ---
+  duration_ms: 505.19602
+  type: 'test'
+  ...
+# Subtest: LLM inventing a source URL is rejected; no sources are fabricated
+ok 105 - LLM inventing a source URL is rejected; no sources are fabricated
+  ---
+  duration_ms: 0.754235
+  type: 'test'
+  ...
+# Subtest: prompt injection in a fetched source is flagged as data and cannot steer the article or publish it
+ok 106 - prompt injection in a fetched source is flagged as data and cannot steer the article or publish it
+  ---
+  duration_ms: 371.240122
+  type: 'test'
+  ...
+# Subtest: three consecutive QC failures suspend the author agent pending owner review (RCA recorded)
+ok 107 - three consecutive QC failures suspend the author agent pending owner review (RCA recorded)
+  ---
+  duration_ms: 7.356424
+  type: 'test'
+  ...
+# Subtest: free quota exhausted → task is queued/deferred, attempts not burned, no paid fallback; blocked LLM likewise
+ok 108 - free quota exhausted → task is queued/deferred, attempts not burned, no paid fallback; blocked LLM likewise
+  ---
+  duration_ms: 13.723166
+  type: 'test'
+  ...
+# Subtest: retries are bounded: three failures dead-letter the task and escalate
+ok 109 - retries are bounded: three failures dead-letter the task and escalate
+  ---
+  duration_ms: 14.136144
+  type: 'test'
+  ...
+# Subtest: cannibalising topics are blocked, kill switch / paused site defer work
+ok 110 - cannibalising topics are blocked, kill switch / paused site defer work
+  ---
+  duration_ms: 11.882624
+  type: 'test'
+  ...
+# Subtest: A01 authorised fetcher: unregistered domains, revoked sources and politeness limits are enforced; cache avoids repeat calls
+ok 111 - A01 authorised fetcher: unregistered domains, revoked sources and politeness limits are enforced; cache avoids repeat calls
+  ---
+  duration_ms: 9.478478
+  type: 'test'
+  ...
+# Subtest: SSRF: private addresses are refused at connect time, not only at lookup
+ok 112 - SSRF: private addresses are refused at connect time, not only at lookup
+  ---
+  duration_ms: 0.494274
+  type: 'test'
+  ...
+# Subtest: A02 free LLM router: provider 429 falls back to the next AUTHORISED free provider; none => blocked, never paid
+ok 113 - A02 free LLM router: provider 429 falls back to the next AUTHORISED free provider; none => blocked, never paid
+  ---
+  duration_ms: 131.824122
+  type: 'test'
+  ...
+# Subtest: lockout persists across a dashboard process restart (DB-backed); in-memory throttle state does not
+ok 114 - lockout persists across a dashboard process restart (DB-backed); in-memory throttle state does not
+  ---
+  duration_ms: 644.921843
+  type: 'test'
+  ...
+# Subtest: published article renders with canonical, JSON-LD, sources, headers
+ok 115 - published article renders with canonical, JSON-LD, sources, headers
+  ---
+  duration_ms: 602.776984
+  type: 'test'
+  ...
+# Subtest: staging is noindex and robots disallows everything; ads.txt 404 without approved account
+ok 116 - staging is noindex and robots disallows everything; ads.txt 404 without approved account
+  ---
+  duration_ms: 21.530477
+  type: 'test'
+  ...
+# Subtest: sitemap lists the article; unapproved locale is 404
+ok 117 - sitemap lists the article; unapproved locale is 404
+  ---
+  duration_ms: 8.873597
+  type: 'test'
+  ...
+# Subtest: unpublished or unknown slugs and path traversal are 404
+ok 118 - unpublished or unknown slugs and path traversal are 404
+  ---
+  duration_ms: 7.347815
+  type: 'test'
+  ...
+# Subtest: XSS in search echo is escaped
+ok 119 - XSS in search echo is escaped
+  ---
+  duration_ms: 7.519671
+  type: 'test'
+  ...
+# Subtest: first-party hits recorded for humans, not bots
+ok 120 - first-party hits recorded for humans, not bots
+  ---
+  duration_ms: 427.208492
+  type: 'test'
+  ...
+# Subtest: contact form: needs valid token (CSRF/expiry), honeypot swallowed, valid submission stored
+ok 121 - contact form: needs valid token (CSRF/expiry), honeypot swallowed, valid submission stored
+  ---
+  duration_ms: 1727.847416
+  type: 'test'
+  ...
+# Subtest: newsletter is double opt-in, no enumeration, confirmation mail queued not sent
+ok 122 - newsletter is double opt-in, no enumeration, confirmation mail queued not sent
+  ---
+  duration_ms: 1722.751143
+  type: 'test'
+  ...
+# Subtest: products, membership, jobs hidden until their methods are active
+ok 123 - products, membership, jobs hidden until their methods are active
+  ---
+  duration_ms: 6.877992
+  type: 'test'
+  ...
+# Subtest: site DB role cannot read private tables or write revenue
+ok 124 - site DB role cannot read private tables or write revenue
+  ---
+  duration_ms: 17.332259
+  type: 'test'
+  ...
+# Subtest: malformed URLs, NUL bytes and oversized bodies get 4xx, never 500
+ok 125 - malformed URLs, NUL bytes and oversized bodies get 4xx, never 500
+  ---
+  duration_ms: 8.968612
+  type: 'test'
+  ...
+# Subtest: service tokens and backups are keyed from the master key bytes, not from defaults
+ok 126 - service tokens and backups are keyed from the master key bytes, not from defaults
+  ---
+  duration_ms: 1.419288
+  type: 'test'
+  ...
+1..126
+# tests 126
+# suites 0
+# pass 126
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24095.024834
+# start of coverage report
+# -----------------------------------------------------------------------------------------
+# file                   | line % | branch % | funcs % | uncovered lines
+# -----------------------------------------------------------------------------------------
+# src                    |        |          |         | 
+#  agents                |        |          |         | 
+#   creative.ts          | 100.00 |   100.00 |  100.00 | 
+#   factcheck.ts         | 100.00 |    92.86 |  100.00 | 
+#   fetcher.ts           |  94.23 |    73.81 |  100.00 | 44-46
+#   llm.ts               |  94.39 |    63.33 |   89.47 | 51-52 77-78 95-96
+#   pipeline.ts          |  96.12 |    87.78 |   85.71 | 124-128
+#   research.ts          | 100.00 |    71.88 |  100.00 | 
+#  config.ts             | 100.00 |    16.67 |  100.00 | 
+#  content.ts            | 100.00 |    74.07 |  100.00 | 
+#  core                  |        |          |         | 
+#   alerts.ts            | 100.00 |    77.50 |   69.23 | 
+#   audit.ts             | 100.00 |   100.00 |  100.00 | 
+#   auth.ts              | 100.00 |    85.71 |   90.00 | 
+#   backup.ts            | 100.00 |    55.00 |   80.00 | 
+#   costguard.ts         | 100.00 |    94.74 |   93.33 | 
+#   emergency.ts         |  90.63 |    94.12 |   83.33 | 30-32
+#   mailer.ts            |  97.40 |    82.69 |  100.00 | 24-25
+#   offsite.ts           | 100.00 |    71.43 |  100.00 | 
+#   outbox.ts            |  84.62 |    84.62 |   66.67 | 16-19
+#   vault.ts             | 100.00 |    66.67 |   75.00 | 
+#  dashboard             |        |          |         | 
+#   app.ts               |  90.91 |    72.88 |   48.72 | 90-91 103 117-125 166-168 184-185
+#   ui.ts                | 100.00 |    85.00 |  100.00 | 
+#   v5.ts                |  93.48 |    42.73 |   50.00 | 31 36-37 47-52 72-73 148
+#  db.ts                 | 100.00 |    87.50 |   77.78 | 
+#  engines               |        |          |         | 
+#   distribution.ts      |  87.70 |    82.98 |   88.00 | 70-74 77-79 109-110 118-122
+#   index.ts             |  96.10 |    65.31 |  100.00 | 44-46
+#   insight.ts           | 100.00 |    42.86 |   66.67 | 
+#   jobs.ts              |  94.12 |    42.11 |  100.00 | 53-57
+#   signals.ts           | 100.00 |    58.54 |  100.00 | 
+#  lib                   |        |          |         | 
+#   crypto.ts            |  86.89 |    75.00 |   76.92 | 48-50 52-56
+#   html.ts              | 100.00 |    83.33 |  100.00 | 
+#   inject.ts            | 100.00 |   100.00 |  100.00 | 
+#   sanitize.ts          |  98.08 |    54.55 |   80.00 | 12
+#   ssrf.ts              |  96.88 |    69.44 |   92.86 | 37 63
+#   totp.ts              | 100.00 |    93.75 |  100.00 | 
+#  migrate.ts            |  54.79 |    50.00 |   60.00 | 22-24 32-34 45-67 70-73
+#  monetization          |        |          |         | 
+#   service.ts           | 100.00 |    79.84 |   92.59 | 
+#   workflows.ts         |  91.75 |    88.37 |   93.10 | 41-43 192-205
+#  network               |        |          |         | 
+#   factory.ts           |  85.71 |    54.29 |   81.82 | 56-57 61-68
+#   industries.ts        | 100.00 |    79.41 |   86.36 | 
+#  publish               |        |          |         | 
+#   cms.ts               |  45.65 |    75.00 |   40.00 | 21-45
+#   release.ts           |  82.91 |    73.68 |   83.33 | 78-86 89-99
+#  qc                    |        |          |         | 
+#   engine.ts            |  97.88 |    59.85 |   87.76 | 106-109
+#  site                  |        |          |         | 
+#   app.ts               |  96.19 |    78.38 |   67.12 | 98-103 221-223 285-286
+#   i18n.ts              | 100.00 |    37.50 |  100.00 | 
+#   jobs.ts              |  97.22 |    42.31 |  100.00 | 32
+#   pages.ts             |  88.89 |    20.00 |   50.00 | 8 17
+#   templates.ts         |  91.43 |    80.56 |   66.67 | 65-70
+# test                   |        |          |         | 
+#  backup.test.ts        | 100.00 |   100.00 |  100.00 | 
+#  costguard.test.ts     | 100.00 |   100.00 |   95.00 | 
+#  dashboard.test.ts     | 100.00 |    96.55 |  100.00 | 
+#  engines.test.ts       |  99.16 |    96.97 |   95.65 | 28
+#  fixtures.ts           | 100.00 |   100.00 |  100.00 | 
+#  gate.test.ts          | 100.00 |    96.67 |   96.55 | 
+#  helpers.ts            | 100.00 |   100.00 |   71.43 | 
+#  jobs.test.ts          | 100.00 |   100.00 |  100.00 | 
+#  monetization.test.ts  | 100.00 |    97.92 |  100.00 | 
+#  network.test.ts       | 100.00 |   100.00 |  100.00 | 
+#  ops.test.ts           | 100.00 |   100.00 |  100.00 | 
+#  pipeline.test.ts      | 100.00 |    95.56 |   86.11 | 
+#  restart.test.ts       | 100.00 |   100.00 |  100.00 | 
+#  site.test.ts          | 100.00 |    96.30 |  100.00 | 
+# -----------------------------------------------------------------------------------------
+# all files              |  95.44 |    75.57 |   85.89 | 
+# -----------------------------------------------------------------------------------------
+# end of coverage report
+found 0 vulnerabilities
