@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Publishing OS V2 - standalone multilingual publishing system (free-only, INR 0 incremental)",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "migrate": "node src/migrate.ts up",
     "migrate:down": "node src/migrate.ts down",
@@ -14,5 +16,12 @@
     "test": "node --test --test-concurrency=1 test/*.test.ts",
     "seed:demo": "node scripts/seed-demo.ts"
   },
-  "dependencies": { "pg": "^8.13.0" }
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "nodemailer": "^10.6.5",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "smtp-server": "^3.21.9"
+  }
 }
