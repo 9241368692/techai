@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { bootstrap, type Ctx } from './helpers.ts';
+import { bootstrap, type Ctx, goodBody, SRC_A } from './helpers.ts';
 import { setupSite, draft } from './fixtures.ts';
 
 let ctx: Ctx; let siteId: string;
@@ -105,4 +105,31 @@ test('padding: an article that repeats its own sentences cannot reach 95 (QC sel
   const d = await draft(siteId, { title: 'Padded Articles Must Not Pass Editorial Review', bodyHtml: body });
   await m.fc.verifyClaims(d.revisionId); const q = await m.qc.auditRevision(d.revisionId);
   assert.ok(q.score < 95, `score ${q.score}`); assert.ok(q.warnings.some((w: string) => /repeated sentences/.test(w)));
+});
+
+test('A10 anti-slop: unsourced statistics, missing original value, and boilerplate are rejected', async () => {
+  const m = await M();
+  const stat = await draft(siteId, { title: 'Unsourced Numbers Never Reach Readers', bodyHtml: goodBody().replace('</p>', ' Adoption grew 73% last year and saves ₹4,50,000 per team.</p>') });
+  await m.fc.verifyClaims(stat.revisionId); const q1 = await m.qc.auditRevision(stat.revisionId);
+  assert.ok(q1.hardBlocks.some((h) => h.code === 'unsourced_statistic'), JSON.stringify(q1.hardBlocks));
+  const noval = await draft(siteId, { title: 'Articles Without Original Value Are Blocked', valueEvidence: null });
+  await m.fc.verifyClaims(noval.revisionId); const q2 = await m.qc.auditRevision(noval.revisionId);
+  assert.ok(q2.hardBlocks.some((h) => h.code === 'no_original_value'));
+  const single = await draft(siteId, { title: 'Synthesis Needs Independent Sources Always', valueEvidence: { type: 'synthesis', source_urls: [SRC_A], question: 'What does one source say?' } });
+  await m.fc.verifyClaims(single.revisionId); const q3 = await m.qc.auditRevision(single.revisionId);
+  assert.ok(q3.hardBlocks.some((h) => h.code === 'no_original_value' && /two independent/.test(h.detail)));
+  const fake = await draft(siteId, { title: 'First Hand Claims Need Real Evidence', valueEvidence: { type: 'first_hand', evidence_ref: 'we tested it' } });
+  await m.fc.verifyClaims(fake.revisionId); const q4 = await m.qc.auditRevision(fake.revisionId);
+  assert.ok(q4.hardBlocks.some((h) => h.code === 'no_original_value' && /first-hand/.test(h.detail)));
+  const slop = "In today's fast-paced world, it is important to note that this game-changer will unlock the power of teams. ";
+  const filler = await draft(siteId, { title: 'Boilerplate Phrasing Loses Points Heavily', bodyHtml: goodBody().replace(/<p>/g, `<p>${slop}`) });
+  await m.fc.verifyClaims(filler.revisionId); const q5 = await m.qc.auditRevision(filler.revisionId);
+  assert.ok(q5.score < 95 && q5.warnings.some((w: string) => /boilerplate/.test(w)), `${q5.score} ${q5.warnings}`);
+});
+test('DB gate: no original value evidence can never be released, even with a forged 100 review', async () => {
+  const m = await M(); const d = await draft(siteId, { title: 'Forged Reviews Cannot Bypass Value Evidence', valueEvidence: null });
+  await m.fc.verifyClaims(d.revisionId);
+  const rev = await m.db.one(m.db.pool, 'SELECT content_hash FROM revisions WHERE id=$1', [d.revisionId]);
+  const r = await m.db.one(m.db.pool, `INSERT INTO reviews(revision_id,reviewer,kind,decision,score,hard_block,policy_version,content_hash,evidence) VALUES ($1,'B07','qc','approve',100,false,'pol-2026-12-v1',$2,'{"checks_run":["x"]}') RETURNING id`, [d.revisionId, rev.content_hash]);
+  await assert.rejects(m.rel.requestRelease(d.revisionId, r.id, 'B01'), { code: 'GATE:no_original_value_evidence' });
 });

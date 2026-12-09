@@ -22,7 +22,7 @@ export async function draft(siteId: string, over: Record<string, any> = {}) {
       { text: 'The guide recommends a four week pilot with a defined success measure before an organisation commits to an open source tool', sourceUrls: [SRC_A] },
       { text: 'The report found maintainer responsiveness and documented data export formats were the strongest predictors of successful migrations', sourceUrls: [SRC_B] },
     ],
-    assets: [makeHeroAsset(title, 'software')], ...over,
+    assets: [makeHeroAsset(title, 'software')], valueEvidence: { type: 'synthesis', source_urls: [SRC_A, SRC_B], question: 'How should a small team evaluate an open source tool before adopting it?' }, ...over,
   });
   return r;
 }

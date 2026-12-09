@@ -9,10 +9,16 @@ export interface AssetIn { uri: string; width?: number; height?: number; rightsN
 export interface DraftIn {
   siteId: string; locale: string; category: string; kind?: string; slug?: string; translationGroup?: string; demo?: boolean;
   title: string; summary: string; bodyHtml: string; authorAgent: string; sensitive?: string | null; disclosure?: string;
-  hasAffiliate?: boolean; isSponsored?: boolean; testEvidence?: unknown; claims: ClaimIn[]; assets?: AssetIn[]; articleId?: string;
+  hasAffiliate?: boolean; isSponsored?: boolean; testEvidence?: unknown; valueEvidence?: ValueEvidence | null; industryId?: string | null; claims: ClaimIn[]; assets?: AssetIn[]; articleId?: string;
 }
-export function contentHash(d: { title: string; summary: string; body: string; disclosure: string; sensitive: string | null; hasAffiliate: boolean; isSponsored: boolean; testEvidence: unknown; locale: string }) {
-  return sha256(JSON.stringify([d.locale, d.title, d.summary, d.body, d.disclosure, d.sensitive, d.hasAffiliate, d.isSponsored, d.testEvidence ?? null]));
+/** What makes the article worth reading beyond its sources. Checked by QC and by the DB gate; never invented (first_hand needs owner test evidence). */
+export type ValueEvidence =
+  | { type: 'comparison'; items: { name: string; source_urls: string[] }[]; criteria: string[] }
+  | { type: 'analysis'; dataset_url: string; method: string; result: string }
+  | { type: 'synthesis'; source_urls: string[]; question: string }
+  | { type: 'first_hand'; evidence_ref: string };
+export function contentHash(d: { title: string; summary: string; body: string; disclosure: string; sensitive: string | null; hasAffiliate: boolean; isSponsored: boolean; testEvidence: unknown; locale: string; valueEvidence?: unknown }) {
+  return sha256(JSON.stringify([d.locale, d.title, d.summary, d.body, d.disclosure, d.sensitive, d.hasAffiliate, d.isSponsored, d.testEvidence ?? null, d.valueEvidence ?? null]));
 }
 /** Source rows are created by B02/B04 (fetched). Draft claims reference sources by URL; unknown URLs create unfetched stubs. */
 export async function upsertSource(q: Q, s: { url: string; title?: string; publishedAt?: Date | null; excerpt?: string; rightsNote?: string; flags?: string[] }) {
@@ -28,17 +34,17 @@ export async function createRevision(d: DraftIn) {
     const body = sanitizeHtml(d.bodyHtml);
     if (!articleId) {
       const slug = d.slug ?? slugify(d.title);
-      const a = await one(c, `INSERT INTO articles(site_id, locale, slug, category, kind, translation_group, demo, state) VALUES ($1,$2,$3,$4,$5,$6,$7,'drafting')
-        ON CONFLICT (site_id, locale, slug) DO UPDATE SET slug=EXCLUDED.slug RETURNING id`, [d.siteId, d.locale, slug, d.category, d.kind ?? 'article', d.translationGroup ?? null, d.demo ?? false]);
+      const a = await one(c, `INSERT INTO articles(site_id, locale, slug, category, kind, translation_group, demo, state, industry_id) VALUES ($1,$2,$3,$4,$5,$6,$7,'drafting',$8)
+        ON CONFLICT (site_id, locale, slug) DO UPDATE SET slug=EXCLUDED.slug RETURNING id`, [d.siteId, d.locale, slug, d.category, d.kind ?? 'article', d.translationGroup ?? null, d.demo ?? false, d.industryId ?? null]);
       articleId = a.id;
     }
     const art = await one(c, 'SELECT * FROM articles WHERE id=$1', [articleId]);
     const next = (await one(c, 'SELECT coalesce(max(revision_no),0)+1 AS n FROM revisions WHERE article_id=$1', [articleId])).n;
     const disclosure = d.disclosure ?? '', sensitive = d.sensitive ?? null;
-    const hash = contentHash({ title: d.title, summary: d.summary, body, disclosure, sensitive, hasAffiliate: !!d.hasAffiliate, isSponsored: !!d.isSponsored, testEvidence: d.testEvidence, locale: art.locale });
-    const rev = await one(c, `INSERT INTO revisions(article_id, revision_no, title, summary, body, author_agent, sensitive, disclosure, has_affiliate, is_sponsored, test_evidence, content_hash)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id, content_hash, revision_no`,
-      [articleId, next, d.title, d.summary, body, d.authorAgent, sensitive, disclosure, !!d.hasAffiliate, !!d.isSponsored, d.testEvidence ? JSON.stringify(d.testEvidence) : null, hash]);
+    const hash = contentHash({ title: d.title, summary: d.summary, body, disclosure, sensitive, hasAffiliate: !!d.hasAffiliate, isSponsored: !!d.isSponsored, testEvidence: d.testEvidence, locale: art.locale, valueEvidence: d.valueEvidence ?? null });
+    const rev = await one(c, `INSERT INTO revisions(article_id, revision_no, title, summary, body, author_agent, sensitive, disclosure, has_affiliate, is_sponsored, test_evidence, content_hash, value_evidence)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id, content_hash, revision_no`,
+      [articleId, next, d.title, d.summary, body, d.authorAgent, sensitive, disclosure, !!d.hasAffiliate, !!d.isSponsored, d.testEvidence ? JSON.stringify(d.testEvidence) : null, hash, d.valueEvidence ? JSON.stringify(d.valueEvidence) : null]);
     for (const cl of d.claims) {
       const cid = (await one(c, 'INSERT INTO claims(revision_id, claim, material, uncertainty) VALUES ($1,$2,$3,$4) RETURNING id', [rev.id, cl.text, cl.material ?? true, cl.uncertainty ?? null])).id;
       for (const u of cl.sourceUrls) {

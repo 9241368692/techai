@@ -41,6 +41,34 @@ export async function runQc(q: Q, revisionId: string): Promise<QcResult> {
   if (flagged.length) { sub.facts -= 4; warn.push('a cited source contained instruction-like text (treated as data)'); }
   if (scanInjection(text).suspicious && flagged.length) hard('prompt_injection_in_content', 'article text repeats instruction-like payload from untrusted source');
 
+  // ---- V5 anti-slop: every statistic must be sourced; the article must carry concrete original value (A10)
+  if (!isPage) {
+    ran.push('unsourced_statistics');
+    const claimText = claims.filter((c: any) => c.verified).map((c: any) => String(c.text)).join(' | ').toLowerCase();
+    const stats = [...text.matchAll(/(?:₹|rs\.?\s?|\$|€|£)\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|m|bn|million|billion|crore|lakh))?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|percent|per cent|x\b|times\b|million|billion|crore|lakh)/gi)].map((m) => m[0]);
+    const num = (x: string) => (x.match(/\d[\d,]*(?:\.\d+)?/) ?? [''])[0].replace(/,/g, '');
+    const unsourced = [...new Set(stats)].filter((st) => { const n = num(st); return n && !claimText.replace(/,/g, '').includes(n); });
+    if (unsourced.length) hard('unsourced_statistic', `figures not backed by a verified claim: ${unsourced.slice(0, 5).join(', ')}`);
+    if (['article', 'comparison', 'research'].includes(rev.kind)) {
+      ran.push('original_value_evidence');
+      const ve: any = rev.value_evidence, claimUrls = new Set(claims.filter((c: any) => c.verified).flatMap((c: any) => c.sources.map((x: any) => x.url)));
+      const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+      let why = '';
+      if (!ve || !ve.type) why = 'no value evidence recorded';
+      else if (ve.type === 'synthesis') { const urls: string[] = ve.source_urls ?? []; if (new Set(urls.map(host)).size < 2) why = 'synthesis needs at least two independent source domains'; else if (urls.some((u) => !claimUrls.has(u))) why = 'synthesis cites a source that supports no verified claim'; else if (String(ve.question ?? '').length < 10) why = 'synthesis must state the reader question it answers'; }
+      else if (ve.type === 'comparison') { const items: any[] = ve.items ?? []; if (items.length < 3) why = 'comparison needs at least three items'; else if (items.some((i) => !(i.source_urls ?? []).length || i.source_urls.some((u: string) => !claimUrls.has(u)))) why = 'every compared item needs a verified source'; else if ((ve.criteria ?? []).length < 2) why = 'comparison needs at least two criteria'; else if (!/<table[ >]/.test(html)) why = 'comparison must present a table'; }
+      else if (ve.type === 'analysis') { if (!claimUrls.has(ve.dataset_url)) why = 'analysis dataset must be a verified source'; else if (!ve.method || !ve.result) why = 'analysis must state method and result'; }
+      else if (ve.type === 'first_hand') { if (!rev.test_evidence) why = 'first-hand claim without owner-recorded test evidence'; }
+      else why = `unknown value type ${ve.type}`;
+      if (why) { sub.originality -= 10; hard('no_original_value', why); }
+    }
+    ran.push('filler_and_diversity');
+    const FILLER = /(in today'?s (fast-paced|digital|ever-changing) (world|landscape|age)|it is (important|worth|crucial) to note|in conclusion,|game[- ]changer|unlock the (power|potential)|\bdelve\b|navigat(e|ing) the (complex|ever)|plays? a (vital|crucial|pivotal) role|a testament to|in the realm of|look no further|without further ado|revolutioniz(e|ing) the way)/gi;
+    const fill = (text.match(FILLER) ?? []).length, per1k = fill / Math.max(1, w.length / 1000);
+    if (per1k > 3) { sub.originality -= per1k > 8 ? 12 : 6; warn.push(`boilerplate phrasing: ${fill} filler phrase(s)`); }
+    const sample = w.slice(0, 600); if (sample.length >= 300) { const ttr = new Set(sample).size / sample.length; if (ttr < 0.3) { sub.originality -= 8; warn.push(`low vocabulary diversity (${ttr.toFixed(2)})`); } }
+  }
+
   // ---- originality / usefulness (25)
   ran.push('length_and_structure');
   if (!isPage) {

@@ -17,7 +17,7 @@ import { wrapUntrusted } from '../lib/inject.ts';
 import type { FetchOpts } from '../lib/ssrf.ts';
 
 export interface Deps { llm: LlmAdapter; fetchOpts?: FetchOpts; }
-export interface Topic { topic: string; locale: string; category: string; kind?: string; sourceUrls: string[]; demo?: boolean; angle?: string; }
+export interface Topic { topic: string; locale: string; category: string; kind?: string; sourceUrls: string[]; demo?: boolean; angle?: string; industryId?: string | null; }
 const CATS: [string, RegExp][] = [['ai', /\b(ai|llm|model|machine learning|gpt|claude|gemini|neural)\b/i], ['startups', /\b(startup|funding|seed|series [a-c]|founder|venture)\b/i], ['software', /\b(software|open source|api|developer|framework|release|sdk)\b/i], ['business', /\b(business|market|revenue|profit|earnings|acquisition|merger)\b/i]];
 export const classify = (t: string) => CATS.find(([, re]) => re.test(t))?.[0] ?? 'technology';
 const jaccard = (a: string, b: string) => { const A = new Set(a.toLowerCase().split(/\W+/).filter(Boolean)), B = new Set(b.toLowerCase().split(/\W+/).filter(Boolean)); const i = [...A].filter((x) => B.has(x)).length; return i / Math.max(1, A.size + B.size - i); };
@@ -69,7 +69,8 @@ export async function runEditorialTask(taskId: string, deps: Deps): Promise<{ st
       const d = parseDraft(out.text, t.sourceUrls);
       const hero = makeHeroAsset(d.title, t.category);
       const rev = await createRevision({ siteId: task.site_id, articleId, locale: t.locale, category: t.category, kind: t.kind ?? 'article', demo: t.demo, title: d.title, summary: d.summary, bodyHtml: bodyOf(d), authorAgent: 'B05', disclosure: d.disclosure ?? '',
-        claims: d.claims.map((c) => ({ text: c.text, sourceUrls: c.source_urls })), assets: [hero] });
+        claims: d.claims.map((c) => ({ text: c.text, sourceUrls: c.source_urls })), assets: [hero], industryId: t.industryId ?? null,
+        valueEvidence: (d.value as any) ?? (() => { const urls = [...new Set(d.claims.flatMap((c) => c.source_urls))]; return urls.length >= 2 ? { type: 'synthesis' as const, source_urls: urls, question: t.angle ?? t.topic } : null; })() });
       articleId = rev.articleId; revisionId = rev.revisionId;
       await pool.query('UPDATE tasks SET article_id=$2 WHERE id=$1', [taskId, articleId]);
       await result(taskId, 'B05', 'completed', { artifacts: { revision_id: rev.revisionId, hash: rev.hash, round }, model: `${out.provider}/${out.model}`, evidence: d.claims.length });

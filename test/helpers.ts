@@ -23,20 +23,23 @@ export async function bootstrap(): Promise<Ctx> {
     const a = new pg.Client({ connectionString: ADMIN }); await a.connect(); await a.query(`DROP DATABASE IF EXISTS ${db} WITH (FORCE)`); await a.end();
   } };
 }
-const sentences = [
-  'Teams that adopt new tooling carefully tend to document every assumption before rollout begins',
-  'A short pilot with a clearly defined success measure reveals problems that planning documents never surface',
-  'Licensing terms vary widely between projects and deserve a line by line read before any commitment is made',
-  'Security reviews should cover how the software handles credentials, logging and network access by default',
-  'Maintainers who respond quickly to reported issues are usually a better long term bet than raw feature counts suggest',
-  'Benchmarks published by vendors rarely match the workload a small business actually runs day to day',
-  'Cost modelling needs to include the hidden hours spent on upgrades, monitoring and incident handling',
-  'Community forums and public issue trackers offer an honest picture of how the project behaves under real pressure',
-  'Exit planning matters because migrating away is far cheaper when data formats are open and well documented',
-  'Training the people who will operate the system often decides whether a pilot becomes a lasting capability',
+const P = [
+  'Small teams rarely fail with open source because the code is bad. They fail because nobody wrote down what success looked like before the rollout started, so every disagreement later turns into a debate about feelings rather than evidence.',
+  'A short pilot fixes that. Pick one workflow, one owner and one measurable outcome, then run the tool against real work instead of a demo dataset. Keep notes on friction: missing features, confusing settings, slow screens and anything that needed a workaround.',
+  'Licences deserve a careful read before anyone commits. Permissive licences such as MIT or Apache leave plenty of freedom, while copyleft terms can oblige you to publish changes if you distribute modified software. Neither is good or bad; the point is knowing which obligations you are accepting.',
+  'Security posture matters just as much. Check how the project stores credentials, whether logging can leak personal data, which network ports it opens by default and how quickly maintainers respond to reported vulnerabilities. A quiet security advisory page is not always reassuring.',
+  'Maintainer behaviour is a surprisingly strong signal. Projects where issues get triaged, releases follow a predictable rhythm and breaking changes are announced in advance tend to age well. A dazzling feature list paired with abandoned pull requests usually tells a different story.',
+  'Vendor benchmarks seldom reflect a small business workload. Your data volumes, integrations and staff habits are specific, so measure the things that will actually hurt: import time for your own files, memory use on your own server and how long a new colleague needs to become productive.',
+  'Honest cost modelling includes the hidden hours. Upgrades, monitoring, backups and incident handling all take time, and that time has a price even when the software licence costs nothing. Write those tasks into the plan with a named person responsible for each one.',
+  'Community forums and public issue trackers offer an unfiltered view of real usage. Read the oldest open bugs, search for complaints about data loss and look at how disagreements are handled. Tone in those threads predicts the support experience you will get.',
+  'Plan the exit before the start. Open, documented export formats make it far cheaper to move away later, whether because the project stalls or your needs change. If data can only leave through a proprietary path, treat that as a serious risk.',
+  'Accessibility is part of the evaluation, not an afterthought. Test the interface with a keyboard alone, check contrast on the screens your team uses most and confirm that error messages explain what went wrong. Tools that ignore these basics create daily friction for everyone, not only for colleagues with a disability.',
+  'Integration effort is where optimistic plans usually slip. List every system the new tool must talk to, note whether a maintained connector exists and estimate who will own the glue code. Unowned integrations become the first thing to break after an upgrade, often at the worst possible moment.',
+  'Documentation quality is a practical proxy for long-term health. Look for an up-to-date installation guide, a changelog that explains why things changed and examples that still run against the current release. When the official docs lag behind the code, expect your own team to fill the gap with tribal knowledge, which tends to leave when people do.',
+  'Finally, invest in the people who will operate the system. Training, a shared runbook and a clear escalation route often decide whether a pilot becomes a lasting capability or quietly fades once its champion moves to another job.',
 ];
-const para = (seed: number, n = 9) => `<p>${Array.from({ length: n }, (_, i) => sentences[(seed * 3 + i * 7) % sentences.length] + ` (note ${seed}-${i})`).join('. ')}.</p>`;
-export const goodBody = () => `<h2>Why evaluation comes before adoption</h2>${para(1)}${para(2)}<h2>Reading licences and security posture</h2>${para(3)}${para(4)}<h2>Measuring cost honestly</h2>${para(5)}${para(6)}<h2>Planning the exit before the start</h2>${para(7)}<p>See our <a href="/en/editorial-standards">editorial standards</a> for how we work.</p>`;
+const para = (i: number) => `<p>${P[i]}</p>`;
+export const goodBody = () => `<h2>Why evaluation comes before adoption</h2>${para(0)}${para(1)}<h2>Reading licences and security posture</h2>${para(2)}${para(3)}${para(4)}<h2>Measuring cost honestly</h2>${para(5)}${para(6)}${para(7)}<h2>Integration, accessibility and people</h2>${para(9)}${para(10)}${para(11)}<h2>Planning the exit before the start</h2>${para(8)}${para(12)}<p>See our <a href="/en/editorial-standards">editorial standards</a> for how we work.</p>`;
 export const SRC_A = 'https://example.org/open-source-evaluation-guide';
 export const SRC_B = 'https://example.net/small-team-tooling-report';
 export const excerptA = 'The guide recommends a four week pilot with a defined success measure before any organisation commits to an open source tool, and advises reviewing licence terms and security defaults first.';
