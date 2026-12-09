@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>TechAI theme preview</title>
+<meta name="claude:search" content="A preview of the TechAI blog's homepage design: a dark hero with a map of AI model families, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'>
+<style>:root{--bg:#ffffff;--ink:#0b1020;--mut:#4a5368;--line:#dde3f0;--zone:#eef2ff;--co:#1240e0;--co2:#0b2fae;--deep:#0b1020;--mint:#18b48f}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0d18;--ink:#e7ebf7;--mut:#9aa4bd;--line:#232c47;--zone:#111933;--co:#5b7cff;--co2:#9db0ff}}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+a{color:var(--co)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.1rem}
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}.brand em{font-style:normal;color:var(--co)}
+.menu{display:flex;gap:.2rem 1rem;flex-wrap:wrap;margin:0 0 0 auto;padding:0;list-style:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-weight:500;font-size:.95rem}.menu a:hover{color:var(--co)}
+form.search{display:flex}form.search input{font:inherit;font-size:.95rem;color:inherit;background:var(--zone);border:1px solid transparent;border-radius:999px;padding:.45rem 1rem;min-height:40px;width:11rem}
+form.search input:focus{border-color:var(--co);background:var(--bg)}
+.menu li{flex:none}
+@media(max-width:760px){.menu{order:3;width:100%;margin:0 0 .2rem;overflow-x:auto;flex-wrap:nowrap;gap:1.1rem;scrollbar-width:none}.menu a{white-space:nowrap;min-height:40px}form.search{margin-left:auto}form.search input{width:8.5rem}}
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,4rem);padding-bottom:clamp(2rem,5vw,4rem)}
+.hero h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem);line-height:1.05;margin:0 0 .9rem;text-wrap:balance}
+.hero h1 span{color:#8fa6ff}
+.hero p{font-size:1.08rem;color:#c9d2ea;margin:0 0 1.4rem;max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:.55rem;font-weight:600;text-decoration:none;background:var(--co);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.map{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.map{max-width:420px;margin:0 auto}}
+/* sections */
+.band{padding:clamp(2rem,4vw,3.2rem) 0}.band.zone{background:var(--zone)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 1.2rem;flex-wrap:wrap}
+.head h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.9rem);margin:0}.head a{font-weight:600;text-decoration:none}
+.secs{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.secs{grid-template-columns:minmax(0,1fr)}}
+.sec{display:flex;gap:.9rem;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.sec:hover{border-color:var(--co);transform:translateY(-2px)}
+.sec i{flex:none;width:42px;height:42px;border-radius:.6rem;background:var(--zone);display:grid;place-items:center;font-style:normal;color:var(--co);font:700 1.05rem "Space Grotesk",sans-serif}
+.band.zone .sec i{background:var(--zone);box-shadow:inset 0 0 0 1px var(--line)}
+.sec b{display:block;font-size:1.05rem}.sec span{color:var(--mut);font-size:.93rem}
+/* models strip */
+.fams{display:flex;flex-wrap:wrap;gap:.55rem}
+.fam{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem .35rem .45rem;background:var(--bg);font-weight:500;font-size:.95rem}
+.fam b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 .75rem "Space Grotesk",sans-serif}
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--bg)}
+.card .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--co),var(--deep));display:block;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb span{position:absolute;left:1rem;bottom:.8rem;color:#fff;font:700 1.1rem "Space Grotesk",sans-serif;opacity:.9}
+.card .pad{padding:.95rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.35rem}
+.card .lab{font-size:.78rem;font-weight:600;color:var(--co);text-decoration:none;text-transform:none}
+.card h3{font-size:1.12rem;line-height:1.35;margin:0}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{color:var(--co)}
+.card p{margin:0;color:var(--mut);font-size:.94rem}.card time{color:var(--mut);font-size:.85rem}
+.empty{border:1px dashed var(--line);border-radius:.8rem;padding:1.2rem 1.3rem;color:var(--mut);background:var(--bg)}
+.pager{display:flex;justify-content:space-between;margin:1.6rem 0 0}.pager a{font-weight:600}
+/* article */
+.post{max-width:46rem;margin:0 auto;padding:2rem 0 3rem}
+.crumbs{font-size:.9rem;color:var(--mut)}.crumbs a{color:inherit}
+.post h1{font-size:clamp(1.8rem,1.4rem + 1.8vw,2.6rem);line-height:1.15;margin:.3rem 0 .6rem;text-wrap:balance}
+.post .meta{color:var(--mut);font-size:.92rem;margin:0 0 1.4rem}.post .meta a{font-weight:600;text-decoration:none}
+.post-body h2{font-size:1.5rem;margin:2rem 0 .6rem}.post-body h3{font-size:1.2rem;margin:1.5rem 0 .4rem}
+.post-body img{max-width:100%;height:auto;border-radius:.6rem}
+.post-body table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}.post-body td,.post-body th{border:1px solid var(--line);padding:.45rem .65rem;text-align:left}
+.post-body blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:4px solid var(--co);background:var(--zone);border-radius:0 .4rem .4rem 0}
+.related{margin:2.6rem 0 0;padding:1.1rem 1.2rem;border-radius:.8rem;background:var(--zone)}.related h2{font-size:1.1rem;margin:0 0 .5rem}
+/* footer */
+.foot{background:var(--deep);color:#aab4cf;padding:2.4rem 0 1.6rem;font-size:.93rem}
+.foot .cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:1.6rem}
+@media(max-width:700px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
+.foot h3{color:#fff;font-size:1rem;margin:0 0 .6rem}.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:.3rem 0}.foot a{color:#dbe2f5;text-decoration:none}.foot a:hover{text-decoration:underline}
+.foot .brand{color:#fff}.foot small{display:block;margin-top:1.6rem;border-top:1px solid #222b47;padding-top:1rem}
+.ContactForm input,.ContactForm textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid #2a3456;border-radius:.45rem;background:#121933;color:#fff;margin:.2rem 0 .6rem}
+.ContactForm .contact-form-button-submit{font:inherit;background:var(--co);color:#fff;border:0;border-radius:.45rem;padding:.55rem 1.1rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.note{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}</style></head><body>
+<div class='note'>Preview of the TechAI homepage. Article cards below are samples.</div>
+<header class='top'><div class='wrap'><a class='brand' href='#'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#1240e0'/><g stroke='#fff' stroke-width='2' fill='none' opacity='.55'><path d='M12 13 20 20 28 13M12 27 20 20 28 27'/></g><g fill='#fff'><circle cx='12' cy='13' r='3'/><circle cx='28' cy='13' r='3'/><circle cx='12' cy='27' r='3'/><circle cx='28' cy='27' r='3'/><circle cx='20' cy='20' r='4.2'/></g></svg><span>Tech<em>AI</em></span></a><ul class='menu'><li><a href='#'>New Releases</a></li><li><a href='#'>Model Guides</a></li><li><a href='#'>Comparisons</a></li><li><a href='#'>Free &amp; Pricing</a></li><li><a href='#'>About</a></li></ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search models…' type='search'></form></div></header>
+<section class='hero'><div class='wrap'><div><h1>AI models, <span>explained simply.</span></h1><p>Which new model just launched, what each one is good at, what it costs, and which one you should use. Every fact is checked on the maker&#8217;s official page.</p><div class='cta'><a class='btn' href='#'>Browse model guides</a><a class='btn ghost' href='#'>What&#8217;s new</a></div></div><svg class='map' viewBox='0 0 420 340' role='img' aria-label='AI model families covered by TechAI'><circle cx='210' cy='170' r='128' fill='none' stroke='#26315a' stroke-dasharray='3 6'/><circle cx='210' cy='170' r='70' fill='none' stroke='#1c2547'/><g stroke='#3a4a85' stroke-width='1.2'><line x1='210' y1='170' x2='210' y2='42'/><line x1='210' y1='170' x2='292' y2='72'/><line x1='210' y1='170' x2='336' y2='148'/><line x1='210' y1='170' x2='321' y2='234'/><line x1='210' y1='170' x2='254' y2='290'/><line x1='210' y1='170' x2='166' y2='290'/><line x1='210' y1='170' x2='99' y2='234'/><line x1='210' y1='170' x2='84' y2='148'/><line x1='210' y1='170' x2='128' y2='72'/></g><circle cx='210' cy='170' r='34' fill='#1240e0'/><text x='210' y='175' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>TechAI</text><g><circle cx='210' cy='42' r='17' fill='#10a37f'/><text x='210' y='46' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>GP</text><text x='210' y='18' text-anchor='middle' font-size='12' fill='#c9d2ea'>GPT</text></g><g><circle cx='292' cy='72' r='17' fill='#4285f4'/><text x='292' y='76' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Ge</text><text x='292' y='48' text-anchor='middle' font-size='12' fill='#c9d2ea'>Gemini</text></g><g><circle cx='336' cy='148' r='17' fill='#c96442'/><text x='336' y='152' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Cl</text><text x='336' y='124' text-anchor='middle' font-size='12' fill='#c9d2ea'>Claude</text></g><g><circle cx='321' cy='234' r='17' fill='#0866ff'/><text x='321' y='238' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Ll</text><text x='321' y='268' text-anchor='middle' font-size='12' fill='#c9d2ea'>Llama</text></g><g><circle cx='254' cy='290' r='17' fill='#f97316'/><text x='254' y='294' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Mi</text><text x='254' y='324' text-anchor='middle' font-size='12' fill='#c9d2ea'>Mistral</text></g><g><circle cx='166' cy='290' r='17' fill='#4d6bfe'/><text x='166' y='294' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>De</text><text x='166' y='324' text-anchor='middle' font-size='12' fill='#c9d2ea'>DeepSeek</text></g><g><circle cx='99' cy='234' r='17' fill='#7c3aed'/><text x='99' y='238' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Qw</text><text x='99' y='268' text-anchor='middle' font-size='12' fill='#c9d2ea'>Qwen</text></g><g><circle cx='84' cy='148' r='17' fill='#334155'/><text x='84' y='152' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Gr</text><text x='84' y='124' text-anchor='middle' font-size='12' fill='#c9d2ea'>Grok</text></g><g><circle cx='128' cy='72' r='17' fill='#e11d48'/><text x='128' y='76' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>Sa</text><text x='128' y='48' text-anchor='middle' font-size='12' fill='#c9d2ea'>Sarvam</text></g></svg></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'><a class='sec' href='#'><i>New</i><div><b>New Releases</b><span>Models that just launched, and what changed</span></div></a><a class='sec' href='#'><i>Gd</i><div><b>Model Guides</b><span>One clear page per model, kept current</span></div></a><a class='sec' href='#'><i>vs</i><div><b>Comparisons</b><span>Two or three models, side by side</span></div></a><a class='sec' href='#'><i>★</i><div><b>Best For</b><span>The right model for writing, coding, study</span></div></a><a class='sec' href='#'><i>₹</i><div><b>Free &amp; Pricing</b><span>Free tiers, limits and paid plans</span></div></a><a class='sec' href='#'><i>→</i><div><b>How To</b><span>Step by step: keys, apps and setup</span></div></a></div></div></section>
+<section class='band zone'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'><article class='card'><a class='thumb' href='#'><span>TechAI</span></a><div class='pad'><a class='lab' href='#'>Model Guides</a><h3><a href='#'>Gemini explained: features, limits and free access</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article><article class='card'><a class='thumb' href='#'><span>TechAI</span></a><div class='pad'><a class='lab' href='#'>Comparisons</a><h3><a href='#'>GPT vs Claude vs Gemini: which is best for coding?</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article><article class='card'><a class='thumb' href='#'><span>TechAI</span></a><div class='pad'><a class='lab' href='#'>Free &amp; Pricing</a><h3><a href='#'>Every AI model you can use for free, and the limits</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article></div></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Models we cover</h2></div><div class='fams'><span class='fam'><b style='background:#10a37f'>GP</b>GPT <small style='color:var(--mut)'>· OpenAI</small></span><span class='fam'><b style='background:#4285f4'>Ge</b>Gemini <small style='color:var(--mut)'>· Google</small></span><span class='fam'><b style='background:#c96442'>Cl</b>Claude <small style='color:var(--mut)'>· Anthropic</small></span><span class='fam'><b style='background:#0866ff'>Ll</b>Llama <small style='color:var(--mut)'>· Meta</small></span><span class='fam'><b style='background:#f97316'>Mi</b>Mistral <small style='color:var(--mut)'>· Mistral AI</small></span><span class='fam'><b style='background:#4d6bfe'>De</b>DeepSeek <small style='color:var(--mut)'>· DeepSeek</small></span><span class='fam'><b style='background:#7c3aed'>Qw</b>Qwen <small style='color:var(--mut)'>· Alibaba</small></span><span class='fam'><b style='background:#334155'>Gr</b>Grok <small style='color:var(--mut)'>· xAI</small></span><span class='fam'><b style='background:#e11d48'>Sa</b>Sarvam <small style='color:var(--mut)'>· India</small></span></div></div></section>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'><svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#1240e0'/><g stroke='#fff' stroke-width='2' fill='none' opacity='.55'><path d='M12 13 20 20 28 13M12 27 20 20 28 27'/></g><g fill='#fff'><circle cx='12' cy='13' r='3'/><circle cx='28' cy='13' r='3'/><circle cx='12' cy='27' r='3'/><circle cx='28' cy='27' r='3'/><circle cx='20' cy='20' r='4.2'/></g></svg><span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p></div><div><h3>TechAI</h3><ul><li><a href=#>About</a></li><li><a href=#>Contact</a></li><li><a href=#>Privacy Policy</a></li><li><a href=#>Disclaimer</a></li><li><a href=#>Terms of Use</a></li></ul></div><div><h3>Our network</h3><ul><li><a href='https://cybersecuritykios.blogspot.com/'>Cybersecurity</a></li><li><a href='https://cloud-hosting-ai.blogspot.com/'>Cloud &amp; Hosting</a></li><li><a href='https://digitalmarketing-techai.blogspot.com/'>Digital Marketing</a></li><li><a href='https://e-commerce-techai.blogspot.com/'>E-commerce</a></li><li><a href='https://education-skills-techai.blogspot.com/'>Education &amp; Skills</a></li><li><a href='https://workfromhomejobsai.blogspot.com/'>WorkFromHomeJobAI</a></li></ul></div></div><small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change.</small></div></footer>
+</body></html>

@@ -1,0 +1,144 @@
+# TechAI's own theme: builds themes/techai.xml (Blogger) and themes/techai-preview.html (static preview) from one design.
+import json, math, html
+css = open('themes/techai.css').read()
+net = json.load(open('blogger/network.json'))
+X = lambda s: html.escape(s, quote=True)
+LOGO = "<svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#1240e0'/><g stroke='#fff' stroke-width='2' fill='none' opacity='.55'><path d='M12 13 20 20 28 13M12 27 20 20 28 27'/></g><g fill='#fff'><circle cx='12' cy='13' r='3'/><circle cx='28' cy='13' r='3'/><circle cx='12' cy='27' r='3'/><circle cx='28' cy='27' r='3'/><circle cx='20' cy='20' r='4.2'/></g></svg>"
+FAMS = [('GPT','OpenAI','#10a37f'),('Gemini','Google','#4285f4'),('Claude','Anthropic','#c96442'),('Llama','Meta','#0866ff'),('Mistral','Mistral AI','#f97316'),('DeepSeek','DeepSeek','#4d6bfe'),('Qwen','Alibaba','#7c3aed'),('Grok','xAI','#334155'),('Sarvam','India','#e11d48')]
+# hero "model map": hub in the middle, families on a ring
+cx, cy, R = 210, 170, 128
+nodes, lines = [], []
+for i,(n,m,c) in enumerate(FAMS):
+    a = -math.pi/2 + i*2*math.pi/len(FAMS)
+    x, y = cx + R*math.cos(a), cy + R*math.sin(a)
+    lines.append(f"<line x1='{cx}' y1='{cy}' x2='{x:.0f}' y2='{y:.0f}'/>")
+    anchor = 'middle'; ty = y+34 if math.sin(a) > .3 else y-24
+    nodes.append(f"<g><circle cx='{x:.0f}' cy='{y:.0f}' r='17' fill='{c}'/><text x='{x:.0f}' y='{y+4:.0f}' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>{n[:2]}</text><text x='{x:.0f}' y='{ty:.0f}' text-anchor='{anchor}' font-size='12' fill='#c9d2ea'>{n}</text></g>")
+MAP = (f"<svg class='map' viewBox='0 0 420 340' role='img' aria-label='AI model families covered by TechAI'>"
+       f"<circle cx='{cx}' cy='{cy}' r='{R}' fill='none' stroke='#26315a' stroke-dasharray='3 6'/><circle cx='{cx}' cy='{cy}' r='70' fill='none' stroke='#1c2547'/>"
+       f"<g stroke='#3a4a85' stroke-width='1.2'>{''.join(lines)}</g>"
+       f"<circle cx='{cx}' cy='{cy}' r='34' fill='#1240e0'/><text x='{cx}' y='{cy+5}' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>TechAI</text>"
+       f"{''.join(nodes)}</svg>")
+SECS = [('New','New Releases','Models that just launched, and what changed'),('Gd','Model Guides','One clear page per model, kept current'),('vs','Comparisons','Two or three models, side by side'),('★','Best For','The right model for writing, coding, study'),('₹','Free & Pricing','Free tiers, limits and paid plans'),('→','How To','Step by step: keys, apps and setup')]
+def lab_url(t, blogger):
+    q = t.replace('&','%26').replace(' ','%20')
+    return f"expr:href='data:blog.homepageUrl + &quot;search/label/{q}&quot;'" if blogger else f"href='#'"
+def sec_cards(blogger): return ''.join(f"<a class='sec' {lab_url(t,blogger)}><i>{X(g)}</i><div><b>{X(t)}</b><span>{X(d)}</span></div></a>" for g,t,d in SECS)
+FAMHTML = ''.join(f"<span class='fam'><b style='background:{c}'>{n[:2]}</b>{X(n)} <small style='color:var(--mut)'>· {X(m)}</small></span>" for n,m,c in FAMS)
+MENU = [('New Releases',1),('Model Guides',1),('Comparisons',1),('Free & Pricing',1),('About',0)]
+def menu(blogger):
+    out=[]
+    for t,is_label in MENU:
+        if blogger: href = f"expr:href='data:blog.homepageUrl + &quot;{'search/label/'+t.replace('&','%26').replace(' ','%20') if is_label else 'p/about.html'}&quot;'"
+        else: href = "href='#'"
+        out.append(f"<li><a {href}>{X(t)}</a></li>")
+    return ''.join(out)
+hub = next(b for b in net['blogs'] if b['key']=='techai')
+others = [b for b in net['blogs'] if b['key']!='techai']
+NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(b['name'])}</a></li>" for b in others)
+HERO_TEXT = ("<h1>AI models, <span>explained simply.</span></h1>"
+             "<p>Which new model just launched, what each one is good at, what it costs, and which one you should use. Every fact is checked on the maker&#8217;s official page.</p>")
+def page_links(blogger):
+    items=[('About','about'),('Contact','contact'),('Privacy Policy','privacy-policy'),('Disclaimer','disclaimer'),('Terms of Use','terms-of-use')]
+    return ''.join(f"<li><a {('expr:href=' + chr(39) + 'data:blog.homepageUrl + &quot;p/'+s+'.html&quot;' + chr(39)) if blogger else 'href=#'}>{t}</a></li>" for t,s in items)
+
+# ---------- Blogger theme ----------
+xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:dir='data:blog.languageDirection' lang='en' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | AI models explained simply<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[{css}]]></b:skin>
+</head>
+<body>
+<header class='top'><div class='wrap'>
+<b:section id='header' maxwidgets='1' showaddelement='false'>
+<b:widget id='Header1' locked='true' title='TechAI' type='Header' version='2' visible='true'>
+<b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Tech<em>AI</em></span></a></b:includable>
+</b:widget>
+</b:section>
+<ul class='menu'>{menu(True)}</ul>
+<form class='search' expr:action='data:blog.searchUrl' method='get' role='search'><input aria-label='Search TechAI' name='q' placeholder='Search models…' type='search'/></form>
+</div></header>
+<b:if cond='data:view.isHomepage'>
+<section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' expr:href='data:blog.homepageUrl + &quot;search/label/Model%20Guides&quot;'>Browse model guides</a><a class='btn ghost' expr:href='data:blog.homepageUrl + &quot;search/label/New%20Releases&quot;'>What&#8217;s new</a></div></div>{MAP}</div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(True)}</div></div></section>
+</b:if>
+<main id='main'>
+<b:section id='content' showaddelement='false'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:includable id='main'>
+<b:if cond='data:view.isMultipleItems'>
+<section class='band zone'><div class='wrap'>
+<div class='head'><h2><b:if cond='data:view.isHomepage'>Latest articles<b:else/><data:view.title/></b:if></h2></div>
+<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what TechAI covers</a>.</p></b:if>
+<div class='grid'>
+<b:loop values='data:posts' var='post'>
+<article class='card'>
+<a class='thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/><b:else/><span>TechAI</span></b:if></a>
+<div class='pad'>
+<b:if cond='data:post.labels'><a class='lab' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if>
+<h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+<p><data:post.snippets.short/></p>
+<time><data:post.date/></time>
+</div>
+</article>
+</b:loop>
+</div>
+<div class='pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#8592; Newer</a><b:else/><span/></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older &#8594;</a></b:if></div>
+</div></section>
+<b:else/>
+<div class='wrap'>
+<b:loop values='data:posts' var='post'>
+<article class='post'>
+<p class='crumbs'><a expr:href='data:blog.homepageUrl'>TechAI</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
+<h1><data:post.title/></h1>
+<b:if cond='data:view.isPost'><p class='meta'>By TechAI Team · <data:post.date/></p></b:if>
+<div class='post-body'><data:post.body/></div>
+<b:if cond='data:view.isPost'><aside class='related'><h2>Keep reading</h2><ul><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Model%20Guides&quot;'>All model guides</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Comparisons&quot;'>Model comparisons</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Free%20%26%20Pricing&quot;'>Free tiers and pricing</a></li></ul></aside></b:if>
+</article>
+</b:loop>
+</div>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+<b:if cond='data:view.isHomepage'>
+<section class='band'><div class='wrap'><div class='head'><h2>Models we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
+</b:if>
+</main>
+<footer class='foot'><div class='wrap'>
+<div class='cols'>
+<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p>
+<b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
+<div><h3>TechAI</h3><ul>{page_links(True)}</ul></div>
+<div><h3>Our network</h3><ul>{NETLIST}</ul></div>
+</div>
+<small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change, so always confirm on the maker&#8217;s site.</small>
+</div></footer>
+</body>
+</html>
+"""
+open('themes/techai.xml','w').write(xml)
+
+# ---------- static preview (same CSS, sample cards) ----------
+samples = [('Model Guides','Gemini explained: features, limits and free access'),('Comparisons','GPT vs Claude vs Gemini: which is best for coding?'),('Free & Pricing','Every AI model you can use for free, and the limits')]
+cards = ''.join(f"<article class='card'><a class='thumb' href='#'><span>TechAI</span></a><div class='pad'><a class='lab' href='#'>{X(l)}</a><h3><a href='#'>{X(t)}</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article>" for l,t in samples)
+pv = f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>TechAI theme preview</title>
+<meta name="claude:search" content="A preview of the TechAI blog's homepage design: a dark hero with a map of AI model families, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'>
+<style>{css}.note{{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}}</style></head><body>
+<div class='note'>Preview of the TechAI homepage. Article cards below are samples.</div>
+<header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search models…' type='search'></form></div></header>
+<section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' href='#'>Browse model guides</a><a class='btn ghost' href='#'>What&#8217;s new</a></div></div>{MAP}</div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
+<section class='band zone'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>{cards}</div></div></section>
+<section class='band'><div class='wrap'><div class='head'><h2>Models we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Tech<em>AI</em></span></a><p>AI models explained in plain language: new releases, what each model is good at, prices and free options.</p></div><div><h3>TechAI</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 TechAI. Facts are checked on official sources; prices and limits change.</small></div></footer>
+</body></html>"""
+open('themes/techai-preview.html','w').write(pv)
+print('ok')
