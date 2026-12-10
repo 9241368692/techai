@@ -1,0 +1,19 @@
+# Poster style register (read before every new poster, add your row after)
+
+Rule: a new poster must NOT match ANY poster below in more than ONE of these: background colour family, layout (where the headline and the illustration sit), headline font, illustration type, decoration (pills, stickers, stamps, numbered circles). Change at least 4 of the 5. Never copy an earlier poster's HTML. Also open the last 3 posters with the Read tool before designing.
+
+| Poster file | Blog | Background | Layout | Headline font | Illustration | Decoration |
+|---|---|---|---|---|---|---|
+| amazon-seller-3-steps-poster.jpg | Shop Smart | peach gradient | text left, cards right | sans bold | stair of 3 step cards + parcel box | numbered circles |
+| cloud-bill-gauge-poster.jpg | Host Smart | near-black | text left, gauge right | sans bold | semicircle bill gauge + bell | none |
+| fake-wfh-scam-chat-poster.jpg | WFH Jobs | dark navy | text left, phone right | sans bold | phone with chat bubbles | yellow tilted stickers, red pills |
+| free-cloud-duration-bars-poster.jpg | Host Smart | pale blue | text left, chart right | sans bold | horizontal duration bars | none |
+| phone-8-checks-poster.jpg | Shop Smart | dark teal | text left, phone right | sans bold | phone with checklist | yellow sticker, dial pill |
+| swayam-free-vs-certificate-poster.jpg | Skill Up | lavender | text left, two cards right | sans bold | two compare cards (₹0 vs exam) | sticker |
+| upi-6-rules-grid-poster.jpg | Safe Online | pale pink | text left, grid right | sans bold | 2x3 numbered rule grid | numbered tiles |
+| upi-fraud-one-hour-clock-poster.jpg | Safe Online | near-black | text left, clock right | sans bold | big clock ring with 3 steps | numbered callouts |
+| ncs-portal-zero-fee-ticket-poster.jpg | WFH Jobs | mint green | headline centred on top, ticket left, steps right | SERIF | ₹0 ticket + red rubber stamp | stamp, numbered dots |
+
+Ideas not used yet (pick from here or invent new): full-bleed single colour with giant number, split screen two colours, centred big icon with text below, newspaper/magazine cover, calendar page, receipt, map, shield, road/path, envelope, sticky notes board, hand-drawn doodle style, vertical poster-in-poster, photo-frame polaroids, comic panel, timeline across the bottom, light paper texture, gradient mesh. Background families still unused: yellow, orange-red solid, deep purple, forest green, sky blue solid, white with thick black outlines.
+
+Retired, never reuse: the plain fact-card template from scripts/make-thumbnail.py; ncs-portal-free-job-site-poster.jpg (too close to the scam-chat poster).
