@@ -1,0 +1,76 @@
+<!--{"blog":"cloud","slot":"Morning","poster":"pending","title":"Blogger Custom Domain Setup: Connect Your Own Domain Step by Step","labels":["Domains & DNS","Hosting Guides"],"topic_why":"Keyword plan Morning pick: people choosing the no-hosting-bill Blogger route from our website-cost post search 'Blogger pe apna domain kaise lagaye'; most tutorials are written by hosts selling hosting, so this follows only Google's own Blogger help pages, including the naked-domain A records, HTTPS and common mistakes.","keyword":"blogger custom domain setup","keywords":["blogger pe apna domain kaise lagaye","connect domain to blogger cname","blogger custom domain https","blogger domain not working","blogger naked domain redirect","free blog with own domain india"],"meta":"Blogger custom domain setup in plain steps from Google's own help: the two CNAME records, naked domain A records, HTTPS, waiting time and common mistakes.","sources":["https://support.google.com/blogger/answer/1233387","https://support.google.com/blogger/answer/58317","https://support.google.com/blogger/answer/9691230?hl=en","https://letsencrypt.org/docs/caa/"]}-->
+<p><img src="POSTER_URL" alt="Blogger custom domain setup: connecting your own domain to a Blogger blog with CNAME records" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Blogger custom domain setup takes four steps: in Blogger open Settings, then Publishing, then Custom domain and type www.yourdomain.in; add the two CNAME records Blogger shows at your domain provider; wait at least an hour; save again. Hosting stays free, you pay only for the domain.</p>
+
+<p>"Blogger pe apna domain kaise lagaye?" is a common question once people see that a small site does not need a hosting bill. Most tutorials online are written by hosting companies, and they often end with a hosting plan you do not need. This guide follows only Google's own Blogger help pages. No affiliate links, nothing here is paid.</p>
+
+<h2>What you need before you start</h2>
+<ul>
+<li><b>A Blogger blog</b> on its free blogspot.com address.</li>
+<li><b>A domain you already own</b>, bought from any domain provider (registrar). Blogger's settings help says the domain must be registered first.</li>
+<li><b>Login to your domain provider's DNS panel</b>, the page where you add "records". Every provider names it a little differently: DNS Management, Zone Editor or Manage DNS.</li>
+<li><b>A plan to use www</b>. Google's help says blogs cannot be hosted on a "naked" domain such as yourshop.in, so the blog lives at www.yourshop.in (or a subdomain such as blog.yourshop.in).</li>
+</ul>
+
+<h2>Blogger custom domain setup: the steps</h2>
+<ol>
+<li>Sign in to Blogger and pick your blog.</li>
+<li>In the left menu, click <b>Settings</b>. Under <b>Publishing</b>, click <b>Custom domain</b>.</li>
+<li>Type the full address, for example <b>www.yourshop.in</b>, and click <b>Save</b>.</li>
+<li>Blogger usually shows an error with <b>two CNAME records</b>. Copy them exactly.</li>
+<li>Open your domain provider's DNS panel and add both CNAME records (table below).</li>
+<li>Wait. Google's help says to wait at least one hour for the records to work, then repeat step 3. Its CNAME page says DNS changes may take up to 48 hours.</li>
+<li>Once it saves, Google says it can take up to 24 hours for your old blogspot.com address to start redirecting to your domain.</li>
+</ol>
+
+<h2>The two CNAME records, in plain words</h2>
+<table>
+<tr><th>Record</th><th>Name / Host</th><th>Points to (Value / Destination)</th><th>What it does</th></tr>
+<tr><td>CNAME 1</td><td>www (or blog)</td><td>Google's server address shown in Blogger (ghs.google.com on the main help page)</td><td>Sends visitors of www.yourshop.in to your blog</td></tr>
+<tr><td>CNAME 2</td><td>A short code unique to your blog</td><td>A long code ending in dv.googlehosted.com</td><td>Proves to Google that you own the domain</td></tr>
+</table>
+<p>One small confusion to know about: Google's main custom domain page lists <b>ghs.google.com</b>, while its older CNAME page lists <b>ghs.googlehosted.com</b>. Use the exact value Blogger shows you on screen. The second record is different for every blog, so never copy it from a tutorial.</p>
+
+<h2>Make yourshop.in (without www) work too</h2>
+<p>Visitors often type the address without www. Google's help explains how to send them to the right place:</p>
+<ol>
+<li>At your domain provider, remove any old A records for the bare domain.</li>
+<li>Add four A records for the bare domain (often written as @), pointing to <b>216.239.32.21</b>, <b>216.239.34.21</b>, <b>216.239.36.21</b> and <b>216.239.38.21</b>.</li>
+<li>In Blogger, under Publishing, turn on <b>Redirect domain</b>. Now yourshop.in forwards to www.yourshop.in.</li>
+</ol>
+
+<h2>HTTPS on your Blogger custom domain</h2>
+<p>Blogspot addresses are always HTTPS. For a custom domain, Blogger's settings page has two switches under HTTPS: <b>HTTPS availability</b> and <b>HTTPS redirect</b>. Turn on the redirect once the certificate is ready, so every visitor gets the secure version. Google's custom domain page adds one technical note: if your domain uses CAA records, add one for letsencrypt.org, or Blogger cannot create or renew the security certificate. Let's Encrypt's <a href="https://letsencrypt.org/docs/caa/" rel="noopener" target="_blank">CAA guide</a> shows the record as <code>0 issue "letsencrypt.org"</code>. Without any CAA record, every public certificate authority may issue, so most small sites need no change.</p>
+
+<h2>Blogger domain not working? Common mistakes</h2>
+<ul>
+<li><b>Typing the full domain in the Name box.</b> Many DNS panels add your domain automatically, so the Name should be just www. Google's help points to this "Name, Label, or Host" box as a common problem.</li>
+<li><b>Trying again too soon.</b> Give it at least an hour; new domains can take about a day.</li>
+<li><b>Old records left behind.</b> An existing www record or old A records can block the new ones.</li>
+<li><b>Using the naked domain in Blogger.</b> Always enter the www (or subdomain) version.</li>
+<li><b>Still stuck?</b> Google's help says to contact your domain provider, since the records live in their panel.</li>
+</ul>
+
+<h2>Limits to know before you switch</h2>
+<ul>
+<li>You still pay the domain renewal every year. See our <a href="https://cloud-hosting-ai.blogspot.com/search/label/Hosting%20Guides">website cost and renewal price guides</a> for real figures.</li>
+<li>Blogger has no built-in online payments, and design choices are limited to its themes.</li>
+<li>Protect the domain account with a strong password and two-step login. Our sister blog <a href="https://cybersecuritykios.blogspot.com/search/label/Account%20Safety">Safe Online India explains account safety</a>.</li>
+</ul>
+
+<h2>Questions people ask</h2>
+<p><b>Is a custom domain on Blogger free?</b><br/>Connecting it is free and Blogger does not charge for hosting. You only pay your domain provider for the domain itself, every year.</p>
+<p><b>Why does Blogger not accept my domain without www?</b><br/>Google's help says blogs cannot be hosted on a naked domain. Use www.yourdomain, then add the four A records and turn on Redirect domain so the bare address forwards.</p>
+<p><b>How long does Blogger custom domain setup take?</b><br/>Google says to wait at least an hour after adding the records, and DNS changes can take up to 48 hours. The old blogspot address may take up to 24 hours to redirect.</p>
+<p><b>Will my old blogspot links still work?</b><br/>Yes. Google's help says the blogspot.com address redirects to your custom domain once setup finishes.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://support.google.com/blogger/answer/1233387" rel="noopener" target="_blank">Set up a custom domain, Blogger Help</a></li>
+<li><a href="https://support.google.com/blogger/answer/58317" rel="noopener" target="_blank">Create a CNAME record for my custom domain, Blogger Help</a></li>
+<li><a href="https://support.google.com/blogger/answer/9691230?hl=en" rel="noopener" target="_blank">Manage your blog's settings, Blogger Help</a></li>
+<li><a href="https://letsencrypt.org/docs/caa/" rel="noopener" target="_blank">Certificate Authority Authorization (CAA), Let's Encrypt</a></li>
+</ul>
+<p><small>Facts checked on 11 December 2026 against Google's Blogger help pages and Let's Encrypt's CAA page (read from copies dated 18 November to 10 December 2026). Menu names can change slightly; follow what your screen shows. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a custom domain on Blogger free?","acceptedAnswer":{"@type":"Answer","text":"Connecting it is free and Blogger does not charge for hosting. You only pay your domain provider for the domain itself, every year."}},{"@type":"Question","name":"Why does Blogger not accept my domain without www?","acceptedAnswer":{"@type":"Answer","text":"Google's help says blogs cannot be hosted on a naked domain. Use www.yourdomain, then add the four A records and turn on Redirect domain so the bare address forwards."}},{"@type":"Question","name":"How long does Blogger custom domain setup take?","acceptedAnswer":{"@type":"Answer","text":"Google says to wait at least an hour after adding the records, and DNS changes can take up to 48 hours. The old blogspot address may take up to 24 hours to redirect."}},{"@type":"Question","name":"Will my old blogspot links still work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Google's help says the blogspot.com address redirects to your custom domain once setup finishes."}}]}</script>
