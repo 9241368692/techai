@@ -38,3 +38,8 @@ Research, pick topic, write the draft + thumbnail, push assets and push the draf
 
 ## EVENING run (16:00 IST) and Sheet log
 TechAI also gets a second article every day. The 16:00 run is the EVENING slot: do the NIGHT research + write steps for a topic different from today's morning article, file `posts/drafts/<today>-pm-<slug>.html`, then follow the same publish / API-pause rules as the MORNING run. Every TechAI run (night, morning, evening) that finishes an article adds one row to the owner's Sheet as described in `docs/network-daily-playbook.md`, section "Sheet log" (Slot = Morning for the 09:00 article, Evening for the 16:00 one; the night run logs nothing).
+
+
+## SEO, AEO and GEO (mandatory for every article)
+Before choosing the topic, read `docs/seo-playbook.md` completely and follow it: keyword research first (use today's `docs/keyword-plan/` file if present), header fields `keyword`, `keywords`, `meta`, answer-first opening, H2 structure, FAQ with FAQPage JSON-LD, internal + official links, keyword in image alt. Run `python3 scripts/seo-check.py <file>` and fix every FAIL before publishing or committing the draft.
+
