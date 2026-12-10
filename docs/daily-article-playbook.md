@@ -47,3 +47,5 @@ Before choosing the topic, read `docs/seo-playbook.md` completely and follow it:
 
 ## Pre-written drafts (EVENING run)
 Before researching, look in `posts/drafts/` for `<today IST>-pm-*.html` with blog `techai`. If present, follow the "Pre-written drafts" section of `docs/network-daily-playbook.md` instead of writing a new article.
+
+TechAI NIGHT run (23:12) writes TWO drafts for the next day: the Morning one as `posts/drafts/<tomorrow>-<slug>.html` (as before) and the Evening one as `posts/drafts/<tomorrow>-pm-<slug>.html` with `"slot":"Evening"`, `"poster":"pending"` and the `POSTER_URL` image placeholder (the 16:00 run makes its poster). The MORNING run must ignore any `-pm-` file.
