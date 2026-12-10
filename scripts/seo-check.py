@@ -50,7 +50,7 @@ def check(path):
         first = ' '.join(words(txt)[:100])
         r('PASS' if has_phrase(first, kw) else 'FAIL', 'keyword in first 100 words')
     # answer-first block
-    am = re.search(r'<p>\s*<strong>\s*In one line:?\s*</strong>(.*?)</p>', body, re.S | re.I)
+    am = re.search(r'<p>\s*<(?:strong|b)>\s*In one line:?\s*</(?:strong|b)>(.*?)</p>', body, re.S | re.I)
     if am:
         n = len(words(text_of(am.group(1))))
         r('PASS' if 25 <= n <= 70 else 'WARN', 'answer-first block', f'{n} words (want 40-60)')
@@ -65,9 +65,12 @@ def check(path):
     r('PASS' if re.search(r'<(table|ol|ul)[\s>]', body, re.I) else 'WARN', 'table or list')
     # FAQ
     faq_i = re.search(r'questions people ask', body, re.I)
-    qs = [text_of(x).strip() for x in re.findall(r'<h3[^>]*>(.*?)</h3>', body[faq_i.start():] if faq_i else '', re.S | re.I)]
+    faq_part = body[faq_i.start():] if faq_i else ''
+    faq_part = re.split(r'<h[23][^>]*>\s*Sources', faq_part, flags=re.I)[0]
+    qs = [text_of(x).strip() for x in re.findall(r'<h3[^>]*>(.*?)</h3>', faq_part, re.S | re.I)]
+    qs += [text_of(x).strip() for x in re.findall(r'<p>\s*<(?:b|strong)>(.*?)</(?:b|strong)>', faq_part, re.S | re.I)]
     qs = [q for q in qs if q.endswith('?')]
-    r('PASS' if len(qs) >= 3 else 'FAIL', 'FAQ questions', f'{len(qs)} H3 questions after "Questions people ask" (want 3-5)')
+    r('PASS' if len(qs) >= 3 else 'FAIL', 'FAQ questions', f'{len(qs)} questions after "Questions people ask" (want 3-5, as <h3> or <p><b>Q?</b>)')
     ld = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', body, re.S | re.I)
     faq_ld = None
     for blk in ld:

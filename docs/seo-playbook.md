@@ -16,11 +16,11 @@ Deeper reading when needed: `docs/skills/ai-seo/SKILL.md` (AEO/GEO), `docs/skill
 
 ## 3. On-page rules
 - Title 40-70 characters, primary keyword near the start (Blogger builds the URL from the title, so the keyword lands in the URL). Add the year only if the content is time-bound.
-- First paragraph = the answer (AEO): `<p><strong>In one line:</strong> ...</p>`, 40-60 words, contains the primary keyword, answers the query fully on its own.
+- First paragraph = the answer (AEO): `<p><b>In one line:</b> ...</p>`, 40-60 words, contains the primary keyword, answers the query fully on its own.
 - Use `<h2>` for sections (never `<h1>`; the theme prints the title). At least 4 H2; at least one H2 contains the primary keyword or a close variant. Write H2s as the questions people search where natural.
 - 700-1600 words. Short paragraphs, one table or numbered list, plain words.
 - GEO: name the official bodies/products exactly (entities), give specific numbers with their source and date, quote nothing you cannot link. Statistics and citations make AI engines cite us.
-- "Questions people ask": 3-5 `<h3>` questions ending with `?`, each answered in 2-3 sentences, matching real searches.
+- "Questions people ask" (an H2): 3-5 questions ending with `?`, each as `<p><b>Question?</b><br/>answer</p>`, each answered in 2-3 sentences, matching real searches.
 - Add FAQ structured data at the very end of the body, same questions and answers as the visible FAQ:
   `<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"...","acceptedAnswer":{"@type":"Answer","text":"..."}}]}</script>`
 - Links: at least 2 links to official sources; at least 1 internal link to a related post or trust page on the same blog (and, when relevant, 1 to a sister blog in the network). Descriptive anchor text, never "click here".
