@@ -43,6 +43,9 @@ File: `posts/drafts/<YYYY-MM-DD IST today>-<am|pm>-<slug>.html` (am = Morning, p
 `<!--{"blog":"<key>","title":"…","labels":["<1-2 labels from the list above>"],"topic_why":"…","sources":["url", …]}-->`
 Follow the style of the blog's existing posts (for example `posts/2026-12-09-upi-safety-6-rules-before-you-pay.html`): poster image, bold one-line answer, short sections with clear headings, a simple table or checklist where useful, "Questions people ask" (3–4 short answers), Sources list, "Facts checked on <date>". 600–900 words. Title plain, under 70 characters if possible.
 
+## Pre-written drafts (check FIRST, before any research)
+Look in `posts/drafts/` for a file named `<today IST>-<am|pm>-*.html` whose header has your blog key and whose `"slot"` matches this run (Morning = am, Evening = pm). If one exists, do NOT write a new article: re-verify every fact in it on the linked official pages (fix or remove anything wrong), make its poster if `"poster":"pending"` (Poster section + register), replace the `POSTER_URL` placeholder in the img tag, run `scripts/seo-check.py` and fix every FAIL, then publish it exactly as the steps say (git mv to posts/ if your key is active) and add the Sheet row. If it cannot be verified well enough, do not publish it; write a fresh article instead and say why.
+
 ## SEO, AEO and GEO (mandatory for every article)
 Before choosing the topic, read `docs/seo-playbook.md` completely and follow it: keyword research first (use today's `docs/keyword-plan/` file if present), header fields `keyword`, `keywords`, `meta`, answer-first opening, H2 structure, FAQ with FAQPage JSON-LD, internal + official links, keyword in image alt. Run `python3 scripts/seo-check.py <file>` and fix every FAIL before publishing or committing the draft.
 

@@ -43,3 +43,7 @@ TechAI also gets a second article every day. The 16:00 run is the EVENING slot: 
 ## SEO, AEO and GEO (mandatory for every article)
 Before choosing the topic, read `docs/seo-playbook.md` completely and follow it: keyword research first (use today's `docs/keyword-plan/` file if present), header fields `keyword`, `keywords`, `meta`, answer-first opening, H2 structure, FAQ with FAQPage JSON-LD, internal + official links, keyword in image alt. Run `python3 scripts/seo-check.py <file>` and fix every FAIL before publishing or committing the draft.
 
+
+
+## Pre-written drafts (EVENING run)
+Before researching, look in `posts/drafts/` for `<today IST>-pm-*.html` with blog `techai`. If present, follow the "Pre-written drafts" section of `docs/network-daily-playbook.md` instead of writing a new article.
