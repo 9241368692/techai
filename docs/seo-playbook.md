@@ -27,6 +27,9 @@ Deeper reading when needed: `docs/skills/ai-seo/SKILL.md` (AEO/GEO), `docs/skill
 - Image: file name and alt text contain the primary keyword in natural words.
 - E-E-A-T: "Facts checked on <date>" line, Sources list, no exaggerated claims, no keyword stuffing (primary keyword density under 2.5%).
 
+## 3b. Human voice
+Run the Humanizer pass (`docs/network-daily-playbook.md`, skill in `docs/skills/humanizer/`) before the check. People-first writing is also what Google's core updates reward.
+
 ## 4. Check before publishing
 Run `python3 scripts/seo-check.py posts/<file>.html` (or the drafts path). Fix every FAIL. Fix WARNs when it does not make the article worse for readers. Mention remaining WARNs in the final message.
 

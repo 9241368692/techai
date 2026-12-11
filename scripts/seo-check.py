@@ -106,6 +106,12 @@ def check(path):
         kwl = ' '.join(words(kw)); n = ' '.join(words(txt)).count(kwl)
         dens = 100 * n * max(1, len(words(kw))) / wc
         r('PASS' if dens <= 2.5 else 'WARN', 'keyword density', f'{dens:.1f}% (keep under 2.5%)')
+    # AI-writing tells (humanizer)
+    dashes = txt.count('\u2014') + txt.count(' \u2013 ')
+    r('PASS' if dashes <= 3 else 'WARN', 'AI tells: long dashes', f'{dashes} (keep 3 or fewer; run the humanizer pass)')
+    stock = ['delve','tapestry','in today\'s fast-paced','in the ever-evolving','it\'s important to note','it is important to note','navigate the','game-changer','game changer','unlock the','unleash','seamless','embark','a testament to','in conclusion','not just','whether you\'re','look no further','landscape of','realm of','elevate your','boost your','supercharge','harness the power']
+    low = txt.lower(); hits = [w for w in stock if w in low]
+    r('PASS' if len(hits) <= 1 else ('FAIL' if len(hits) >= 4 else 'WARN'), 'AI tells: stock phrases', ', '.join(hits) or 'none')
     return res
 
 
