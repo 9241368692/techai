@@ -45,6 +45,7 @@ Follow the style of the blog's existing posts (for example `posts/2026-12-09-upi
 
 ## NIGHT drafts (one run per blog, after midnight IST)
 Each blog has a NIGHT run between 00:13 and 01:41 IST. It researches and writes BOTH of today's articles for its blog as drafts, so the Morning and Evening runs only re-verify, make the poster, SEO-check and publish.
+**Owner rule (11 Dec 2026): night drafts are FINAL drafts.** Each one is fact-checked, then rewritten with the Humanizer pass (`docs/skills/humanizer/SKILL.md`) and finished with the SEO skills (`docs/seo-playbook.md`, `docs/skills/ai-seo`, `docs/skills/seo-audit`, `docs/skills/schema`), with zero FAIL in `scripts/seo-check.py`. The day run publishes that same draft: it only re-checks facts, adds the poster and fixes anything that changed. It does not rewrite or replace a good draft.
 1. Date = today's date in IST (the run fires after midnight, so "today" is the day the drafts will be published).
 2. Read today's `docs/keyword-plan/<today>.md` (written by the SEO agent at ~22:47) and `docs/seo-playbook.md`. Take the Morning and Evening ideas for your blog if they can be verified on official pages; otherwise do your own keyword research. The two articles must have different topics and must not repeat any covered keyword (check posts/, posts/archive/, posts/drafts/).
 3. If `posts/drafts/<today>-am-*.html` or `<today>-pm-*.html` already exists for your blog, do not write that slot again.
