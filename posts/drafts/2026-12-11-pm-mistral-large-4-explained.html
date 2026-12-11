@@ -1,0 +1,96 @@
+<!--{"blog":"techai","title":"Mistral Large 4 Explained (December 2026): Open Weights and Price","labels":["Model Guides","Mistral"],"slot":"Evening","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/mistral-large-4-explained-poster.jpg","keyword":"Mistral Large 4 explained","keywords":["Mistral Large 4 price","Mistral Large 4 open weights","Mistral Large 4 licence","Mistral Large 4 context window","Le Chat free","European AI model","mistral-large-4-0 API"],"meta":"Mistral Large 4 explained in plain words: 1 trillion parameters, open weights on Hugging Face, $0.70 / $2.10 API price, 1M-token context and limits.","topic_why":"Mistral was the only big model family not yet covered on TechAI; Large 4 is its newest flagship, now with open weights, and today's keyword plan picked it for the Evening slot.","sources":["https://mistral.ai/news/mistral-large-4/","https://mistral.ai/news/mistral-large-4-oss/","https://docs.mistral.ai/models/mistral-large/","https://docs.mistral.ai/resources/changelogs","https://mistral.ai/pricing/","https://help.mistral.ai/en/articles/347532-what-is-the-difference-between-le-chat-free-pro-team-and-enterprise"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/mistral-large-4-explained-poster.jpg" alt="Mistral Large 4 explained poster: 1 trillion parameter open weights model, 52B active, API price $0.70 input and $2.10 output per million tokens" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Mistral Large 4 explained simply: it is the newest flagship AI model from the French company Mistral AI, with about 1 trillion parameters, a 1 million token context window and open weights you can download. On Mistral's API it costs $0.70 per million input tokens and $2.10 per million output tokens.</p>
+
+<h2>Mistral Large 4 quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Mistral AI (France)</td></tr>
+<tr><th>Model name</th><td>Mistral Large 4 (nickname "Le Chonk" on Mistral's blog). API name <b>mistral-large-4-0</b>, alias <b>mistral-large</b></td></tr>
+<tr><th>First announced</th><td>6 October 2026, as a public preview</td></tr>
+<tr><th>Size</th><td>1,050 billion parameters in total, 52 billion active for each token (a "mixture of experts" design)</td></tr>
+<tr><th>Context window</th><td>1 million tokens</td></tr>
+<tr><th>What it reads</th><td>Text and images (Mistral calls it "natively multimodal")</td></tr>
+<tr><th>API price (per 1 million tokens)</th><td>$0.70 input, $0.07 cached input, $2.10 output. Mistral's docs show US dollars, with a euro option</td></tr>
+<tr><th>Open weights</th><td>Yes, on Hugging Face (repo mistralai/Mistral-Large-4-1T-A52B), under the "Mistral Ecosystem Open-Weight" licence</td></tr>
+<tr><th>Official pages</th><td><a href="https://docs.mistral.ai/models/mistral-large/" rel="noopener" target="_blank">Mistral Large model docs</a> · <a href="https://mistral.ai/news/mistral-large-4/" rel="noopener" target="_blank">Launch post</a> · <a href="https://mistral.ai/news/mistral-large-4-oss/" rel="noopener" target="_blank">Open-weights post</a></td></tr>
+</table>
+
+<h2>What is Mistral Large 4?</h2>
+<p>Mistral AI is a European AI company based in France. Large is its top model line, and Large 4 is the newest one. Mistral first opened it as a preview on 6 October 2026. A later post on Mistral's site says the full weights are now open for anyone to download. That post shows no date, so we cannot give you the exact release day of the weights.</p>
+<p>"1 trillion parameters" sounds huge, and it is. But the model does not use all of them at once. For each word it works on, only about 52 billion parameters switch on. This is why Mistral can charge a fairly low price for such a big model.</p>
+<p>Mistral calls it a hybrid "instruct and reasoning" model. In simple words, it can give quick answers, and it can also think step by step for harder jobs. Mistral's changelog says that from 29 October 2026 the reasoning effort setting accepts only low, medium and high.</p>
+
+<h2>What is Mistral Large 4 good at?</h2>
+<p>Mistral's own pages point to these strengths:</p>
+<ul>
+<li><b>Coding and coding agents:</b> the open-weights post calls it the "best open-weight model for coding". That is Mistral's own claim.</li>
+<li><b>Long documents:</b> a 1 million token window can hold very long files, for example a full contract set or a big code base.</li>
+<li><b>Images plus text:</b> you can send pictures, such as a screenshot or a scanned page, along with your question.</li>
+<li><b>Tools:</b> the docs list function calling, structured outputs, document Q&amp;A, batching and agents.</li>
+<li><b>Many languages:</b> the docs say it is fluent in 160+ languages. Mistral does not name Hindi or other Indian languages on these pages, so test it yourself before you trust it in your language.</li>
+</ul>
+<p>Mistral publishes benchmark scores, for example 41% on Terminal-Bench 4.0 in the open-weights post. These are tests chosen and reported by Mistral. Treat them as a hint, not proof.</p>
+
+<h2>Mistral Large 4 price and free access</h2>
+<table>
+<tr><th>What you pay for</th><th>Price per 1 million tokens (USD)</th></tr>
+<tr><td>Input</td><td>$0.70</td></tr>
+<tr><td>Cached input (same text sent again)</td><td>$0.07</td></tr>
+<tr><td>Output</td><td>$2.10</td></tr>
+</table>
+<p>A token is roughly a short word or part of a word. These prices are on the model docs page and in both Mistral posts. One warning: an FAQ on Mistral's general pricing page quotes a lower figure for "Mistral Large" without the version number. The model docs are the more specific source, but check your billing page before you run large jobs.</p>
+<p><b>Is it free?</b> There are two free routes, with limits:</p>
+<ul>
+<li><b>Download the weights:</b> the model itself costs nothing to download. But a 1 trillion parameter model needs a lot of expensive server hardware to run. This is not something a normal laptop or gaming PC can handle.</li>
+<li><b>Le Chat Free:</b> Mistral's chat app has a free plan with "limited messages and web searches". Mistral's pricing FAQ says the Free plan includes limited access to its latest models. The same FAQ suggests Mistral Large 4 "for most tasks and coding", but it does not say which plans include it or how many Large 4 messages a free user gets. The paid Le Chat Pro plan is listed at $14.99 a month.</li>
+</ul>
+<p>The API is pay-as-you-go. Mistral's pricing page shows no free API tier, and Indian cards may add foreign-currency charges because prices are in dollars.</p>
+
+<h2>Licence: can you use it for business?</h2>
+<p>The weights use the "Mistral Ecosystem Open-Weight" licence, which Mistral describes as a modified MIT licence. You may use, change, fine-tune and sell products built on it. The main condition: if you run the model as a paid AI service for others ("model as a service"), you need a separate commercial licence from Mistral. Read the licence file on Hugging Face before you build a business on it. This is not legal advice.</p>
+
+<h2>Limits and downsides</h2>
+<ul>
+<li><b>Hard to self-host:</b> open weights do not mean cheap to run. Most people will use the API or Le Chat.</li>
+<li><b>Indian languages not confirmed:</b> Mistral's pages do not list Hindi, Tamil or other Indian languages.</li>
+<li><b>Free chat limits are vague:</b> Le Chat Free limits are not given as numbers, and the help centre says they may change.</li>
+<li><b>Cyber guardrails:</b> Mistral says it is adjusting its safety rules because the model is strong at security tasks. Some requests may be refused.</li>
+<li><b>It can still be wrong:</b> check facts and code before you use them.</li>
+</ul>
+
+<h2>Who should use Mistral Large 4?</h2>
+<table>
+<tr><th>You are...</th><th>Our suggestion</th></tr>
+<tr><td>A student or everyday user</td><td>Try Le Chat Free first. If you only need emails and homework help, a smaller free chatbot may be enough</td></tr>
+<tr><td>A developer or startup</td><td>Worth testing on the API for coding and long-document work. Compare cost and quality on your real task</td></tr>
+<tr><td>A company that must keep data in-house</td><td>Open weights let you run it on your own servers, if you have the hardware and accept the licence terms</td></tr>
+</table>
+
+<h2>How to try Mistral Large 4</h2>
+<ol>
+<li>For chat: open Le Chat at chat.mistral.ai and sign in with the Free plan.</li>
+<li>For developers: create a key in Mistral Studio and set the model to <b>mistral-large-4-0</b> (see the <a href="https://docs.mistral.ai/models/mistral-large/" rel="noopener" target="_blank">model docs</a>).</li>
+<li>For self-hosting: download the weights from Hugging Face and serve them with vLLM or SGLang, as Mistral's post suggests.</li>
+<li>Set a spending limit before long tests.</li>
+</ol>
+
+<h2>How it compares</h2>
+<p>We have also explained the other big families in plain words: <a href="https://techailatest.blogspot.com/2026/12/claude-models-explained-december-2026.html">Claude models explained</a> and <a href="https://techailatest.blogspot.com/2026/12/google-gemini-explained-december-2026.html">Google Gemini explained</a>. The main difference with Mistral Large 4 is the open weights: you can download and run it yourself, which you cannot do with Claude or Gemini's top models. For safe online habits while trying new AI apps, see our sister blog <a href="https://cybersecuritykios.blogspot.com/">Safe Online India</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is Mistral Large 4 open source?</b><br/>Its weights are open and free to download from Hugging Face under the Mistral Ecosystem Open-Weight licence. Mistral calls it a modified MIT licence; running it as a paid model-as-a-service needs a separate commercial licence.</p>
+<p><b>How much does Mistral Large 4 cost?</b><br/>On Mistral's API it costs $0.70 per million input tokens, $0.07 per million cached input tokens and $2.10 per million output tokens, as shown in Mistral's docs on 11 December 2026.</p>
+<p><b>Can I use Mistral Large 4 for free?</b><br/>You can download the weights for free, but running them needs powerful servers. Le Chat has a Free plan with limited messages, and Mistral says it includes limited access to its latest models.</p>
+<p><b>Does Mistral Large 4 support Hindi?</b><br/>Mistral says the model is fluent in 160+ languages, but its pages do not name Hindi or other Indian languages. Test it on your own text before relying on it.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://mistral.ai/news/mistral-large-4/" rel="noopener" target="_blank">Mistral AI: Introducing Mistral Large 4 (6 October 2026)</a></li>
+<li><a href="https://mistral.ai/news/mistral-large-4-oss/" rel="noopener" target="_blank">Mistral AI: Mistral Large 4 is now open weight</a></li>
+<li><a href="https://docs.mistral.ai/models/mistral-large/" rel="noopener" target="_blank">Mistral docs: Mistral Large 4 model page</a></li>
+<li><a href="https://docs.mistral.ai/resources/changelogs" rel="noopener" target="_blank">Mistral docs: Changelog</a></li>
+<li><a href="https://mistral.ai/pricing/" rel="noopener" target="_blank">Mistral AI: Pricing</a></li>
+<li><a href="https://help.mistral.ai/en/articles/347532-what-is-the-difference-between-le-chat-free-pro-team-and-enterprise" rel="noopener" target="_blank">Mistral Help: Le Chat Free, Pro, Team and Enterprise</a></li>
+</ul>
+<p><i>Facts checked on 11 December 2026 on Mistral's own pages. Prices are shown in US dollars as on Mistral's pages; we did not convert them. Prices and limits can change, so check the official pages before you pay.</i></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Mistral Large 4 open source?","acceptedAnswer":{"@type":"Answer","text":"Its weights are open and free to download from Hugging Face under the Mistral Ecosystem Open-Weight licence. Mistral calls it a modified MIT licence; running it as a paid model-as-a-service needs a separate commercial licence."}},{"@type":"Question","name":"How much does Mistral Large 4 cost?","acceptedAnswer":{"@type":"Answer","text":"On Mistral's API it costs $0.70 per million input tokens, $0.07 per million cached input tokens and $2.10 per million output tokens, as shown in Mistral's docs on 11 December 2026."}},{"@type":"Question","name":"Can I use Mistral Large 4 for free?","acceptedAnswer":{"@type":"Answer","text":"You can download the weights for free, but running them needs powerful servers. Le Chat has a Free plan with limited messages, and Mistral says it includes limited access to its latest models."}},{"@type":"Question","name":"Does Mistral Large 4 support Hindi?","acceptedAnswer":{"@type":"Answer","text":"Mistral says the model is fluent in 160+ languages, but its pages do not name Hindi or other Indian languages. Test it on your own text before relying on it."}}]}</script>
