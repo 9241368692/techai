@@ -56,8 +56,11 @@ def ensure_site(key, domain):
         aliases = []
         if domain.startswith('www.'):
             aliases = [domain[4:]]  # apex wfhjob.in also served (redirects to www)
-        s = call('PATCH', '/sites/' + s['id'], {'custom_domain': domain, 'domain_aliases': aliases})
-        print('  custom domain set:', domain, ('+ ' + ', '.join(aliases)) if aliases else '')
+        try:
+            s = call('PATCH', '/sites/' + s['id'], {'custom_domain': domain, 'domain_aliases': aliases})
+            print('  custom domain set:', domain, ('+ ' + ', '.join(aliases)) if aliases else '')
+        except SystemExit as e:
+            print('  custom domain PENDING (will retry on the next run):', domain, '-', str(e)[-120:])
     return s
 
 
