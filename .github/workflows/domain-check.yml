@@ -1,0 +1,29 @@
+name: Domain check (read-only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: DNS, HTTPS and Netlify status
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          sudo apt-get -qq install -y dnsutils >/dev/null 2>&1 || true
+          echo "== nameservers"; dig +short NS wfhjob.in @1.1.1.1
+          for h in wfhjob.in www.wfhjob.in tech.wfhjob.in shop.wfhjob.in learn.wfhjob.in grow.wfhjob.in safe.wfhjob.in host.wfhjob.in; do
+            echo "== $h"
+            echo "  dns: $(dig +short $h @1.1.1.1 | tr '\n' ' ')"
+            echo "  https: $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' https://$h/ || echo fail)"
+            echo "  http:  $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' http://$h/ || echo fail)"
+          done
+          echo "== netlify sites"
+          curl -s -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites?filter=all&per_page=50" | python3 -c "
+          import json,sys
+          for s in json.load(sys.stdin):
+              if s['name'].startswith('wfhjob'):
+                  print(' ', s['name'], '| domain:', s.get('custom_domain'), '| aliases:', s.get('domain_aliases'), '| ssl:', bool(s.get('ssl')), '| force_ssl:', s.get('force_ssl'))
+          "
