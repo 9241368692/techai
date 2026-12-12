@@ -1,0 +1,50 @@
+<!--{"blog":"cloud","slot":"Morning","poster":"pending","title":"DNS Propagation Time: Why Your DNS Change Takes Hours","labels":["Domains & DNS","Hosting Guides"],"keyword":"dns propagation time","keywords":["dns change kitne time me update hota hai","how long does dns propagation take","what is TTL in DNS","flush DNS cache Windows","Google Public DNS flush cache","website not opening after DNS change","lower TTL before moving hosting"],"meta":"DNS propagation time explained: why a DNS change takes minutes to hours, what TTL means, and how to clear old records from Google DNS and Windows.","topic_why":"The keyword plan's Morning lead '.in domain eKYC verification' could not be verified tonight: the .IN Registry's 'KYC is mandatory' page only cites CERT-In, and its eKYC guidelines PDF and eKYC portal could not be opened, so documents, deadlines and penalties stayed unconfirmed. We took an uncovered Domains & DNS question instead that every reader of our domain and Blogger custom domain guides hits: why a DNS change takes time. Answered from Cloudflare, Google Public DNS and Microsoft documentation.","sources":["https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/","https://developers.google.com/speed/public-dns/cache?hl=en","https://developers.google.com/speed/public-dns/faq","https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"]}-->
+<p><img src="POSTER_URL" alt="DNS propagation time: a domain record travelling to DNS resolvers around India with a clock showing the TTL wait" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> DNS propagation time is the wait between changing a DNS record and everyone seeing the new value. Resolvers keep a cached copy of your old record until its TTL (time to live) runs out, so the wait is usually a few minutes to a few hours, depending on the TTL you set.</p>
+
+<p>You changed an A record or a CNAME at your domain or hosting panel, and the site still opens the old server, or does not open at all. This is the most common worry after pointing a domain to new hosting or to Blogger. In most cases nothing is broken. The change is saved, and the internet is still using copies of the old record. This guide uses Cloudflare's, Google's and Microsoft's own documentation. No affiliate links.</p>
+
+<h2>What is DNS propagation and why does it take time?</h2>
+<p>When someone opens your site, their phone or computer asks a DNS resolver (run by their internet provider, or a public one like Google Public DNS) for your domain's address. The resolver asks your DNS host once, then keeps the answer in its cache so it can reply faster next time.</p>
+<p>How long it keeps that answer is set by the record's TTL. Cloudflare's documentation describes TTL as a field on DNS records that "controls how long each record is cached". Until the TTL runs out, that resolver keeps giving the old answer, even though you already changed the record. Every resolver cached your record at a different moment, so some people see the new site sooner than others. That uneven switch-over is what people call propagation.</p>
+
+<h2>How long does DNS propagation take?</h2>
+<p>There is no single number, because it depends on the TTL the old record had. Some figures from official pages:</p>
+<table>
+<tr><th>Where</th><th>What the official page says</th></tr>
+<tr><td>Cloudflare proxied records</td><td>TTL is Auto, set to 300 seconds (5 minutes), and cannot be edited</td></tr>
+<tr><td>Cloudflare DNS-only records</td><td>You can choose from 60 seconds (30 seconds on Enterprise) up to 1 day; Auto is 300 seconds</td></tr>
+<tr><td>Google Public DNS</td><td>TTLs are generally limited to six hours, even if the record's own TTL is longer</td></tr>
+<tr><td>Your own computer</td><td>Windows keeps a separate DNS client cache, which you can clear yourself</td></tr>
+</table>
+<p>Cloudflare also warns that you may wait more than 5 minutes even with a 300-second TTL, because your local DNS cache can take longer to update. So if the old TTL was one hour, plan for about an hour. If it was one day, some visitors can see the old record for up to a day.</p>
+
+<h2>How to check and speed up a DNS change</h2>
+<ol>
+<li><b>Check the record is correct.</b> Open your DNS panel again and confirm the type (A, CNAME, MX) and value. A typo looks exactly like slow propagation.</li>
+<li><b>Clear your own computer's cache.</b> On Windows, open Command Prompt and run <code>ipconfig /flushdns</code>. Microsoft's reference says it "flushes and resets the contents of the DNS client resolver cache". <code>ipconfig /displaydns</code> shows what is cached right now.</li>
+<li><b>Flush Google Public DNS.</b> Google's free <a href="https://developers.google.com/speed/public-dns/cache?hl=en" rel="noopener" target="_blank">Flush Cache page</a> refreshes its cache for common record types. You do not need to prove you own the domain, but you must solve a reCAPTCHA. If the registrar or DNS host changed recently, Google says to flush the main domain first, then subdomains.</li>
+<li><b>Test on mobile data.</b> Your phone on mobile data uses a different resolver from your home Wi-Fi, so it shows whether the new record has reached other networks.</li>
+<li><b>Wait out the TTL.</b> If the record is right, waiting is the only sure fix for resolvers you do not control, such as your visitors' internet providers.</li>
+</ol>
+
+<h2>Plan ahead: lower the TTL before moving hosting</h2>
+<p>If you plan to move your site to a new host, lower the TTL on your A and CNAME records a day or two before the move, for example to 300 seconds. When you switch, resolvers will drop the old address within minutes. After the move settles, you can raise the TTL again. On Cloudflare this only applies to DNS-only records, because proxied records are already fixed at 5 minutes.</p>
+<p>Keep the old hosting account running until the new site works for everyone, so visitors who still have the old address are not sent to an empty server. Before you cancel, take a full copy of your site; our <a href="https://cloud-hosting-ai.blogspot.com/search/label/Backups%20%26%20Safety">backup and safety guides</a> cover that. If your domain stopped working because it expired, see our <a href="https://cloud-hosting-ai.blogspot.com/search/label/Domains%20%26%20DNS">domains and DNS guides</a> instead, because no amount of waiting fixes an expired domain.</p>
+
+<h2>Questions people ask</h2>
+<p><b>DNS change kitne time me update hota hai?</b><br/>It depends on the TTL of the old record. With a 300-second TTL most people see the change within minutes; with a one-day TTL some resolvers can keep the old value for up to a day.</p>
+<p><b>Why does my site open on mobile data but not on Wi-Fi?</b><br/>Your Wi-Fi and mobile data use different DNS resolvers, and the Wi-Fi one still has the old record cached. Clear your computer's cache, try Google's Flush Cache tool, or wait for the TTL to run out.</p>
+<p><b>Does flushing DNS on my computer fix it for everyone?</b><br/>No. <code>ipconfig /flushdns</code> only clears the cache on your own Windows computer. Other visitors' resolvers keep the old record until its TTL runs out.</p>
+<p><b>What TTL should a small website use?</b><br/>Cloudflare's default (Auto) is 300 seconds, which suits most small sites. A low TTL helps before a planned move; a longer TTL means fewer lookups but slower changes.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/" rel="noopener" target="_blank">Time to Live (TTL), Cloudflare DNS docs</a></li>
+<li><a href="https://developers.google.com/speed/public-dns/cache?hl=en" rel="noopener" target="_blank">Flush Cache, Google Public DNS</a></li>
+<li><a href="https://developers.google.com/speed/public-dns/faq" rel="noopener" target="_blank">Frequently Asked Questions, Google Public DNS</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig" rel="noopener" target="_blank">ipconfig command reference, Microsoft Learn</a></li>
+</ul>
+<p><small>Facts checked on 13 December 2026 on the Cloudflare, Google and Microsoft pages above. Settings and limits can change; check your own DNS provider's panel. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DNS change kitne time me update hota hai?","acceptedAnswer":{"@type":"Answer","text":"It depends on the TTL of the old record. With a 300-second TTL most people see the change within minutes; with a one-day TTL some resolvers can keep the old value for up to a day."}},{"@type":"Question","name":"Why does my site open on mobile data but not on Wi-Fi?","acceptedAnswer":{"@type":"Answer","text":"Your Wi-Fi and mobile data use different DNS resolvers, and the Wi-Fi one still has the old record cached. Clear your computer's cache, try Google's Flush Cache tool, or wait for the TTL to run out."}},{"@type":"Question","name":"Does flushing DNS on my computer fix it for everyone?","acceptedAnswer":{"@type":"Answer","text":"No. ipconfig /flushdns only clears the cache on your own Windows computer. Other visitors' resolvers keep the old record until its TTL runs out."}},{"@type":"Question","name":"What TTL should a small website use?","acceptedAnswer":{"@type":"Answer","text":"Cloudflare's default (Auto) is 300 seconds, which suits most small sites. A low TTL helps before a planned move; a longer TTL means fewer lookups but slower changes."}}]}</script>

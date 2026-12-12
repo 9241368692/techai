@@ -1,0 +1,65 @@
+<!--{"blog":"cloud","slot":"Evening","poster":"pending","title":"Website Backup Before Renewal: cPanel and WordPress Checklist","labels":["Backups & Safety","Hosting Guides"],"keyword":"website backup before renewal","keywords":["cPanel backup kaise le","website ka backup kaise download kare","cPanel full backup download","restore full backup cPanel","WordPress backup database phpMyAdmin","how often to back up a small website","backup before changing hosting"],"meta":"Website backup before renewal or a hosting move: how to download a cPanel full backup, back up a WordPress database, and keep copies safe, from official docs.","topic_why":"Keyword plan 13 Dec 2026 Evening pick for cloud. Year-end is when small site owners renew or switch hosts, our renewal price and website cost posts send readers here, and host docs on backups are scattered. Answered only from cPanel's and WordPress's own documentation.","sources":["https://docs.cpanel.net/cpanel/files/backup-for-cpanel","https://docs.cpanel.net/cpanel/files/backup-wizard/","https://developer.wordpress.org/advanced-administration/security/backup/","https://developer.wordpress.org/advanced-administration/security/backup/database/"]}-->
+<p><img src="POSTER_URL" alt="Website backup before renewal: a cPanel full backup file and a WordPress database copied to a laptop and cloud drive" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Take a website backup before renewal or a hosting move: in cPanel go to Files, then Backup, and download a full account backup, plus separate database and home directory backups. Keep the copies on your own computer and in cloud storage, not only on the hosting server.</p>
+
+<p>December is when many small site owners in India see a renewal bill and think about switching hosts. Whatever you decide, take a backup first. If a renewal payment fails, an account is suspended, or a move goes wrong, the copy on your laptop is what saves the site. This checklist uses cPanel's and WordPress's own documentation. No affiliate links.</p>
+
+<h2>What does a website backup include?</h2>
+<p>A typical site has two parts. WordPress's documentation says "There are two parts to backing up your WordPress site: Database and Files," and you need both to restore it fully.</p>
+<ul>
+<li><b>Files:</b> WordPress core files, plugins, themes, uploaded images, <code>wp-config.php</code> and <code>.htaccess</code>. In cPanel these sit in your home directory, mostly in <code>public_html</code>.</li>
+<li><b>Database:</b> posts, pages, comments, users and settings. A files backup does not include the database.</li>
+<li><b>Email:</b> if you use email on your domain, cPanel's home directory backup includes the mail stored there. Forwarders and filters have their own small backups.</li>
+</ul>
+
+<h2>How to take a cPanel backup (step by step)</h2>
+<p>Most Indian shared hosting plans use cPanel. The menu is <b>cPanel » Home » Files » Backup</b> (there is also a guided <b>Backup Wizard</b> under Files).</p>
+<ol>
+<li><b>Full account backup.</b> Click "Download a Full Account Backup". Choose Home Directory as the destination, enter your email if you want a message when it finishes, and click Generate Backup. The file is a <code>.tar.gz</code> named like <code>backup-MM-DD-YYYY</code>. Download it once it is ready.</li>
+<li><b>Home directory backup.</b> Under partial backups, click Home Directory to download your site files as a <code>.gz</code> file.</li>
+<li><b>Database backup.</b> Under Databases, click each database name to download it.</li>
+<li><b>Email forwarders and filters.</b> Click the domain under Forwarders and the filter under System Filter Info, if you use them.</li>
+</ol>
+<p>cPanel's documentation lists two limits. First, "You cannot automatically restore a full backup file in cPanel." Restoring a full backup needs WHM, so you ask your host, or you unpack the file and upload the <code>public_html</code> files yourself with File Manager. Partial backups (home directory, databases, forwarders, filters) can be restored from the same Backup page with the Restore option. Second, cPanel warns that a backup of an account near or over its disk quota may fail, so delete old junk files first if your account is almost full.</p>
+<p>Some hosts also turn on automatic backups, shown under Account Backups. Your host can switch the Backup feature off entirely, so if you do not see it, ask them for a copy.</p>
+
+<h2>Back up a WordPress database with phpMyAdmin</h2>
+<p>WordPress says to back up the database regularly, "and always before an upgrade or a move". From cPanel, open phpMyAdmin, then:</p>
+<ol>
+<li>Select your WordPress database on the left.</li>
+<li>Click the Export tab, keep "Quick" selected and click Go.</li>
+<li>Save the <code>.sql</code> file to your computer.</li>
+</ol>
+<p>WordPress notes that phpMyAdmin cannot handle large databases. For a big site, cPanel's database download in the Backup page is the easier route. To restore, phpMyAdmin's Import tab loads the file back, and it replaces the current database, so be sure you pick the right one. WordPress also advises backing up the database first and the files second, and when restoring, putting the files back first and then the database.</p>
+
+<h2>Website backup checklist before renewal</h2>
+<table>
+<tr><th>Item</th><th>Done?</th></tr>
+<tr><td>Full account backup (.tar.gz) downloaded</td><td>☐</td></tr>
+<tr><td>Each database downloaded (.sql or .gz)</td><td>☐</td></tr>
+<tr><td>Home directory backup downloaded</td><td>☐</td></tr>
+<tr><td>Copy saved on your computer and in cloud storage</td><td>☐</td></tr>
+<tr><td>Domain login and DNS records noted down</td><td>☐</td></tr>
+<tr><td>Old backups kept (WordPress suggests 3 to 5 recent ones)</td><td>☐</td></tr>
+</table>
+<p>WordPress recommends weekly backups for smaller sites with few posts and daily ones for busy sites, stored in different places such as the server, cloud storage and a local computer. It also suggests taking a manual backup now and then, even when a plugin makes automatic ones.</p>
+
+<h2>After the backup: renew or move</h2>
+<p>With copies safe, you can compare the renewal price calmly. Our <a href="https://cloud-hosting-ai.blogspot.com/search/label/Hosting%20Guides">hosting guides</a> explain why renewal prices are often higher than the first year and what a small website really costs. If you move to a new host, point your domain only after the new site works, and expect the DNS change to take some time to reach everyone; our <a href="https://cloud-hosting-ai.blogspot.com/search/label/Domains%20%26%20DNS">domains and DNS guides</a> cover that.</p>
+
+<h2>Questions people ask</h2>
+<p><b>cPanel backup kaise le?</b><br/>Go to cPanel » Home » Files » Backup and click "Download a Full Account Backup", then Generate Backup with Home Directory as the destination. Also download your databases and home directory separately, because partial backups are easier to restore.</p>
+<p><b>Can I restore a full cPanel backup myself?</b><br/>Not automatically. cPanel's documentation says a full backup can only be restored through WHM, so ask your host, or unpack it and upload the public_html files with File Manager.</p>
+<p><b>How often should a small website be backed up?</b><br/>WordPress suggests once a week for smaller sites with few posts, daily for busy sites, and always before an upgrade or a move.</p>
+<p><b>Is my host's automatic backup enough?</b><br/>Keep your own copy too. WordPress advises storing backups in different places, and getting a copy from a host can take time when you need it most.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://docs.cpanel.net/cpanel/files/backup-for-cpanel" rel="noopener" target="_blank">Backup for cPanel, cPanel documentation</a></li>
+<li><a href="https://docs.cpanel.net/cpanel/files/backup-wizard/" rel="noopener" target="_blank">Backup Wizard, cPanel documentation</a></li>
+<li><a href="https://developer.wordpress.org/advanced-administration/security/backup/" rel="noopener" target="_blank">Backups, WordPress Advanced Administration Handbook</a></li>
+<li><a href="https://developer.wordpress.org/advanced-administration/security/backup/database/" rel="noopener" target="_blank">Backing Up Your Database, WordPress Advanced Administration Handbook</a></li>
+</ul>
+<p><small>Facts checked on 13 December 2026 on the cPanel and WordPress pages above. Menu names can differ slightly by cPanel version and host. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"cPanel backup kaise le?","acceptedAnswer":{"@type":"Answer","text":"Go to cPanel » Home » Files » Backup and click \"Download a Full Account Backup\", then Generate Backup with Home Directory as the destination. Also download your databases and home directory separately, because partial backups are easier to restore."}},{"@type":"Question","name":"Can I restore a full cPanel backup myself?","acceptedAnswer":{"@type":"Answer","text":"Not automatically. cPanel's documentation says a full backup can only be restored through WHM, so ask your host, or unpack it and upload the public_html files with File Manager."}},{"@type":"Question","name":"How often should a small website be backed up?","acceptedAnswer":{"@type":"Answer","text":"WordPress suggests once a week for smaller sites with few posts, daily for busy sites, and always before an upgrade or a move."}},{"@type":"Question","name":"Is my host's automatic backup enough?","acceptedAnswer":{"@type":"Answer","text":"Keep your own copy too. WordPress advises storing backups in different places, and getting a copy from a host can take time when you need it most."}}]}</script>
