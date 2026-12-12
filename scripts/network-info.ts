@@ -5,8 +5,8 @@ const me = await c.call('GET', '/users/self/blogs?status=LIVE&status=DELETED');
 for (const b of me?.items ?? []) {
   const row: Record<string, unknown> = { id: b.id, name: b.name, url: b.url, status: b.status, description: (b.description ?? '').slice(0, 80) };
   for (const st of ['live', 'draft']) {
-    try { const r = await c.call('GET', `/blogs/${b.id}/posts?fetchBodies=false&status=${st}&view=ADMIN&maxResults=50`); row[`posts_${st}`] = (r?.items ?? []).map((p: any) => p.title); } catch (e) { row[`posts_${st}`] = `ERR ${(e as Error).message}`; }
+    try { const r = await c.call('GET', `/blogs/${b.id}/posts?fetchBodies=false&status=${st}&view=ADMIN&maxResults=500`); row[`posts_${st}`] = (r?.items ?? []).map((p: any) => ({ title: p.title, url: p.url, published: p.published })); } catch (e) { row[`posts_${st}`] = `ERR ${(e as Error).message}`; }
   }
-  try { const r = await c.call('GET', `/blogs/${b.id}/pages?fetchBodies=false&status=live&status=draft&view=ADMIN`); row.pages = (r?.items ?? []).map((p: any) => `${p.title} [${p.status}]`); } catch (e) { row.pages = `ERR ${(e as Error).message}`; }
+  try { const r = await c.call('GET', `/blogs/${b.id}/pages?fetchBodies=false&status=live&status=draft&view=ADMIN`); row.pages = (r?.items ?? []).map((p: any) => ({ title: p.title, status: p.status, url: p.url })); } catch (e) { row.pages = `ERR ${(e as Error).message}`; }
   console.log(JSON.stringify(row));
 }
