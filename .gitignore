@@ -1,6 +1,7 @@
+*.env
+*.key
+.env*
+media/
 node_modules/
 reports/
-media/
-*.key
-*.env
-.env*
+site/

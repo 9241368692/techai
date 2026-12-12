@@ -8,7 +8,9 @@
       "blog_id": "2203552965418392998",
       "url": "https://techailatest.blogspot.com/",
       "color": "#0b3d91",
-      "short": "AI Models"
+      "short": "AI Models",
+      "domain": "tech.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     },
     {
       "key": "cyber",
@@ -17,7 +19,9 @@
       "blog_id": "6152081954766377735",
       "url": "https://cybersecuritykios.blogspot.com/",
       "color": "#8a1c1c",
-      "short": "Security"
+      "short": "Security",
+      "domain": "safe.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     },
     {
       "key": "cloud",
@@ -26,7 +30,9 @@
       "blog_id": "2938823786125073666",
       "url": "https://cloud-hosting-ai.blogspot.com/",
       "color": "#00668a",
-      "short": "Cloud"
+      "short": "Cloud",
+      "domain": "host.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     },
     {
       "key": "marketing",
@@ -35,7 +41,9 @@
       "blog_id": "1884652487897136355",
       "url": "https://digitalmarketing-techai.blogspot.com/",
       "color": "#7a2e8e",
-      "short": "Marketing"
+      "short": "Marketing",
+      "domain": "grow.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     },
     {
       "key": "ecommerce",
@@ -44,7 +52,9 @@
       "blog_id": "7073389804042654447",
       "url": "https://e-commerce-techai.blogspot.com/",
       "color": "#9a4d00",
-      "short": "E-commerce"
+      "short": "E-commerce",
+      "domain": "shop.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     },
     {
       "key": "education",
@@ -53,7 +63,9 @@
       "blog_id": "3308344592585589429",
       "url": "https://education-skills-techai.blogspot.com/",
       "color": "#1f6b3a",
-      "short": "Skills"
+      "short": "Skills",
+      "domain": "learn.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     },
     {
       "key": "jobs",
@@ -62,7 +74,9 @@
       "blog_id": "4650084499974892228",
       "url": "https://workfromhomejobsai.blogspot.com/",
       "color": "#0b6e6e",
-      "short": "Jobs"
+      "short": "Jobs",
+      "domain": "www.wfhjob.in",
+      "adsense_pub": "pub-3778370382137286"
     }
   ],
   "active": [

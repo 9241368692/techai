@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Build the static websites (one per blog) for Netlify from the repo.
+
+Usage: python3 scripts/build-site.py [--out site] [--only <key>]
+Output: site/<key>/ (publish directory of that blog's Netlify site).
+
+Sources: posts/*.html (published articles), posts/pages/<key>-*.html (trust pages),
+themes/<prefix>.css and themes/<prefix>-preview.html (design), blogger/network.json
+(names, colours, new domains), blogger/url-map.json (old Blogger paths, kept so old
+links and Google rankings carry over). Drafts are never built.
+"""
+import argparse, datetime as dt, html, json, os, re, shutil
+from email.utils import format_datetime
+from urllib.parse import quote, urlparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NET = json.load(open(os.path.join(ROOT, 'blogger/network.json')))
+URLMAP = json.load(open(os.path.join(ROOT, 'blogger/url-map.json'))) if os.path.exists(os.path.join(ROOT, 'blogger/url-map.json')) else {}
+PREFIX = {'techai': 'techai', 'jobs': 'wfh', 'ecommerce': 'ecom', 'education': 'edu', 'marketing': 'mkt', 'cyber': 'cyber', 'cloud': 'cloud'}
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+BLOGS = {b['key']: b for b in NET['blogs']}
+
+
+def site_url(b):
+    return 'https://' + b['domain'] + '/' if b.get('domain') else b['url']
+
+
+def esc(s):
+    return html.escape(s or '', quote=True)
+
+
+def text(h):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', ' ', h or '', flags=re.S)))).strip()
+
+
+def read_doc(path):
+    raw = open(path, encoding='utf-8').read()
+    m = re.match(r'^<!--(\{.*?\})-->\n?', raw, re.S)
+    head = json.loads(m.group(1)) if m else {}
+    body = raw[m.end():] if m else raw
+    body = re.sub(r'^\s*<!--.*?-->\s*', '', body, flags=re.S)  # status notes
+    return head, body.strip()
+
+
+def slugify(t):
+    s = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+    return s[:60].rstrip('-') or 'post'
+
+
+def label_path(label):
+    return '/search/label/' + quote(label) + '/'
+
+
+def norm(t):
+    return re.sub(r'[^a-z0-9]', '', html.unescape(t or '').lower())
+
+
+def collect(key):
+    b = BLOGS[key]
+    host = urlparse(b['url']).netloc
+    mp = URLMAP.get(host, {})
+    by_title = {norm(p['title']): p for p in mp.get('posts', [])}
+    posts = []
+    files = sorted(os.listdir(os.path.join(ROOT, 'posts')))
+    cands = [os.path.join(ROOT, 'posts', f) for f in files if f.endswith('.html')]
+    drafts = os.path.join(ROOT, 'posts/drafts')
+    if os.path.isdir(drafts):  # posts published by hand from a draft (found in the Blogger URL map)
+        cands += [os.path.join(drafts, f) for f in sorted(os.listdir(drafts)) if f.endswith('.html')]
+    seen = set()
+    for path in cands:
+        head, body = read_doc(path)
+        if head.get('blog') != key or head.get('type') == 'page' or not head.get('title'):
+            continue
+        live = by_title.get(norm(head['title']))
+        if '/drafts/' in path and not live:
+            continue
+        if norm(head['title']) in seen:
+            continue
+        seen.add(norm(head['title']))
+        fn = os.path.basename(path)
+        d = re.match(r'(\d{4})-(\d{2})-(\d{2})', fn)
+        if live:
+            pub = dt.datetime.fromisoformat(live['published']).astimezone(IST)
+            ppath = live['path']
+        else:
+            pub = dt.datetime(int(d.group(1)), int(d.group(2)), int(d.group(3)), 9, 0, tzinfo=IST) if d else dt.datetime.now(IST)
+            ppath = '/%04d/%02d/%s.html' % (pub.year, pub.month, slugify(head['title']))
+        one = re.search(r'<p>\s*<(?:b|strong)>\s*In one line:?\s*</(?:b|strong)>(.*?)</p>', body, re.S | re.I)
+        desc = head.get('meta') or (text(one.group(1)) if one else text(body)[:160])
+        img = re.search(r'<img[^>]*src="([^"]+)"', body)
+        posts.append(dict(title=head['title'], body=body, path=ppath, pub=pub, labels=head.get('labels') or [],
+                          desc=desc[:200], img=img.group(1) if img and 'POSTER_URL' not in img.group(1) else '', keywords=head.get('keywords') or []))
+    posts.sort(key=lambda p: p['pub'], reverse=True)
+    pages = []
+    pdir = os.path.join(ROOT, 'posts/pages')
+    for f in sorted(os.listdir(pdir)):
+        if not f.startswith(key + '-'):
+            continue
+        head, body = read_doc(os.path.join(pdir, f))
+        pages.append(dict(title=head.get('title') or f, body=body, path='/p/' + f[len(key) + 1:]))
+    return posts, pages
+
+
+def theme_parts(key):
+    pre = PREFIX[key]
+    s = open(os.path.join(ROOT, 'themes', pre + '-preview.html'), encoding='utf-8').read()
+    style = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+    fonts = re.search(r"<link href='(https://fonts.googleapis.com[^']+)'", s)
+    body = s[s.index('<body'):]
+    header = re.search(r"<header class='top'>.*?</header>", body, re.S).group(0)
+    footer = re.search(r"<footer class='foot'>.*?</footer>", body, re.S).group(0)
+    script = re.search(r'<script>.*?</script>', s, re.S).group(0)
+    hero = re.search(r"<section class='hero'>.*?</section>", body, re.S)
+    secs = re.search(r"<section class='band'><div class='wrap'><div class='head'><h2>[^<]*</h2></div><div class='secs'>.*?</section>", body, re.S)
+    tail = body[body.index("<section class='band zone'>"):body.index('<footer')]
+    tail = re.sub(r"^<section class='band zone'>.*?</section>", '', tail, count=1, flags=re.S)
+    return dict(style=style, fonts=fonts.group(1).replace('&amp;', '&') if fonts else '', header=header, footer=footer,
+                script=script, hero=hero.group(0) if hero else '', secs=secs.group(0) if secs else '', tail=tail.strip())
+
+
+def fix_links(chunk, key, labels, pages):
+    """Replace the preview's '#' links with real paths."""
+    page_by = {re.sub(r'[^a-z]', '', p['title'].lower()): p['path'] for p in pages}
+    def lab_for(t):
+        tn = text(t).lower()
+        for l in labels:
+            if l.lower() == tn:
+                return label_path(l)
+        for p, path in page_by.items():
+            if p == re.sub(r'[^a-z]', '', tn):
+                return path
+        for l in labels:
+            w = [x for x in re.findall(r'[a-z]+', l.lower()) if len(x) > 3]
+            if any(x in tn for x in w):
+                return label_path(l)
+        return None
+    def rep(m):
+        inner = m.group(3)
+        lt = re.search(r'<b>(.*?)</b>', inner, re.S)
+        target = lab_for(lt.group(1) if lt else inner) or '/#latest'
+        return "<a%s href='%s'%s>%s</a>" % (m.group(1), target, m.group(2), inner)
+    chunk = re.sub(r"<a((?:\s+[a-z-]+='[^']*')*?)\s+href=(?:'#'|#)((?:\s+[a-z-]+='[^']*')*)>(.*?)</a>", rep, chunk, flags=re.S)
+    # network links in the footer and brand home links
+    for k, ob in BLOGS.items():
+        chunk = chunk.replace(ob['url'], site_url(ob))
+    return chunk
+
+
+def page_html(key, parts, title, desc, path, main, kind='website', img='', extra_head=''):
+    b = BLOGS[key]
+    url = site_url(b).rstrip('/') + path
+    og_img = img or ''
+    h = ["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>",
+         '<title>%s</title>' % esc(title),
+         "<meta name='description' content='%s'>" % esc(desc),
+         "<link rel='canonical' href='%s'>" % esc(url),
+         "<meta property='og:type' content='%s'><meta property='og:title' content='%s'><meta property='og:description' content='%s'><meta property='og:url' content='%s'><meta property='og:site_name' content='%s'>" % (kind, esc(title), esc(desc), esc(url), esc(b['name'])),
+         ("<meta property='og:image' content='%s'><meta name='twitter:card' content='summary_large_image'>" % esc(og_img)) if og_img else "<meta name='twitter:card' content='summary'>",
+         "<link rel='alternate' type='application/rss+xml' title='%s' href='/feed.xml'>" % esc(b['name']),
+         "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='%s' rel='stylesheet'>" % esc(parts['fonts']) if parts['fonts'] else '',
+         '<style>' + parts['style'] + '.thumb img{display:block;width:100%;height:100%;object-fit:cover}.archive li{margin:.35rem 0}.archive time{color:var(--mut);font-size:.85rem;margin-left:.4rem}</style>',
+         extra_head, '</head><body>', parts['header'], main, parts['footer'], parts['script'], '</body></html>']
+    return '\n'.join(x for x in h if x)
+
+
+def short(t, n):
+    t = t or ''
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(',.;:') + '…'
+
+
+def card(p, b):
+    lab = p['labels'][0] if p['labels'] else b['short']
+    thumb = "<img src='%s' alt='%s' loading='lazy' width='640' height='360'>" % (esc(p['img']), esc(p['title'])) if p['img'] else '<span>%s</span>' % esc(b['name'])
+    return ("<article class='card'><a class='thumb' href='%s'>%s</a><div class='pad'><a class='lab' href='%s'>%s</a><h3><a href='%s'>%s</a></h3><p>%s</p><time class='ago' datetime='%s'>%s</time></div></article>"
+            % (p['path'], thumb, label_path(lab), esc(lab), p['path'], esc(p['title']), esc(short(p['desc'], 150)), p['pub'].isoformat(), p['pub'].strftime('%d %b %Y')))
+
+
+def build(key, out):
+    b = BLOGS[key]
+    posts, pages = collect(key)
+    parts = theme_parts(key)
+    labels = sorted({l for p in posts for l in p['labels']} | set(b.get('labels', [])))
+    for k in ('header', 'footer', 'hero', 'secs', 'tail'):
+        parts[k] = fix_links(parts[k], key, labels, pages)
+    parts['header'] = re.sub(r"<form class='search'[^>]*>.*?</form>", "<form class='search' action='https://www.google.com/search' method='get'><input type='hidden' name='sitesearch' value='%s'><input aria-label='Search' name='q' placeholder='Search…' type='search'></form>" % b.get('domain', ''), parts['header'], flags=re.S)
+    parts['header'] = re.sub(r"(<a class='brand' href=)'[^']*'", r"\1'/'", parts['header'])
+    parts['footer'] = re.sub(r"(<a class='brand' href=)'[^']*'", r"\1'/'", parts['footer'])
+    d = os.path.join(out, key)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+
+    def write(path, content):
+        fp = os.path.join(d, path.lstrip('/'))
+        if fp.endswith('/'):
+            fp += 'index.html'
+        os.makedirs(os.path.dirname(fp), exist_ok=True)
+        open(fp, 'w', encoding='utf-8').write(content)
+
+    # home
+    grid = ''.join(card(p, b) for p in posts[:12]) or "<p>New articles are on the way.</p>"
+    more = "<p style='text-align:center;margin:1.4rem 0 0'><a class='btn' href='/archive/'>All articles</a></p>" if len(posts) > 12 else ''
+    home_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": b['name'], "url": site_url(b), "description": b['topic']}
+    main = parts['hero'] + parts['secs'] + "<section class='band zone' id='latest'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>%s</div>%s</div></section>" % (grid, more) + parts['tail']
+    write('/', page_html(key, parts, b['name'] + ' | ' + b['topic'][:60], b['topic'], '/', main, extra_head='<script type="application/ld+json">%s</script>' % json.dumps(home_ld, ensure_ascii=False)))
+    # posts
+    for i, p in enumerate(posts):
+        lab = p['labels'][0] if p['labels'] else ''
+        crumbs = "<p class='crumbs'><a href='/'>%s</a>%s</p>" % (esc(b['name']), (" / <a href='%s'>%s</a>" % (label_path(lab), esc(lab))) if lab else '')
+        rel = [q for q in posts if q is not p and set(q['labels']) & set(p['labels'])][:3] or [q for q in posts if q is not p][:3]
+        related = ("<aside class='related'><h2>Keep reading</h2><ul>%s</ul></aside>" % ''.join("<li><a href='%s'>%s</a></li>" % (q['path'], esc(q['title'])) for q in rel)) if rel else ''
+        ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['desc'], "datePublished": p['pub'].isoformat(),
+              "mainEntityOfPage": site_url(b).rstrip('/') + p['path'], "author": {"@type": "Organization", "name": b['name']},
+              "publisher": {"@type": "Organization", "name": b['name']}, **({"image": p['img']} if p['img'] else {}), **({"keywords": ', '.join(p['keywords'])} if p['keywords'] else {})}
+        main = ("<main class='wrap'><article class='post'>%s<h1>%s</h1><p class='meta'>By %s · <time class='ago' datetime='%s'>%s</time></p><div class='post-body'>%s</div>%s</article></main>"
+                % (crumbs, esc(p['title']), esc(b['name']), p['pub'].isoformat(), p['pub'].strftime('%d %B %Y'), p['body'], related))
+        write(p['path'], page_html(key, parts, p['title'] + ' | ' + b['name'], p['desc'], p['path'], main, 'article', p['img'],
+                                   '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)))
+    # pages
+    for pg in pages:
+        main = "<main class='wrap'><article class='post'><p class='crumbs'><a href='/'>%s</a></p><h1>%s</h1><div class='post-body'>%s</div></article></main>" % (esc(b['name']), esc(pg['title']), pg['body'])
+        write(pg['path'], page_html(key, parts, pg['title'] + ' | ' + b['name'], text(pg['body'])[:160], pg['path'], main))
+    # labels + archive
+    for l in labels:
+        lp = [p for p in posts if l in p['labels']]
+        main = "<section class='band zone'><div class='wrap'><div class='head'><h1>%s</h1></div><div class='grid'>%s</div></div></section>" % (esc(l), ''.join(card(p, b) for p in lp) or '<p>No articles in this section yet.</p>')
+        write(label_path(l), page_html(key, parts, l + ' | ' + b['name'], '%s articles on %s' % (l, b['name']), label_path(l), main))
+    lis = ''.join("<li><a href='%s'>%s</a><time>%s</time></li>" % (p['path'], esc(p['title']), p['pub'].strftime('%d %b %Y')) for p in posts)
+    write('/archive/', page_html(key, parts, 'All articles | ' + b['name'], 'Every article on ' + b['name'], '/archive/', "<main class='wrap'><article class='post'><h1>All articles</h1><ul class='archive'>%s</ul></article></main>" % lis))
+    write('/404.html', page_html(key, parts, 'Page not found | ' + b['name'], 'Page not found', '/404.html', "<main class='wrap'><article class='post'><h1>Page not found</h1><p>This page does not exist or has moved. <a href='/'>Go to the home page</a> or see <a href='/archive/'>all articles</a>.</p></article></main>"))
+    # sitemap, robots, feed, redirects, headers
+    base = site_url(b).rstrip('/')
+    urls = [('/', posts[0]['pub'] if posts else None)] + [(p['path'], p['pub']) for p in posts] + [(pg['path'], None) for pg in pages] + [(label_path(l), None) for l in labels]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, t in urls:
+        sm.append('<url><loc>%s</loc>%s</url>' % (esc(base + quote(u, safe="/%")), ('<lastmod>%s</lastmod>' % t.date().isoformat()) if t else ''))
+    sm.append('</urlset>')
+    write('/sitemap.xml', '\n'.join(sm))
+    write('/robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % base)
+    items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description></item>'
+                    % (esc(p['title']), esc(base + p['path']), esc(base + p['path']), format_datetime(p['pub']), esc(p['desc'])) for p in posts[:30])
+    write('/feed.xml', '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/</link><description>%s</description><language>en-in</language>%s</channel></rss>' % (esc(b['name']), base, esc(b['topic']), items))
+    write('/_redirects', '/feeds/posts/default  /feed.xml  301\n/feeds/*  /feed.xml  301\n/search  /archive/  302\n')
+    write('/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.html\n  Cache-Control: public, max-age=300\n')
+    if b.get('adsense_pub'):
+        write('/ads.txt', 'google.com, %s, DIRECT, f08c47fec0942fa0\n' % b['adsense_pub'])
+    return len(posts), len(pages), len(labels)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default=os.path.join(ROOT, 'site'))
+    ap.add_argument('--only')
+    a = ap.parse_args()
+    for k in ([a.only] if a.only else [b['key'] for b in NET['blogs']]):
+        n = build(k, a.out)
+        print('%-10s posts=%d pages=%d labels=%d -> %s' % (k, *n, site_url(BLOGS[k])))
