@@ -163,6 +163,7 @@ def page_html(key, parts, title, desc, path, main, kind='website', img='', extra
          "<link rel='alternate' type='application/rss+xml' title='%s' href='/feed.xml'>" % esc(b['name']),
          "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='%s' rel='stylesheet'>" % esc(parts['fonts']) if parts['fonts'] else '',
          '<style>' + parts['style'] + '.thumb img{display:block;width:100%;height:100%;object-fit:cover}.archive li{margin:.35rem 0}.archive time{color:var(--mut);font-size:.85rem;margin-left:.4rem}</style>',
+         ("<meta name='google-adsense-account' content='ca-%s'><script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-%s' crossorigin='anonymous'></script>" % (b['adsense_pub'], b['adsense_pub'])) if b.get('adsense_pub') else '',
          extra_head, '</head><body>', parts['header'], main, parts['footer'], parts['script'], '</body></html>']
     return '\n'.join(x for x in h if x)
 
