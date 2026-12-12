@@ -88,6 +88,8 @@ def collect(key):
         one = re.search(r'<p>\s*<(?:b|strong)>\s*In one line:?\s*</(?:b|strong)>(.*?)</p>', body, re.S | re.I)
         desc = head.get('meta') or (text(one.group(1)) if one else text(body)[:160])
         img = re.search(r'<img[^>]*src="([^"]+)"', body)
+        for ob in BLOGS.values():
+            body = body.replace(ob['url'].rstrip('/'), site_url(ob).rstrip('/'))
         posts.append(dict(title=head['title'], body=body, path=ppath, pub=pub, labels=head.get('labels') or [],
                           desc=desc[:200], img=img.group(1) if img and 'POSTER_URL' not in img.group(1) else '', keywords=head.get('keywords') or []))
     posts.sort(key=lambda p: p['pub'], reverse=True)
@@ -97,6 +99,8 @@ def collect(key):
         if not f.startswith(key + '-'):
             continue
         head, body = read_doc(os.path.join(pdir, f))
+        for ob in BLOGS.values():
+            body = body.replace(ob['url'].rstrip('/'), site_url(ob).rstrip('/'))
         pages.append(dict(title=head.get('title') or f, body=body, path='/p/' + f[len(key) + 1:]))
     return posts, pages
 

@@ -30,12 +30,12 @@ def call(method, path, body=None, raw=None, ctype='application/json'):
             raise SystemExit('Netlify API %s %s -> %s %s' % (method, path, e.code, msg))
 
 
-def find_site(name):
+def find_site(names, domain):
     page = 1
     while True:
         sites = call('GET', '/sites?filter=all&per_page=100&page=%d' % page)
         for s in sites:
-            if s.get('name') == name:
+            if s.get('name') in names or (domain and s.get('custom_domain') == domain):
                 return s
         if len(sites) < 100:
             return None
@@ -43,11 +43,15 @@ def find_site(name):
 
 
 def ensure_site(key, domain):
-    name = 'wfhjob-' + key
-    s = find_site(name)
+    names = ['wfhjob-' + key, 'wfhjob-in-' + key, 'wfhjob-' + key + '-site']
+    s = find_site(names, domain)
     if not s:
-        s = call('POST', '/sites', {'name': name})
-        print('  created Netlify site', name, '->', s.get('ssl_url') or s.get('url'))
+        for name in names:
+            try:
+                s = call('POST', '/sites', {'name': name}); break
+            except SystemExit as e:
+                if '422' not in str(e): raise
+        print('  created Netlify site', s['name'], '->', s.get('ssl_url') or s.get('url'))
     if domain and s.get('custom_domain') != domain:
         aliases = []
         if domain.startswith('www.'):
