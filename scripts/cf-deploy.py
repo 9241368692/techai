@@ -154,6 +154,14 @@ def main():
     t = cf('GET', '/accounts/%s/workers/scripts' % ACCOUNT)
     print('Workers access on account: %s' % ('ok' if t.get('success') else t.get('errors')))
     sub = (cf('GET', '/accounts/%s/workers/subdomain' % ACCOUNT).get('result') or {}).get('subdomain', '')
+    if not sub:
+        for cand in ('wfhjob', 'wfhjob-in', 'wfhjobin'):
+            r = cf('PUT', '/accounts/%s/workers/subdomain' % ACCOUNT, {'subdomain': cand})
+            if r.get('success'):
+                sub = cand
+                print('Created workers.dev subdomain: %s.workers.dev' % sub)
+                break
+            print('workers.dev subdomain %s: %s' % (cand, r.get('errors')))
 
     failed = 0
     for key, b in blogs.items():
@@ -186,6 +194,16 @@ def main():
             continue
         where = ', '.join(hosts) if zone_ok else 'workers.dev only (custom domain PENDING: zone not active)'
         print('%-10s deployed %s -> %s' % (key, hsh, where))
+        if sub:
+            import time
+            for attempt in range(6):
+                try:
+                    with urllib.request.urlopen('https://%s.%s.workers.dev/' % (name, sub), timeout=20) as rr:
+                        print('   check https://%s.%s.workers.dev/ -> %s' % (name, sub, rr.status)); break
+                except Exception as e:
+                    if attempt == 5:
+                        print('   check https://%s.%s.workers.dev/ -> %s' % (name, sub, e))
+                    time.sleep(10)
     return 1 if failed else 0
 
 
