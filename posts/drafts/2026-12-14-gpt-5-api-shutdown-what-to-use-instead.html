@@ -1,0 +1,71 @@
+<!--{"blog":"techai","title":"GPT-5 API Shutdown: What to Use Instead (Dec 2026)","labels":["Free & Pricing","OpenAI ChatGPT"],"slot":"Morning","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gpt-5-api-shutdown-what-to-use-instead-poster.jpg","keyword":"GPT-5 API shutdown","keywords":["o3 API shut down December 11","GPT-5 deprecated what to use instead","migrate from GPT-5 to GPT-6.2","is gpt-5-mini deprecated","OpenAI deprecations 2026","gpt-5-nano replacement"],"meta":"The GPT-5 API shutdown happened on December 11, 2026. See which OpenAI models are gone, what OpenAI says to use instead, and what most apps must change.","topic_why":"OpenAI shut down gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro in its API on 11 Dec 2026; the keyword plan picked it because coverage is dev news and nobody gives a plain which-models-are-gone, what-to-switch-to answer taken from OpenAI's own table.","sources":["https://developers.openai.com/api/docs/deprecations"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gpt-5-api-shutdown-what-to-use-instead-poster.jpg" alt="GPT-5 API shutdown on December 11: OpenAI's replacement for each retired model" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> OpenAI's GPT-5 API shutdown took effect on December 11, 2026. It covered gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. OpenAI's own table points most of them to gpt-6.2-sol, with gpt-6.1-terra for mini and gpt-6-luna for nano.</p>
+
+<h2>Quick facts</h2>
+<table>
+<tr><th>Maker</th><td>OpenAI</td></tr>
+<tr><th>What happened</th><td>Six API models reached their shutdown date on December 11, 2026</td></tr>
+<tr><th>When OpenAI gave notice</th><td>June 11, 2026</td></tr>
+<tr><th>Who is affected</th><td>Anyone calling these model names through the OpenAI API, including fine-tuned versions of them</td></tr>
+<tr><th>Main replacement</th><td>gpt-6.2-sol</td></tr>
+<tr><th>Official page</th><td><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI API deprecations</a></td></tr>
+</table>
+
+<h2>GPT-5 API shutdown: which models were shut down on December 11?</h2>
+<p>OpenAI keeps a public table of retired models. For December 11, 2026 it lists six model names, each together with its dated snapshot. Here is the table as OpenAI shows it, with the replacement it recommends.</p>
+<table>
+<tr><th>Retired model</th><th>Dated snapshot also retired</th><th>OpenAI's recommended replacement</th></tr>
+<tr><td>gpt-5</td><td>gpt-5-2025-08-07</td><td>gpt-6.2-sol</td></tr>
+<tr><td>gpt-5-mini</td><td>gpt-5-mini-2025-08-07</td><td>gpt-6.1-terra</td></tr>
+<tr><td>gpt-5-nano</td><td>gpt-5-nano-2025-08-07</td><td>gpt-6-luna</td></tr>
+<tr><td>gpt-5-pro</td><td>gpt-5-pro-2025-10-06</td><td>gpt-6.2-sol with <code>reasoning.mode: pro</code> in the Responses API</td></tr>
+<tr><td>o3</td><td>o3-2025-04-16</td><td>gpt-6.2-sol</td></tr>
+<tr><td>o3-pro</td><td>o3-pro-2025-06-10</td><td>gpt-6.2-sol with <code>reasoning.mode: pro</code> in the Responses API</td></tr>
+</table>
+
+<h2>Is gpt-5-mini deprecated, or only one snapshot?</h2>
+<p>This question is all over developer forums, and the table answers it. The plain name <code>gpt-5-mini</code> and the dated snapshot <code>gpt-5-mini-2025-08-07</code> sit in the same row, so both are retired. The same goes for gpt-5, gpt-5-nano, gpt-5-pro, o3 and o3-pro.</p>
+<p>OpenAI also says fine-tuned versions follow the same shutdown schedule as the base model they were built on. If you trained a custom model on one of these, it was retired on the same day.</p>
+
+<h2>What to change in your app</h2>
+<p>For most apps the first fix is small: replace the old model name with the one in the table. If your code sends <code>"model": "gpt-5"</code>, change it to <code>"gpt-6.2-sol"</code>. Do the same for each model name you use, one at a time.</p>
+<ol>
+<li><b>Search your code and settings.</b> Look for the old names in code, environment variables, config files, and no-code tools that call the API for you.</li>
+<li><b>Swap the name.</b> Use the replacement in the table above. For gpt-5-pro and o3-pro, the table asks for gpt-6.2-sol with <code>reasoning.mode: pro</code> and the Responses API, so that one is more than a rename.</li>
+<li><b>Check the settings.</b> OpenAI tells developers to check which parameters and tools the replacement supports. A setting that worked on the old model may not exist on the new one.</li>
+<li><b>Test on real tasks.</b> OpenAI suggests running the same tasks and comparing quality, latency and cost per successful task before you send production traffic to the new model.</li>
+</ol>
+<p>OpenAI's page links migration guides for the new models. For gpt-6.1-terra and gpt-6-luna it points to a migration quickstart, and for gpt-6.2-sol it points to the API and model parameters.</p>
+
+<h2>Limits and things to watch</h2>
+<ul>
+<li><b>Costs can change.</b> A new model name can mean a new price per token. Check the current prices on OpenAI's pricing page before you switch a busy app.</li>
+<li><b>Outputs will differ.</b> Even a good replacement may answer in a different style or length. Test your prompts again.</li>
+<li><b>This page covers the API only.</b> OpenAI's deprecations table is about developers. It does not tell ChatGPT app users which models they see. For the app, open the model menu in your account or read OpenAI's Help Center.</li>
+<li><b>Fine-tuning is changing too.</b> The same page lists the self-serve fine-tuning API and dashboard as shutting down on December 15, 2026, and tells customers to submit new jobs and save job details before that date.</li>
+<li><b>Dates keep coming.</b> More shutdowns are scheduled for January and February 2027, which we cover in our <a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">GPT-4o and GPT-4.1 shutdown guide</a>.</li>
+</ul>
+
+<h2>Who should switch to what?</h2>
+<table>
+<tr><th>If you used…</th><th>Switch to…</th><th>Good to know</th></tr>
+<tr><td>gpt-5 or o3</td><td>gpt-6.2-sol</td><td>Same replacement for both, per OpenAI's table</td></tr>
+<tr><td>gpt-5-mini</td><td>gpt-6.1-terra</td><td>OpenAI points to its migration quickstart</td></tr>
+<tr><td>gpt-5-nano</td><td>gpt-6-luna</td><td>OpenAI points to its migration quickstart</td></tr>
+<tr><td>gpt-5-pro or o3-pro</td><td>gpt-6.2-sol in pro mode</td><td>Needs the Responses API</td></tr>
+</table>
+<p>If you are new to these model names, our <a href="https://tech.wfhjob.in/2026/12/gpt-6-2-astra-and-sol-explained-december-2026-price-and-acce.html">GPT-6.2 Astra and Sol explainer</a> covers what Sol is and how OpenAI prices it. For a comparison point, see our <a href="https://tech.wfhjob.in/2026/12/claude-models-explained-december-2026-fable-opus-sonnet-and.html">Claude models guide</a> and our guide to <a href="https://tech.wfhjob.in/2026/12/gemini-4-neon-price-and-access-explained-december-2026.html">Gemini 4 Neon</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>When was the GPT-5 API shut down?</b><br/>OpenAI's deprecations page lists December 11, 2026 as the shutdown date for gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. OpenAI gave notice on June 11, 2026.</p>
+<p><b>What replaces GPT-5 and o3 in the API?</b><br/>OpenAI recommends gpt-6.2-sol for gpt-5 and o3. It recommends gpt-6.1-terra for gpt-5-mini and gpt-6-luna for gpt-5-nano.</p>
+<p><b>Is gpt-5-mini deprecated or just one version?</b><br/>Both. OpenAI lists gpt-5-mini and gpt-5-mini-2025-08-07 together in the same shutdown row, so the name and the dated snapshot were both retired.</p>
+<p><b>Do I need to change anything besides the model name?</b><br/>Often yes. OpenAI says to check which parameters and tools the new model supports, and the pro models need <code>reasoning.mode: pro</code> in the Responses API.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">Deprecations, OpenAI API documentation</a></li>
+</ul>
+<p><small>Facts checked on 13 December 2026 against OpenAI's deprecations page. Model names, dates and replacements change often, so confirm on the official page before you edit production code. This is general information, not advice for your particular app.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When was the GPT-5 API shut down?","acceptedAnswer":{"@type":"Answer","text":"OpenAI's deprecations page lists December 11, 2026 as the shutdown date for gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro. OpenAI gave notice on June 11, 2026."}},{"@type":"Question","name":"What replaces GPT-5 and o3 in the API?","acceptedAnswer":{"@type":"Answer","text":"OpenAI recommends gpt-6.2-sol for gpt-5 and o3. It recommends gpt-6.1-terra for gpt-5-mini and gpt-6-luna for gpt-5-nano."}},{"@type":"Question","name":"Is gpt-5-mini deprecated or just one version?","acceptedAnswer":{"@type":"Answer","text":"Both. OpenAI lists gpt-5-mini and gpt-5-mini-2025-08-07 together in the same shutdown row, so the name and the dated snapshot were both retired."}},{"@type":"Question","name":"Do I need to change anything besides the model name?","acceptedAnswer":{"@type":"Answer","text":"Often yes. OpenAI says to check which parameters and tools the new model supports, and the pro models need reasoning.mode: pro in the Responses API."}}]}</script>

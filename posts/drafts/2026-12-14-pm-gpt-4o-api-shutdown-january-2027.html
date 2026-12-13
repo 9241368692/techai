@@ -1,0 +1,68 @@
+<!--{"blog":"techai","title":"GPT-4o and GPT-4.1 API Shutdown Date: January 14, 2027","labels":["Free & Pricing","OpenAI ChatGPT"],"slot":"Evening","poster":"pending","keyword":"GPT-4o API shutdown","keywords":["GPT-4.1 API shutdown date","gpt-4o-mini deprecated","gpt-4o replacement API","migrate from GPT-4o to GPT-6","OpenAI deprecations January 2027","gpt-realtime deprecation"],"meta":"The GPT-4o API shutdown is set for January 14, 2027, along with gpt-4o-mini, gpt-4.1 and gpt-4.1-mini. See the dates, OpenAI's replacement and what to do first.","topic_why":"After the GPT-5 and o3 shutdown on 11 Dec, OpenAI's own table shows the next big one: gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini on 14 Jan 2027. These models are still widely used, so a plain dated checklist from the official table helps; it is a different set of models and dates from the morning article.","sources":["https://developers.openai.com/api/docs/deprecations"]}-->
+<p><img src="POSTER_URL" alt="GPT-4o API shutdown date: January 14, 2027 and the replacement OpenAI recommends" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The GPT-4o API shutdown is scheduled for January 14, 2027, according to OpenAI's deprecations page. The same day covers gpt-4o-mini, gpt-4.1 and gpt-4.1-mini, and OpenAI names gpt-6-luna as the replacement for all of them.</p>
+
+<h2>Quick facts</h2>
+<table>
+<tr><th>Maker</th><td>OpenAI</td></tr>
+<tr><th>Shutdown date</th><td>January 14, 2027</td></tr>
+<tr><th>Notice date</th><td>October 14, 2026</td></tr>
+<tr><th>Models affected</th><td>gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini (plus their dated versions)</td></tr>
+<tr><th>Recommended replacement</th><td>gpt-6-luna</td></tr>
+<tr><th>Official page</th><td><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI API deprecations</a></td></tr>
+</table>
+
+<h2>GPT-4o API shutdown: which models go on January 14, 2027?</h2>
+<p>OpenAI's table for this date lists these model names. Each one needs a new name in your code before the day arrives.</p>
+<table>
+<tr><th>Model</th><th>Dated versions listed with it</th></tr>
+<tr><td>gpt-4o</td><td>gpt-4o-2024-08-06, gpt-4o-2024-11-20</td></tr>
+<tr><td>gpt-4o-mini</td><td>gpt-4o-mini-2024-07-18</td></tr>
+<tr><td>gpt-4.1</td><td>gpt-4.1-2025-04-14</td></tr>
+<tr><td>gpt-4.1-mini</td><td>gpt-4.1-mini-2025-04-14</td></tr>
+</table>
+<p>OpenAI recommends <b>gpt-6-luna</b> as the replacement for every row. OpenAI's page says to look for the exact model ID from your own request in the "Affected model" column. If you use a model name that is not in this table, check the full page.</p>
+
+<h2>What should you do before January 14?</h2>
+<ol>
+<li><b>List where the old names appear.</b> Search your code, config files, environment variables and any automation tool that calls the OpenAI API for you.</li>
+<li><b>Try gpt-6-luna now.</b> Run it next to your current model on the same prompts. OpenAI advises comparing quality, latency and cost per successful task before you switch real traffic.</li>
+<li><b>Check parameters and tools.</b> OpenAI points to a migration quickstart for gpt-6-luna. Read it, because settings that work on one model may not exist on another.</li>
+<li><b>Switch with time to spare.</b> A few days before the date is a better time to find a problem than the day itself.</li>
+<li><b>Fine-tuned models too.</b> OpenAI says fine-tuned versions follow the same shutdown schedule as the base model they came from.</li>
+</ol>
+<p>The earlier shutdown took place on December 11. Our <a href="https://tech.wfhjob.in/2026/12/gpt-5-api-shutdown-what-to-use-instead-dec-2026.html">GPT-5 API shutdown guide</a> shows what that table looked like and how to read it.</p>
+
+<h2>Other OpenAI shutdowns coming up</h2>
+<p>January 14 is not the only date. These are the nearby ones listed on OpenAI's page when we checked, with the replacement OpenAI names for each.</p>
+<table>
+<tr><th>Date</th><th>What is shut down</th><th>OpenAI's replacement</th></tr>
+<tr><td>December 15, 2026</td><td>Self-serve fine-tuning API and dashboard</td><td>See OpenAI's fine-tuning timeline</td></tr>
+<tr><td>January 6, 2027</td><td>tts-1, tts-1-hd, gpt-4o-mini-tts</td><td>gpt-realtime-2.1-mini</td></tr>
+<tr><td>January 11, 2027</td><td>GPT-5.2, GPT-5.4 and GPT-5.4 mini with EU data residency and fast or priority service tiers</td><td>Same models with Standard processing, or the GPT-6.2 family</td></tr>
+<tr><td>January 14, 2027</td><td>gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini</td><td>gpt-6-luna</td></tr>
+<tr><td>January 20, 2027</td><td>gpt-realtime, gpt-audio and related realtime and audio models</td><td>gpt-realtime-2.1, gpt-realtime-2.1-mini or gpt-audio-1.5</td></tr>
+<tr><td>February 26, 2027</td><td>whisper-1 and several transcribe models</td><td>gpt-live-transcribe or gpt-transcribe</td></tr>
+</table>
+
+<h2>Limits and downsides</h2>
+<ul>
+<li><b>Behavior will change.</b> A different model can write shorter or longer answers, follow instructions differently and handle formats in its own way. Re-test your prompts.</li>
+<li><b>Cost may change.</b> Look up the current price of gpt-6-luna on OpenAI's pricing page before you move a high-volume app.</li>
+<li><b>One replacement may not fit every job.</b> OpenAI names gpt-6-luna for all four old models. If an app needs more power than your current setup, test a larger model from the same family too.</li>
+<li><b>Dates can move.</b> The page is updated over time. Confirm on the official page before you plan around a date.</li>
+<li><b>API only.</b> This table is about the API. It does not say what models the ChatGPT app shows.</li>
+</ul>
+
+<h2>Questions people ask</h2>
+<p><b>When is the GPT-4o API shutdown date?</b><br/>OpenAI's deprecations page lists January 14, 2027 for gpt-4o and its dated versions. OpenAI gave notice on October 14, 2026.</p>
+<p><b>Is gpt-4o-mini deprecated?</b><br/>Yes. gpt-4o-mini and gpt-4o-mini-2024-07-18 are in the same January 14, 2027 row. OpenAI recommends gpt-6-luna.</p>
+<p><b>What replaces GPT-4.1 in the API?</b><br/>OpenAI recommends gpt-6-luna for both gpt-4.1 and gpt-4.1-mini. Check its migration quickstart for parameter and tool differences.</p>
+<p><b>Does the shutdown affect my fine-tuned model?</b><br/>OpenAI says fine-tuned versions of a listed model follow the same shutdown schedule as the base model. Plan to retrain or move them before the date.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">Deprecations, OpenAI API documentation</a></li>
+</ul>
+<p><small>Facts checked on 13 December 2026 against OpenAI's deprecations page. Model names, dates and replacements change often, so confirm on the official page before you edit production code. This is general information, not advice for your particular app.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is the GPT-4o API shutdown date?","acceptedAnswer":{"@type":"Answer","text":"OpenAI's deprecations page lists January 14, 2027 for gpt-4o and its dated versions. OpenAI gave notice on October 14, 2026."}},{"@type":"Question","name":"Is gpt-4o-mini deprecated?","acceptedAnswer":{"@type":"Answer","text":"Yes. gpt-4o-mini and gpt-4o-mini-2024-07-18 are in the same January 14, 2027 row. OpenAI recommends gpt-6-luna."}},{"@type":"Question","name":"What replaces GPT-4.1 in the API?","acceptedAnswer":{"@type":"Answer","text":"OpenAI recommends gpt-6-luna for both gpt-4.1 and gpt-4.1-mini. Check its migration quickstart for parameter and tool differences."}},{"@type":"Question","name":"Does the shutdown affect my fine-tuned model?","acceptedAnswer":{"@type":"Answer","text":"OpenAI says fine-tuned versions of a listed model follow the same shutdown schedule as the base model. Plan to retrain or move them before the date."}}]}</script>
