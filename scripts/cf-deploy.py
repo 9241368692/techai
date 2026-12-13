@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deploy site/<key>/ folders to Cloudflare Workers (static assets), one Worker per blog.
 
-Needs env CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (GitHub secrets). Uses `npx wrangler`.
+Needs env CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (GitHub secrets). Uses the Cloudflare REST API directly (no wrangler).
 Worker name: wfhjob-<key>. Custom domain: the blog's `domain` from blogger/network.json
 (jobs also gets the apex wfhjob.in, which the worker 301-redirects to www).
 
@@ -12,7 +12,7 @@ Netlify ones) because Workers custom domains manage their own DNS. TXT/MX record
 If the zone is not active on Cloudflare yet, it deploys to workers.dev only and prints PENDING.
 Usage: python3 scripts/cf-deploy.py [--dir site] [--only <key>] [--force]
 """
-import argparse, hashlib, json, os, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, hashlib, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://api.cloudflare.com/client/v4'
@@ -30,6 +30,66 @@ def cf(method, path, body=None):
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         return {'success': False, 'status': e.code, 'errors': e.read().decode(errors='replace')[:300]}
+
+
+def cf_raw(method, path, data, ctype, token=None):
+    req = urllib.request.Request(API + path, method=method, data=data,
+                                 headers={'Authorization': 'Bearer ' + (token or TOKEN), 'Content-Type': ctype})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        return {'success': False, 'status': e.code, 'errors': e.read().decode(errors='replace')[:400]}
+
+
+def multipart(fields):
+    b = '----wfh' + hashlib.md5(os.urandom(8)).hexdigest()
+    out = b''
+    for name, fn, ct, data in fields:
+        out += ('--%s\r\nContent-Disposition: form-data; name="%s"' % (b, name)).encode()
+        if fn:
+            out += ('; filename="%s"' % fn).encode()
+        out += ('\r\nContent-Type: %s\r\n\r\n' % ct).encode() + data + b'\r\n'
+    return out + ('--%s--\r\n' % b).encode(), 'multipart/form-data; boundary=' + b
+
+
+def deploy_worker(name, d):
+    import base64, mimetypes
+    files = {}
+    for base, dirs, fs in os.walk(d):
+        for f in fs:
+            if f in ('_headers', '_redirects'):
+                continue
+            p = os.path.join(base, f)
+            raw = open(p, 'rb').read()
+            b64 = base64.b64encode(raw).decode()
+            ext = os.path.splitext(f)[1].lstrip('.')
+            h = hashlib.sha256((b64 + ext).encode()).hexdigest()[:32]
+            files['/' + os.path.relpath(p, d).replace(os.sep, '/')] = (h, len(raw), b64, mimetypes.guess_type(f)[0] or 'application/octet-stream')
+    manifest = {k: {'hash': v[0], 'size': v[1]} for k, v in files.items()}
+    r = cf('POST', '/accounts/%s/workers/scripts/%s/assets-upload-session' % (ACCOUNT, name), {'manifest': manifest})
+    if not r.get('success'):
+        return 'upload-session: %s' % r.get('errors')
+    jwt = r['result']['jwt']
+    by_hash = {v[0]: v for v in files.values()}
+    done = jwt
+    for bucket in r['result'].get('buckets') or []:
+        body, ct = multipart([(h, h, by_hash[h][3], by_hash[h][2].encode()) for h in bucket])
+        u = cf_raw('POST', '/accounts/%s/workers/assets/upload?base64=true' % ACCOUNT, body, ct, token=jwt)
+        if not u.get('success'):
+            return 'asset upload: %s' % u.get('errors')
+        done = (u.get('result') or {}).get('jwt') or done
+    meta = {'main_module': 'worker.js', 'compatibility_date': '2026-01-01',
+            'assets': {'jwt': done, 'config': {'html_handling': 'none', 'not_found_handling': 'none'}},
+            'bindings': [{'type': 'assets', 'name': 'ASSETS'}]}
+    code = open(os.path.join(ROOT, 'scripts', 'cf-worker.js'), 'rb').read()
+    body, ct = multipart([('metadata', None, 'application/json', json.dumps(meta).encode()),
+                          ('worker.js', 'worker.js', 'application/javascript+module', code)])
+    u = cf_raw('PUT', '/accounts/%s/workers/scripts/%s' % (ACCOUNT, name), body, ct)
+    if not u.get('success'):
+        return 'script upload: %s' % u.get('errors')
+    cf('POST', '/accounts/%s/workers/scripts/%s/subdomain' % (ACCOUNT, name), {'enabled': True, 'previews_enabled': False})
+    return ''
 
 
 def folder_hash(d):
@@ -91,8 +151,6 @@ def main():
               % (ZONE_NAME, ' (looks like the Zone ID was pasted)' if ACCOUNT == zone.get('id') else ''))
         ACCOUNT = zacc
     os.environ['CLOUDFLARE_ACCOUNT_ID'] = ACCOUNT
-    v = cf('GET', '/user/tokens/verify')
-    print('Token: %s' % ((v.get('result') or {}).get('status') or v.get('errors')))
     t = cf('GET', '/accounts/%s/workers/scripts' % ACCOUNT)
     print('Workers access on account: %s' % ('ok' if t.get('success') else t.get('errors')))
     sub = (cf('GET', '/accounts/%s/workers/subdomain' % ACCOUNT).get('result') or {}).get('subdomain', '')
@@ -115,20 +173,16 @@ def main():
         if zone_ok:
             for h in hosts:
                 clear_dns(zone['id'], h)
-        routes = ''.join('{ pattern = "%s", custom_domain = true },' % h for h in hosts) if zone_ok else ''
-        toml = (
-            'name = "%s"\nmain = "%s"\ncompatibility_date = "2026-01-01"\nworkers_dev = true\n'
-            'routes = [%s]\n\n[assets]\ndirectory = "%s"\nbinding = "ASSETS"\n'
-            'html_handling = "none"\nnot_found_handling = "none"\n'
-        ) % (name, os.path.join(ROOT, 'scripts', 'cf-worker.js'), routes, d)
-        with tempfile.NamedTemporaryFile('w', suffix='.toml', delete=False) as t:
-            t.write(toml)
-        r = subprocess.run(['npx', '--yes', 'wrangler@4', 'deploy', '--config', t.name],
-                           capture_output=True, text=True, env=dict(os.environ, CI='1', CLOUDFLARE_ACCOUNT_ID=ACCOUNT))
-        out = (r.stdout + r.stderr).strip().splitlines()
-        if r.returncode != 0:
+        err = deploy_worker(name, d)
+        if not err and zone_ok:
+            for h in hosts:
+                cd = cf('PUT', '/accounts/%s/workers/domains' % ACCOUNT,
+                        {'hostname': h, 'service': name, 'zone_id': zone['id'], 'environment': 'production'})
+                if not cd.get('success'):
+                    err += ' domain %s: %s' % (h, cd.get('errors'))
+        if err:
             failed += 1
-            print('%-10s FAILED\n   %s' % (key, '\n   '.join(out[-12:])))
+            print('%-10s FAILED: %s' % (key, err))
             continue
         where = ', '.join(hosts) if zone_ok else 'workers.dev only (custom domain PENDING: zone not active)'
         print('%-10s deployed %s -> %s' % (key, hsh, where))
