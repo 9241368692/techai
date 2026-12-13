@@ -9,9 +9,9 @@ TechAI has its own playbook (`docs/daily-article-playbook.md`), but uses the She
 | 10:00 | 17:00 | jobs | Work From Home Jobs | workfromhomejobsai.blogspot.com |
 | 11:00 | 18:00 | ecommerce | Shop Smart India | e-commerce-techai.blogspot.com |
 | 12:00 | 19:00 | education | Skill Up India | education-skills-techai.blogspot.com |
-| 13:00 | 20:00 | marketing | Grow Online India | digitalmarketing-techai.blogspot.com |
-| 14:00 | 21:00 | cyber | Safe Online India | cybersecuritykios.blogspot.com |
-| 15:00 | 22:00 | cloud | Host Smart India | cloud-hosting-ai.blogspot.com |
+| 13:00 | 20:00 | marketing | Grow Online | digitalmarketing-techai.blogspot.com |
+| 14:00 | 21:00 | cyber | Safe Online | cybersecuritykios.blogspot.com |
+| 15:00 | 22:00 | cloud | Host Smart | cloud-hosting-ai.blogspot.com |
 
 Each run handles ONLY its own blog key and makes exactly ONE article. Slot = Morning if the run starts before 15:30 IST, else Evening. The Evening article must be on a different topic from the Morning one (check both `posts/` and `posts/drafts/`).
 
@@ -33,7 +33,7 @@ Google restricted Blogger API post access on 9 Dec 2026 and an appeal is pending
 ## AUDIENCE RULE (owner decision 13 Dec 2026, overrides any "Indian reader" wording in this file and in the scheduled prompts)
 Goal: more earning from fewer views, so the blogs whose topics pay well target high-RPM countries. Check `"audience"` for your blog in `blogger/network.json`.
 * **audience = "india"** (jobs WFH Jobs, ecommerce Shop Smart India, education Skill Up India): keep writing for Indian readers exactly as before. WFH Jobs already gets good traffic from India, do not change it.
-* **audience = "global"** (techai TechAI, marketing Grow Online India, cyber Safe Online India, cloud Host Smart India): write for English-speaking readers in the US first, then UK, Canada and Australia.
+* **audience = "global"** (techai TechAI, marketing Grow Online, cyber Safe Online, cloud Host Smart): write for English-speaking readers in the US first, then UK, Canada and Australia.
   1. Keyword research: search like a US reader (US English words and spelling, Google US results). Prefer high-value evergreen topics in your niche that these countries search for (hosting, VPS, domains, backups, password managers, VPN, identity theft, phishing, account security, SEO, email marketing, analytics, AI tools). Still one primary keyword per article.
   2. Sources: the official page of the maker or authority. For safety: FTC (reportfraud.ftc.gov), CISA, NIST, FBI IC3 (ic3.gov), UK NCSC and Action Fraud (actionfraud.police.uk), Canadian Anti-Fraud Centre, Australia Scamwatch (scamwatch.gov.au). Open each link in THIS run before using it. India-only sources (RBI, UPI, 1930, cybercrime.gov.in) only if the article is truly about India.
   3. Prices and money: show the currency exactly as the official page shows it (usually USD). Do not convert and do not use rupee examples.
@@ -45,9 +45,9 @@ Goal: more earning from fewer views, so the blogs whose topics pay well target h
 * **jobs (Work From Home Jobs)** — topic: genuine work-from-home jobs and avoiding job scams. Only list a job with the employer's own official careers page link, opened this run; never a job that asks for any fee. Scam-alert posts cite official sources (cybercrime.gov.in, 1930, government/PIB advisories). Never promise income. Labels: Verified Jobs, Scam Alerts, Freelancing, Part-Time & Students, Homemakers, Skills & Courses.
 * **ecommerce (Shop Smart India)** — topic: honest buying guides and selling online in India. Specs from the brand's official page; never quote a live price as fixed (say "price on <date> was … on <official store>" or skip). Seller guides from the marketplace's official seller help pages. Labels: Buying Guides, Best Picks, Reviews, Offers & Sales, Sell Online, How We Choose.
 * **education (Skill Up India)** — topic: free courses, career skills, scholarships. Fees, dates and eligibility only from the provider's or government portal's official page (SWAYAM, NPTEL, NSP, university pages). Labels: Free Courses, Career Skills, Scholarships, Study Tips, Course Scams, How We Check.
-* **marketing (Grow Online India)** — topic: plain digital marketing for small businesses and creators in India. Platform rules and tool features only from official docs/help centres (Google, Meta, YouTube, LinkedIn). Labels: SEO, Social Media, Paid Ads, Analytics, Marketing Scams, How We Review Tools.
-* **cyber (Safe Online India)** — topic: everyday online safety. Sources: RBI, NPCI, CERT-In, cybercrime.gov.in, DoT/Sanchar Saathi, official app/vendor security pages. Always end with where to report fraud (1930 / cybercrime.gov.in). Labels: Scam Alerts, Account Safety, Phone & UPI, Data Breaches, Report Fraud, How We Check.
-* **cloud (Host Smart India)** — topic: hosting, VPS, domains, cloud basics for small sites. Plans, limits and prices only from the provider's own pricing/docs page; state currency as shown. Labels: Hosting Guides, VPS & Cloud, Domains & DNS, Free Tiers, Backups & Safety, How We Review.
+* **marketing (Grow Online)** — topic: plain digital marketing for small businesses and creators in India. Platform rules and tool features only from official docs/help centres (Google, Meta, YouTube, LinkedIn). Labels: SEO, Social Media, Paid Ads, Analytics, Marketing Scams, How We Review Tools.
+* **cyber (Safe Online)** — topic: everyday online safety. Sources: RBI, NPCI, CERT-In, cybercrime.gov.in, DoT/Sanchar Saathi, official app/vendor security pages. Always end with where to report fraud (1930 / cybercrime.gov.in). Labels: Scam Alerts, Account Safety, Phone & UPI, Data Breaches, Report Fraud, How We Check.
+* **cloud (Host Smart)** — topic: hosting, VPS, domains, cloud basics for small sites. Plans, limits and prices only from the provider's own pricing/docs page; state currency as shown. Labels: Hosting Guides, VPS & Cloud, Domains & DNS, Free Tiers, Backups & Safety, How We Review.
 
 ## Article format
 File: `posts/drafts/<YYYY-MM-DD IST today>-<am|pm>-<slug>.html` (am = Morning, pm = Evening) (moved to `posts/` only if Rule 0 allows). First line is the header comment:

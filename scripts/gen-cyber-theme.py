@@ -1,4 +1,4 @@
-# Safe Online India's own theme: builds themes/cyber.xml (Blogger) and themes/cyber-preview.html (static preview) from one design.
+# Safe Online's own theme: builds themes/cyber.xml (Blogger) and themes/cyber-preview.html (static preview) from one design.
 import json, math, html
 css = open('themes/cyber.css').read()
 net = json.load(open('blogger/network.json'))
@@ -14,7 +14,7 @@ for i,(n,m,c) in enumerate(FAMS):
     lines.append(f"<line x1='{cx}' y1='{cy}' x2='{x:.0f}' y2='{y:.0f}'/>")
     anchor = 'middle'; ty = y+34 if math.sin(a) > .3 else y-24
     nodes.append(f"<g><circle cx='{x:.0f}' cy='{y:.0f}' r='17' fill='{c}'/><text x='{x:.0f}' y='{y+4:.0f}' text-anchor='middle' font-size='11' font-weight='700' fill='#fff'>{n[:2]}</text><text x='{x:.0f}' y='{ty:.0f}' text-anchor='{anchor}' font-size='12' class='nl'>{X(n)}</text></g>")
-MAP = (f"<svg class='map' viewBox='0 0 420 340' role='img' aria-label='Topics covered by Safe Online India'>"
+MAP = (f"<svg class='map' viewBox='0 0 420 340' role='img' aria-label='Topics covered by Safe Online'>"
        f"<circle cx='{cx}' cy='{cy}' r='{R}' class='ring'/><circle cx='{cx}' cy='{cy}' r='70' class='ring2'/>"
        f"<g class='spokes'>{''.join(lines)}</g>"
        f"<circle cx='{cx}' cy='{cy}' r='34' fill='#b91c1c'/><text x='{cx}' y='{cy+5}' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>Safe</text>"
@@ -53,7 +53,7 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#b91c1c' name='theme-color'/>
-<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://cybersecuritykios.blogspot.com/#website","url":"https://cybersecuritykios.blogspot.com/","name":"Safe Online India","description":"Plain-language online safety for India: scams, passwords, UPI and phone safety, checked against official sources.","inLanguage":"en-IN","potentialAction":{{"@type":"SearchAction","target":"https://cybersecuritykios.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
+<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://cybersecuritykios.blogspot.com/#website","url":"https://cybersecuritykios.blogspot.com/","name":"Safe Online","description":"Plain-language online safety for India: scams, passwords, UPI and phone safety, checked against official sources.","inLanguage":"en-IN","potentialAction":{{"@type":"SearchAction","target":"https://cybersecuritykios.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
 <title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Online safety guides for India<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[{css}]]></b:skin>
@@ -73,7 +73,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <body>
 <header class='top'><div class='wrap'>
 <b:section id='header' maxwidgets='1' showaddelement='false'>
-<b:widget id='Header1' locked='true' title='Safe Online India' type='Header' version='2' visible='true'>
+<b:widget id='Header1' locked='true' title='Safe Online' type='Header' version='2' visible='true'>
 <b:includable id='main'><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Safe<em>Online</em></span></a></b:includable>
 </b:widget>
 </b:section>
@@ -91,11 +91,11 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <b:if cond='data:view.isMultipleItems'>
 <section class='band zone'><div class='wrap'>
 <div class='head'><h2><b:if cond='data:view.isHomepage'>Latest guides<b:else/><data:view.title/></b:if></h2></div>
-<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what Safe Online India covers</a>.</p></b:if>
+<b:if cond='data:posts.size == 0'><p class='empty'>The first articles are on the way. Meanwhile, read <a expr:href='data:blog.homepageUrl + &quot;p/about.html&quot;'>what Safe Online covers</a>.</p></b:if>
 <div class='grid'>
 <b:loop values='data:posts' var='post'>
 <article class='card'>
-<a class='thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/><b:else/><span>Safe Online India</span></b:if></a>
+<a class='thumb' expr:href='data:post.url'><b:if cond='data:post.featuredImage'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/><b:else/><span>Safe Online</span></b:if></a>
 <div class='pad'>
 <b:if cond='data:post.labels'><a class='lab' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if>
 <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
@@ -111,7 +111,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <div class='wrap'>
 <b:loop values='data:posts' var='post'>
 <article class='post'>
-<p class='crumbs'><a expr:href='data:blog.homepageUrl'>Safe Online India</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
+<p class='crumbs'><a expr:href='data:blog.homepageUrl'>Safe Online</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
 <h1><data:post.title/></h1>
 <b:if cond='data:view.isPost'><p class='meta'>By <data:post.author.name/> · <time class='ago' expr:datetime='data:post.timestampValue'><data:post.date/></time></p><p class='disc'>Security advice changes as threats change. If you were cheated, call 1930 or report at cybercrime.gov.in. <a expr:href='data:blog.homepageUrl + &quot;p/how-we-check-security-advice.html&quot;'>How we check</a>.</p></b:if>
 <div class='post-body'><data:post.body/></div>
@@ -131,10 +131,10 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <div class='cols'>
 <div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
-<div><h3>Safe Online India</h3><ul>{page_links(True)}</ul></div>
+<div><h3>Safe Online</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
 </div>
-<small>&#169; 2026 Safe Online India, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change. If you were cheated, call 1930 or report at cybercrime.gov.in.</small>
+<small>&#169; 2026 Safe Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change. If you were cheated, call 1930 or report at cybercrime.gov.in.</small>
 </div></footer>
 </body>
 </html>
@@ -143,10 +143,10 @@ open('themes/cyber.xml','w').write(xml)
 
 # ---------- static preview (same CSS, sample cards) ----------
 samples = [('Scam Alerts','How to spot a fake job or loan offer'),('Account Safety','Turn on 2-step verification: a simple guide'),('Phone & UPI','UPI safety: 6 rules before you pay')]
-cards = ''.join(f"<article class='card'><a class='thumb' href='#'><span>Safe Online India</span></a><div class='pad'><a class='lab' href='#'>{X(l)}</a><h3><a href='#'>{X(t)}</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article>" for l,t in samples)
+cards = ''.join(f"<article class='card'><a class='thumb' href='#'><span>Safe Online</span></a><div class='pad'><a class='lab' href='#'>{X(l)}</a><h3><a href='#'>{X(t)}</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article>" for l,t in samples)
 pv = f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>Safe Online India theme preview</title>
-<meta name="claude:search" content="A preview of the Safe Online India blog's homepage design: a hero with a map of job types, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
+<title>Safe Online theme preview</title>
+<meta name="claude:search" content="A preview of the Safe Online blog's homepage design: a hero with a map of job types, section cards, sample article cards and a dark footer. It shows how the custom Blogger theme will look before it is uploaded.">
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'>
 <style>{css}.note{{background:#fff7e0;color:#5a4300;text-align:center;font-size:.9rem;padding:.4rem}}</style><script>
 (function(){{var K='techai-theme',d=document.documentElement;function set(m){{if(m==='dark')d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');}}
@@ -159,13 +159,13 @@ document.addEventListener('keydown',function(e){{if(e.key==='Escape'){{var h=doc
 document.addEventListener('click',function(e){{var t=e.target.closest&&e.target.closest('.foot .ContactForm h3');if(t){{var f=t.closest('.foot');if(f)f.classList.toggle('cf-open');t.parentNode.classList.toggle('open');}}}});if(/\/p\/contact/.test(location.pathname)){{document.addEventListener('DOMContentLoaded',function(){{var c=document.querySelector('.foot .ContactForm'),b=document.querySelector('.post-body');if(c&&b){{c.classList.add('cf-page');b.appendChild(c);}}else if(c){{c.classList.add('open');var f=document.querySelector('.foot');if(f)f.classList.add('cf-open');}}}});}}
 document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.closest('.mode');if(!b)return;var m=d.getAttribute('data-theme')==='dark'?'light':'dark';set(m);try{{localStorage.setItem(K,m);}}catch(x){{}}b.setAttribute('aria-label',m==='dark'?'Switch to light mode':'Switch to dark mode');}});}})();
 </script></head><body>
-<div class='note'>Preview of the Safe Online India homepage. Article cards below are samples.</div>
+<div class='note'>Preview of the Safe Online homepage. Article cards below are samples.</div>
 <header class='top'><div class='wrap'><a class='brand' href='#'>{LOGO}<span>Safe<em>Online</em></span></a><ul class='menu'>{menu(False)}</ul><form class='search' onsubmit='return false'><input aria-label='Search' placeholder='Search products and guides…' type='search'></form><button aria-expanded='false' aria-label='Open menu' class='burger' type='button'><span></span><span></span><span></span></button><button aria-label='Switch to dark mode' class='mode' type='button'><svg aria-hidden='true' class='moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg><svg aria-hidden='true' class='sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg></button></div></header>
 <section class='hero'><div class='wrap'><div>{HERO_TEXT}<div class='cta'><a class='btn' href='#'>Spot a scam</a><a class='btn ghost' href='#'>Account safety</a></div></div>{MAP}</div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Safety topics</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p></div><div><h3>Safe Online India</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Safe Online India, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change; check official sources.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p></div><div><h3>Safe Online</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Safe Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change; check official sources.</small></div></footer>
 </body></html>"""
 open('themes/cyber-preview.html','w').write(pv)
 print('ok')
