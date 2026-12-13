@@ -4,8 +4,9 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === 'wfhjob.in') {
-      url.hostname = 'www.wfhjob.in';
+    if (url.hostname === 'wfhjob.in' || url.protocol === 'http:') {
+      if (url.hostname === 'wfhjob.in') url.hostname = 'www.wfhjob.in';
+      url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
     const p = url.pathname;
