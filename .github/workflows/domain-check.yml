@@ -21,6 +21,14 @@ jobs:
             echo "  https: $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' https://$h/ || echo fail)"
             echo "  http:  $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' http://$h/ || echo fail)"
           done
+          echo "== workers.dev"
+          for k in jobs techai ecommerce education marketing cyber cloud; do
+            for path in / /archive/ /feed.xml /sitemap.xml /nope.html; do
+              echo "  wfhjob-$k$path -> $(curl -s -o /dev/null -m 20 -A 'Mozilla/5.0' -w '%{http_code}' https://wfhjob-$k.wfhjob.workers.dev$path)"
+            done
+            P=$(curl -s -m 20 -A 'Mozilla/5.0' https://wfhjob-$k.wfhjob.workers.dev/sitemap.xml | grep -o '<loc>[^<]*/20[0-9][0-9]/[^<]*</loc>' | head -1 | sed 's#<loc>https://[^/]*##;s#</loc>##')
+            [ -n "$P" ] && echo "  wfhjob-$k$P -> $(curl -s -o /dev/null -m 20 -A 'Mozilla/5.0' -w '%{http_code}' https://wfhjob-$k.wfhjob.workers.dev$P)"
+          done
           echo "== cloudflare zone + workers"
           curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=wfhjob.in" | python3 -c "import json,sys; r=json.load(sys.stdin).get('result') or []; print('  zone:', r[0]['status'] if r else 'not visible', r[0].get('name_servers') if r else '')"
           curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/domains" | python3 -c "import json,sys; [print('  ', d['hostname'], '->', d['service']) for d in (json.load(sys.stdin).get('result') or [])]"

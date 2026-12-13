@@ -198,7 +198,7 @@ def main():
             import time
             for attempt in range(6):
                 try:
-                    with urllib.request.urlopen('https://%s.%s.workers.dev/' % (name, sub), timeout=20) as rr:
+                    with urllib.request.urlopen(urllib.request.Request('https://%s.%s.workers.dev/' % (name, sub), headers={'User-Agent': 'Mozilla/5.0 wfhjob-deploy-check'}), timeout=20) as rr:
                         print('   check https://%s.%s.workers.dev/ -> %s' % (name, sub, rr.status)); break
                 except Exception as e:
                     if attempt == 5:
