@@ -1,0 +1,74 @@
+<!--{"blog":"marketing","slot":"Evening","poster":"gmail-bulk-sender-requirements-poster.jpg","title":"Gmail Bulk Sender Requirements: A Small Business Checklist","labels":["Analytics"],"keyword":"Gmail bulk sender requirements","keywords":["Gmail sender guidelines","Yahoo sender requirements","what is a bulk sender Gmail","one-click unsubscribe List-Unsubscribe-Post","DMARC p=none Gmail","email spam rate 0.3%","why are my emails going to spam"],"meta":"Gmail bulk sender requirements in plain English: who counts as a bulk sender, SPF, DKIM, DMARC, one-click unsubscribe, spam rate limits, and Yahoo's rules.","topic_why":"New global audience for Grow Online (owner, 13 Dec 2026). Email marketing is a high-value US topic, Gmail has been ramping up rejections of non-compliant mail since November 2025, and small senders on newsletter tools often don't know which rules apply to them. Answered only from Google's and Yahoo's own sender pages.","sources":["https://support.google.com/mail/answer/81126?hl=en","https://support.google.com/mail/answer/14229414?hl=en","https://senders.yahooinc.com/best-practices/","https://senders.yahooinc.com/faqs/"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gmail-bulk-sender-requirements-poster.jpg" alt="Gmail bulk sender requirements checklist: SPF, DKIM, DMARC and one-click unsubscribe for small business email" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Gmail bulk sender requirements apply once you send close to 5,000 or more messages a day to personal Gmail addresses. You then need SPF, DKIM and a DMARC record (p=none is enough), a From domain that aligns with SPF or DKIM, one-click unsubscribe on marketing mail, and a spam rate under 0.3%.</p>
+
+<p>If your newsletter open rates dropped this year, check these rules before you blame the subject lines. Google started the requirements on February 1, 2024, and its FAQ says that starting November 2025 Gmail is "ramping up its enforcement on non-compliant traffic," including temporary and permanent rejections. Yahoo has a matching set. Below is what each rule means for a small business, taken from Google's and Yahoo's own sender pages.</p>
+
+<h2>Who counts as a bulk sender in Gmail?</h2>
+<p>Google's <a href="https://support.google.com/mail/answer/14229414?hl=en" rel="noopener" target="_blank">Email sender guidelines FAQ</a> defines a bulk sender as one that sends close to 5,000 messages or more to personal Gmail accounts within 24 hours. A few details catch people out:</p>
+<ul>
+<li>Google counts all mail from the same primary domain together, subdomains included. Your receipts, your newsletter and your sales emails add up.</li>
+<li>The status is permanent. The FAQ says senders who hit the threshold "at least once are permanently considered bulk senders."</li>
+<li>Personal accounts means addresses ending in @gmail.com or @googlemail.com. Mail to Google Workspace business addresses is not covered by these guidelines.</li>
+</ul>
+<p>A shop with 3,000 Gmail subscribers crosses the line if it sends a holiday campaign and a resend on the same day. So it makes sense to set up the bulk rules even if you think you are small.</p>
+
+<h2>Rules every sender must follow, big or small</h2>
+<p>Google's <a href="https://support.google.com/mail/answer/81126?hl=en" rel="noopener" target="_blank">Email sender guidelines</a> list these for anyone sending to personal Gmail accounts:</p>
+<ol>
+<li>Set up SPF or DKIM for your sending domain. For DKIM, Google requires a key of 1024 bits or longer and recommends 2048.</li>
+<li>Sending IPs need valid forward and reverse DNS (a PTR record).</li>
+<li>Use a TLS connection to send.</li>
+<li>Keep the spam rate shown in Google Postmaster Tools below 0.3%. The FAQ says to aim for under 0.1% and never reach 0.3% or higher.</li>
+<li>Format messages to the RFC 5322 standard.</li>
+<li>Do not put a gmail.com address in your From header for mail you send through another service. Gmail uses a DMARC quarantine policy for gmail.com, so that mail can land in spam.</li>
+</ol>
+<p>If you send through a newsletter platform, it runs the sending servers, so the part left to you is usually the records on your own domain. Google says that if you use a third-party provider, check that your SPF record includes it.</p>
+
+<h2>Gmail bulk sender requirements, one by one</h2>
+<table>
+<tr><th>Requirement</th><th>What Google asks for</th><th>Where you set it</th></tr>
+<tr><td>SPF and DKIM</td><td>Both, not one or the other</td><td>DNS records at your domain host, values from your email platform</td></tr>
+<tr><td>DMARC</td><td>A DMARC record; the policy can be p=none</td><td>One TXT record at _dmarc.yourdomain.com</td></tr>
+<tr><td>Alignment</td><td>From domain matches the SPF domain or the DKIM domain</td><td>Authenticate your own domain in the platform, don't send "via" theirs</td></tr>
+<tr><td>One-click unsubscribe</td><td>List-Unsubscribe-Post and List-Unsubscribe headers (RFC 8058) on marketing and subscribed mail</td><td>Usually a setting in your email platform</td></tr>
+<tr><td>Visible unsubscribe link</td><td>A clear link in the message body</td><td>Your email template footer</td></tr>
+<tr><td>Spam rate</td><td>Under 0.3%, ideally under 0.1%</td><td>Postmaster Tools dashboard</td></tr>
+</table>
+<p>On unsubscribe, the FAQ says a mailto link or a preference page does not meet the one-click rule. The header must hold an HTTPS URL. Google recommends honoring requests within 48 hours.</p>
+<p>A missing DMARC record shows up as error 4.7.31, a temporary rejection. Missing SPF or DKIM can bring temporary (4.7.27, 4.7.30) or permanent (5.7.27, 5.7.30) failure codes. Your platform's bounce report usually shows these numbers, which tells you exactly which record to fix.</p>
+
+<h2>What happens if your spam rate goes over 0.3%?</h2>
+<p>From June 2024, bulk senders with a user-reported spam rate above 0.3% lose eligibility for Gmail's delivery mitigation, which is the help you would ask for when mail is blocked. The FAQ says eligibility comes back once the rate stays below 0.3% for 7 days in a row. Postmaster Tools updates the spam rate daily and has a compliance status dashboard, so it is worth checking each week. You verify your domain there once.</p>
+<p>The most common cause of a high spam rate is mailing people who never asked to hear from you, such as an old customer list or bought contacts. Clean those out before any big send.</p>
+
+<h2>Yahoo and AOL sender requirements</h2>
+<p>Yahoo's <a href="https://senders.yahooinc.com/best-practices/" rel="noopener" target="_blank">Sender Best Practices</a> page took effect from February 2024 and covers AOL mailboxes too. For all senders it asks for SPF or DKIM, a spam rate below 0.3%, valid forward and reverse DNS, and compliance with RFC 5321 and 5322. Bulk senders also need SPF and DKIM together, a DMARC policy of at least p=none that passes, one-click unsubscribe, a visible unsubscribe link, and unsubscribes honored within 2 days.</p>
+<p>Yahoo's <a href="https://senders.yahooinc.com/faqs/" rel="noopener" target="_blank">FAQ</a> does not give a number for "bulk." It says only that a bulk sender sends "a significant volume of mail." If you meet Gmail's rules, you meet most of Yahoo's as well, so one setup covers both.</p>
+
+<h2>A 30-minute checklist for small senders</h2>
+<ol>
+<li>In your email platform, open the domain authentication page and add the SPF and DKIM records it gives you at your domain host.</li>
+<li>Add a DMARC TXT record. Start with p=none and an address to receive reports.</li>
+<li>Send a test to a Gmail address, open "Show original" and check that SPF, DKIM and DMARC say PASS.</li>
+<li>Turn on one-click unsubscribe in the platform and keep the footer link.</li>
+<li>Verify your domain in Postmaster Tools and watch the spam rate.</li>
+</ol>
+<p>DNS changes can take a while to show up everywhere. Our sister blog explains why in its <a href="https://cloud-hosting-ai.blogspot.com/search/label/Domains%20%26%20DNS" rel="noopener">domains and DNS guides</a>. For search traffic rather than email, see our <a href="https://digitalmarketing-techai.blogspot.com/search/label/SEO">SEO guides</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Do Gmail's rules apply if I send fewer than 5,000 emails a day?</b><br/>Yes, the rules for all senders do: SPF or DKIM, valid DNS, TLS, proper formatting and a spam rate under 0.3%. The extra bulk rules (DMARC, alignment, one-click unsubscribe) start at about 5,000 a day to personal Gmail accounts.</p>
+<p><b>Is DMARC p=none enough for Gmail?</b><br/>Yes. Google's guidelines say the DMARC enforcement policy can be set to none. You still need a valid record, and your From domain must align with SPF or DKIM.</p>
+<p><b>Does a link in the footer count as one-click unsubscribe?</b><br/>No. Marketing and subscribed mail needs the List-Unsubscribe-Post and List-Unsubscribe headers with an HTTPS link. Google also asks for a visible link in the message body, so keep both.</p>
+<p><b>Why are my emails going to spam after these changes?</b><br/>Check your platform's bounce codes and Gmail's "Show original" view first. A failed SPF, DKIM or DMARC check, a From domain that doesn't align, or a spam rate above 0.3% are the usual causes named in Google's FAQ.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://support.google.com/mail/answer/81126?hl=en" rel="noopener" target="_blank">Email sender guidelines, Gmail Help</a></li>
+<li><a href="https://support.google.com/mail/answer/14229414?hl=en" rel="noopener" target="_blank">Email sender guidelines FAQ, Gmail Help</a></li>
+<li><a href="https://senders.yahooinc.com/best-practices/" rel="noopener" target="_blank">Sender Best Practices, Yahoo Sender Hub</a></li>
+<li><a href="https://senders.yahooinc.com/faqs/" rel="noopener" target="_blank">FAQs, Yahoo Sender Hub</a></li>
+</ul>
+<p><small>Facts checked on 13 December 2026 on the Google and Yahoo pages above. Both companies say these rules can change, so check the pages before a big campaign. Disclosure: this guide was prepared with the help of an AI model and checked against these sources. No affiliate links.</small></p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do Gmail's rules apply if I send fewer than 5,000 emails a day?","acceptedAnswer":{"@type":"Answer","text":"Yes, the rules for all senders do: SPF or DKIM, valid DNS, TLS, proper formatting and a spam rate under 0.3%. The extra bulk rules (DMARC, alignment, one-click unsubscribe) start at about 5,000 a day to personal Gmail accounts."}},{"@type":"Question","name":"Is DMARC p=none enough for Gmail?","acceptedAnswer":{"@type":"Answer","text":"Yes. Google's guidelines say the DMARC enforcement policy can be set to none. You still need a valid record, and your From domain must align with SPF or DKIM."}},{"@type":"Question","name":"Does a link in the footer count as one-click unsubscribe?","acceptedAnswer":{"@type":"Answer","text":"No. Marketing and subscribed mail needs the List-Unsubscribe-Post and List-Unsubscribe headers with an HTTPS link. Google also asks for a visible link in the message body, so keep both."}},{"@type":"Question","name":"Why are my emails going to spam after these changes?","acceptedAnswer":{"@type":"Answer","text":"Check your platform's bounce codes and Gmail's \"Show original\" view first. A failed SPF, DKIM or DMARC check, a From domain that doesn't align, or a spam rate above 0.3% are the usual causes named in Google's FAQ."}}]}</script>
