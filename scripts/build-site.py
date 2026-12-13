@@ -162,10 +162,16 @@ def page_html(key, parts, title, desc, path, main, kind='website', img='', extra
          ("<meta property='og:image' content='%s'><meta name='twitter:card' content='summary_large_image'>" % esc(og_img)) if og_img else "<meta name='twitter:card' content='summary'>",
          "<link rel='alternate' type='application/rss+xml' title='%s' href='/feed.xml'>" % esc(b['name']),
          "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='%s' rel='stylesheet'>" % esc(parts['fonts']) if parts['fonts'] else '',
+         GOOGLE_TAG,
          '<style>' + parts['style'] + '.thumb img{display:block;width:100%;height:100%;object-fit:cover}.archive li{margin:.35rem 0}.archive time{color:var(--mut);font-size:.85rem;margin-left:.4rem}</style>',
          ("<meta name='google-adsense-account' content='ca-%s'><script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-%s' crossorigin='anonymous'></script>" % (b['adsense_pub'], b['adsense_pub'])) if b.get('adsense_pub') else '',
          extra_head, '</head><body>', parts['header'], main, parts['footer'], parts['script'], '</body></html>']
     return '\n'.join(x for x in h if x)
+
+
+# Google tag (Analytics) container for the wfhjob.in domain, exactly as issued by Google.
+GOOGLE_TAG = ("<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-558XFH5Q\"></script>"
+              "<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());</script>")
 
 
 def short(t, n):
