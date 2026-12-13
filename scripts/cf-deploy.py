@@ -69,6 +69,7 @@ def clear_dns(zone_id, host):
 
 
 def main():
+    global ACCOUNT
     ap = argparse.ArgumentParser()
     ap.add_argument('--dir', default='site')
     ap.add_argument('--only')
@@ -84,6 +85,16 @@ def main():
     zone = (z.get('result') or [None])[0]
     zone_ok = bool(zone and zone.get('status') == 'active')
     print('Zone %s: %s' % (ZONE_NAME, zone.get('status') if zone else 'NOT FOUND (token needs Zone read)'))
+    zacc = ((zone or {}).get('account') or {}).get('id', '')
+    if zone and zacc and zacc != ACCOUNT:
+        print('NOTE: CLOUDFLARE_ACCOUNT_ID secret does not match the account that owns %s%s; using the zone\'s account id instead.'
+              % (ZONE_NAME, ' (looks like the Zone ID was pasted)' if ACCOUNT == zone.get('id') else ''))
+        ACCOUNT = zacc
+    os.environ['CLOUDFLARE_ACCOUNT_ID'] = ACCOUNT
+    v = cf('GET', '/user/tokens/verify')
+    print('Token: %s' % ((v.get('result') or {}).get('status') or v.get('errors')))
+    t = cf('GET', '/accounts/%s/workers/scripts' % ACCOUNT)
+    print('Workers access on account: %s' % ('ok' if t.get('success') else t.get('errors')))
     sub = (cf('GET', '/accounts/%s/workers/subdomain' % ACCOUNT).get('result') or {}).get('subdomain', '')
 
     failed = 0
@@ -113,7 +124,7 @@ def main():
         with tempfile.NamedTemporaryFile('w', suffix='.toml', delete=False) as t:
             t.write(toml)
         r = subprocess.run(['npx', '--yes', 'wrangler@4', 'deploy', '--config', t.name],
-                           capture_output=True, text=True, env=dict(os.environ, CI='1'))
+                           capture_output=True, text=True, env=dict(os.environ, CI='1', CLOUDFLARE_ACCOUNT_ID=ACCOUNT))
         out = (r.stdout + r.stderr).strip().splitlines()
         if r.returncode != 0:
             failed += 1
