@@ -21,6 +21,19 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BLOGS = {b['key']: b for b in NET['blogs']}
 
 
+HIRING_CSS = (".hire{padding:1.6rem 0;background:color-mix(in srgb,var(--co) 9%,transparent);border-top:1px solid color-mix(in srgb,var(--co) 25%,transparent);border-bottom:1px solid color-mix(in srgb,var(--co) 25%,transparent)}"
+              ".hire .row{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}.hire h2{margin:0 0 .3rem}.hire p{margin:0;max-width:44rem}"
+              ".hire .acts{display:flex;flex-wrap:wrap;gap:.7rem}.hire .grid{margin-top:1.2rem}"
+              ".cta-box{margin:2rem 0;padding:1.2rem 1.3rem;border:1px solid color-mix(in srgb,var(--co) 40%,transparent);border-radius:.8rem;background:color-mix(in srgb,var(--co) 8%,transparent)}"
+              ".cta-box h2{margin-top:0}.cta-box small{display:block;margin-top:.8rem;opacity:.85}.note{padding:.8rem 1rem;border-left:4px solid var(--co);background:color-mix(in srgb,var(--co) 8%,transparent)}")
+KARMYUG_APPLY = 'https://work.karmyug.in/'
+HIRING_LABEL = 'Karmyug AI Hiring'
+
+
+def karmyug_link(where):
+    return KARMYUG_APPLY + '?utm_source=wfhjob&amp;utm_medium=jobs-site&amp;utm_campaign=karmyug-hiring&amp;utm_content=' + where
+
+
 def site_url(b):
     return 'https://' + b['domain'] + '/' if b.get('domain') else b['url']
 
@@ -90,6 +103,7 @@ def collect(key):
         img = re.search(r'<img[^>]*src="([^"]+)"', body)
         for ob in BLOGS.values():
             body = body.replace(ob['url'].rstrip('/'), site_url(ob).rstrip('/'))
+        body = body.replace('KARMYUG_APPLY_URL', karmyug_link('post'))
         posts.append(dict(title=head['title'], body=body, path=ppath, pub=pub, labels=head.get('labels') or [],
                           desc=desc[:200], img=img.group(1) if img and 'POSTER_URL' not in img.group(1) else '', keywords=head.get('keywords') or []))
     posts.sort(key=lambda p: p['pub'], reverse=True)
@@ -101,6 +115,7 @@ def collect(key):
         head, body = read_doc(os.path.join(pdir, f))
         for ob in BLOGS.values():
             body = body.replace(ob['url'].rstrip('/'), site_url(ob).rstrip('/'))
+        body = body.replace('KARMYUG_APPLY_URL', karmyug_link('page'))
         pages.append(dict(title=head.get('title') or f, body=body, path='/p/' + f[len(key) + 1:]))
     return posts, pages
 
@@ -198,6 +213,11 @@ def build(key, out):
     parts['header'] = re.sub(r"<form class='search'[^>]*>.*?</form>", "<form class='search' action='https://www.google.com/search' method='get'><input type='hidden' name='sitesearch' value='%s'><input aria-label='Search' name='q' placeholder='Search…' type='search'></form>" % b.get('domain', ''), parts['header'], flags=re.S)
     parts['header'] = re.sub(r"(<a class='brand' href=)'[^']*'", r"\1'/'", parts['header'])
     parts['footer'] = re.sub(r"(<a class='brand' href=)'[^']*'", r"\1'/'", parts['footer'])
+    hire_posts = []
+    if key == 'jobs':
+        hire_posts = [p for p in posts if HIRING_LABEL in p['labels']]
+        parts['style'] = parts['style'] + HIRING_CSS
+        parts['header'] = parts['header'].replace("</ul><form", "<li><a href='/p/work-with-karmyug-ai.html'>Work with Karmyug AI</a></li></ul><form", 1)
     d = os.path.join(out, key)
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
@@ -213,7 +233,14 @@ def build(key, out):
     grid = ''.join(card(p, b) for p in posts[:12]) or "<p>New articles are on the way.</p>"
     more = "<p style='text-align:center;margin:1.4rem 0 0'><a class='btn' href='/archive/'>All articles</a></p>" if len(posts) > 12 else ''
     home_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": b['name'], "url": site_url(b), "description": b['topic']}
-    main = parts['hero'] + parts['secs'] + "<section class='band zone' id='latest'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>%s</div>%s</div></section>" % (grid, more) + parts['tail']
+    hire_band = ''
+    if key == 'jobs':
+        hcards = ''.join(card(p, b) for p in hire_posts[:3])
+        more_h = " <a class='btn ghost' href='%s'>All hiring posts</a>" % label_path(HIRING_LABEL) if hire_posts else ''
+        hire_band = ("<section class='hire' id='karmyug-hiring'><div class='wrap'><div class='row'><div><h2>Hiring now at Karmyug AI</h2><p>Flexible, project-based voice and data work in Indian languages. Apply on the company's own platform. No fee, ever, and no income promises. Karmyug AI is owned by the publisher of this site.</p></div>"
+                     "<div class='acts'><a class='btn' href='%s' rel='noopener'>Apply on Karmyug AI</a><a class='btn ghost' href='/p/work-with-karmyug-ai.html'>How to apply</a>%s</div></div>%s</div></section>"
+                     % (karmyug_link('home'), more_h, ("<div class='grid'>%s</div>" % hcards) if hcards else ''))
+    main = parts['hero'] + hire_band + parts['secs'] + "<section class='band zone' id='latest'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>%s</div>%s</div></section>" % (grid, more) + parts['tail']
     write('/', page_html(key, parts, b['name'] + ' | ' + b['topic'][:60], b['topic'], '/', main, extra_head='<script type="application/ld+json">%s</script>' % json.dumps(home_ld, ensure_ascii=False)))
     # posts
     for i, p in enumerate(posts):
@@ -224,8 +251,13 @@ def build(key, out):
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['desc'], "datePublished": p['pub'].isoformat(),
               "mainEntityOfPage": site_url(b).rstrip('/') + p['path'], "author": {"@type": "Organization", "name": b['name']},
               "publisher": {"@type": "Organization", "name": b['name']}, **({"image": p['img']} if p['img'] else {}), **({"keywords": ', '.join(p['keywords'])} if p['keywords'] else {})}
-        main = ("<main class='wrap'><article class='post'>%s<h1>%s</h1><p class='meta'>By %s · <time class='ago' datetime='%s'>%s</time></p><div class='post-body'>%s</div>%s</article></main>"
-                % (crumbs, esc(p['title']), esc(b['name']), p['pub'].isoformat(), p['pub'].strftime('%d %B %Y'), p['body'], related))
+        cta = ''
+        if key == 'jobs' and HIRING_LABEL in p['labels']:
+            cta = ("<aside class='cta-box'><h2>Apply on Karmyug AI</h2><p>Applications go through the company's own platform. It never charges a fee.</p>"
+                   "<p><a class='btn' href='%s' rel='noopener'>Apply at work.karmyug.in</a></p>"
+                   "<small>Disclosure: Karmyug AI is owned by the publisher of this site. <a href='/p/work-with-karmyug-ai.html'>How to apply and stay safe</a>.</small></aside>" % karmyug_link('post-cta'))
+        main = ("<main class='wrap'><article class='post'>%s<h1>%s</h1><p class='meta'>By %s · <time class='ago' datetime='%s'>%s</time></p><div class='post-body'>%s</div>%s%s</article></main>"
+                % (crumbs, esc(p['title']), esc(b['name']), p['pub'].isoformat(), p['pub'].strftime('%d %B %Y'), p['body'], cta, related))
         write(p['path'], page_html(key, parts, p['title'] + ' | ' + b['name'], p['desc'], p['path'], main, 'article', p['img'],
                                    '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)))
     # pages
