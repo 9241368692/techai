@@ -4,6 +4,8 @@ Goal: each article should rank for one clear search query on Google/Bing (SEO), 
 
 Deeper reading when needed: `docs/skills/ai-seo/SKILL.md` (AEO/GEO), `docs/skills/seo-audit/SKILL.md` (on-page), `docs/skills/schema/SKILL.md` (structured data).
 
+> Two tracks (India vs Global): see docs/seo-split-and-blogger-plan.md. The `"audience"` field in blogger/network.json decides which one applies.
+
 ## 1. Keyword research (before writing)
 1. Read today's file in `docs/keyword-plan/` (written each night by the SEO agent) and prefer a topic listed there for your blog, if it is still unused.
 2. Otherwise: web-search the topic like the blog's reader would. Check `"audience"` in `blogger/network.json`: "india" blogs search like an Indian reader (English plus Hinglish words such as "kaise", "free", "online", "apply", "fees", "2026"); "global" blogs search like a US reader (US English only, no Hinglish, topics with high advertiser value for the US, UK, Canada and Australia). Note: the exact phrases in the top results' titles, "People also ask" style questions, related searches.
