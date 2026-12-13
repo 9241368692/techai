@@ -10,7 +10,8 @@
       "color": "#0b3d91",
       "short": "AI Models",
       "domain": "tech.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "global"
     },
     {
       "key": "cyber",
@@ -21,7 +22,8 @@
       "color": "#8a1c1c",
       "short": "Security",
       "domain": "safe.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "global"
     },
     {
       "key": "cloud",
@@ -32,7 +34,8 @@
       "color": "#00668a",
       "short": "Cloud",
       "domain": "host.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "global"
     },
     {
       "key": "marketing",
@@ -43,7 +46,8 @@
       "color": "#7a2e8e",
       "short": "Marketing",
       "domain": "grow.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "global"
     },
     {
       "key": "ecommerce",
@@ -54,7 +58,8 @@
       "color": "#9a4d00",
       "short": "E-commerce",
       "domain": "shop.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "india"
     },
     {
       "key": "education",
@@ -65,7 +70,8 @@
       "color": "#1f6b3a",
       "short": "Skills",
       "domain": "learn.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "india"
     },
     {
       "key": "jobs",
@@ -76,7 +82,8 @@
       "color": "#0b6e6e",
       "short": "Jobs",
       "domain": "www.wfhjob.in",
-      "adsense_pub": "pub-3778370382137286"
+      "adsense_pub": "pub-3778370382137286",
+      "audience": "india"
     }
   ],
   "active": [

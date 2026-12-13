@@ -6,7 +6,7 @@ Deeper reading when needed: `docs/skills/ai-seo/SKILL.md` (AEO/GEO), `docs/skill
 
 ## 1. Keyword research (before writing)
 1. Read today's file in `docs/keyword-plan/` (written each night by the SEO agent) and prefer a topic listed there for your blog, if it is still unused.
-2. Otherwise: web-search the topic like an Indian reader would (English, plus Hinglish words such as "kaise", "free", "online", "apply", "fees", "2026"). Note: the exact phrases in the top results' titles, "People also ask" style questions, related searches.
+2. Otherwise: web-search the topic like the blog's reader would. Check `"audience"` in `blogger/network.json`: "india" blogs search like an Indian reader (English plus Hinglish words such as "kaise", "free", "online", "apply", "fees", "2026"); "global" blogs search like a US reader (US English only, no Hinglish, topics with high advertiser value for the US, UK, Canada and Australia). Note: the exact phrases in the top results' titles, "People also ask" style questions, related searches.
 3. Pick ONE primary keyword: a specific long-tail phrase with clear intent that big sites answer badly or too generally (example: "ncs portal registration free" beats "government jobs"). Pick 3-8 secondary keywords / question variants.
 4. Check what already ranks: open the top 3 results, list what they miss (Indian context, official steps, fees, dates, scam warnings). Your article must cover those gaps.
 5. Check our own blog (posts/ and posts/archive/) so you do not target a keyword we already target (no cannibalisation).

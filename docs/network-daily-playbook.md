@@ -26,9 +26,20 @@ Google restricted Blogger API post access on 9 Dec 2026 and an appeal is pending
 2. ₹0 spend: no paid tools, purchases or sign-ups. Never print, commit or ask for secrets. Never edit workflows or secrets. Never delete posts.
 3. No filler and no fake news. If nothing new and solid, write a useful evergreen guide for the blog's topic that is not yet covered.
 4. No repeated topics: list `posts/*.html` and `posts/drafts/*.html` (header `"blog"` = your key) first.
-5. Plain words for a non-technical Indian reader, short sentences, no hype. Say limits and downsides. No personal medical, legal or investment advice.
+5. Plain words for a non-technical reader (Indian for audience "india", US/UK/CA/AU for audience "global"), short sentences, no hype. Say limits and downsides. No personal medical, legal or investment advice.
 6. Copyright: own words; at most one quote under 15 words per source.
 7. No affiliate links anywhere until the owner says a programme is approved (none is approved yet). No invented reviews, testimonials, ratings or "we tested" claims.
+
+## AUDIENCE RULE (owner decision 13 Dec 2026, overrides any "Indian reader" wording in this file and in the scheduled prompts)
+Goal: more earning from fewer views, so the blogs whose topics pay well target high-RPM countries. Check `"audience"` for your blog in `blogger/network.json`.
+* **audience = "india"** (jobs WFH Jobs, ecommerce Shop Smart India, education Skill Up India): keep writing for Indian readers exactly as before. WFH Jobs already gets good traffic from India, do not change it.
+* **audience = "global"** (techai TechAI, marketing Grow Online India, cyber Safe Online India, cloud Host Smart India): write for English-speaking readers in the US first, then UK, Canada and Australia.
+  1. Keyword research: search like a US reader (US English words and spelling, Google US results). Prefer high-value evergreen topics in your niche that these countries search for (hosting, VPS, domains, backups, password managers, VPN, identity theft, phishing, account security, SEO, email marketing, analytics, AI tools). Still one primary keyword per article.
+  2. Sources: the official page of the maker or authority. For safety: FTC (reportfraud.ftc.gov), CISA, NIST, FBI IC3 (ic3.gov), UK NCSC and Action Fraud (actionfraud.police.uk), Canadian Anti-Fraud Centre, Australia Scamwatch (scamwatch.gov.au). Open each link in THIS run before using it. India-only sources (RBI, UPI, 1930, cybercrime.gov.in) only if the article is truly about India.
+  3. Prices and money: show the currency exactly as the official page shows it (usually USD). Do not convert and do not use rupee examples.
+  4. Language: plain US English, short sentences, no Indian-only references or Hinglish. The blog name and brand stay unchanged.
+  5. Safety blog ending: replace the India helpline line with "where to report fraud" for the US, UK, Canada and Australia (official links as above).
+  6. Never promise income, never invent reviews, no affiliate links (unchanged). Do not edit articles that are already published.
 
 ## Per-blog rules
 * **jobs (Work From Home Jobs)** — topic: genuine work-from-home jobs and avoiding job scams. Only list a job with the employer's own official careers page link, opened this run; never a job that asks for any fee. Scam-alert posts cite official sources (cybercrime.gov.in, 1930, government/PIB advisories). Never promise income. Labels: Verified Jobs, Scam Alerts, Freelancing, Part-Time & Students, Homemakers, Skills & Courses.
