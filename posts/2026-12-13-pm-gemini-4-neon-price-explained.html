@@ -1,0 +1,74 @@
+<!--{"blog":"techai","title":"Gemini 4 Neon Price and Access Explained (December 2026)","labels":["New Releases","Google Gemini"],"slot":"Evening","poster":"gemini-4-neon-price-poster.jpg","keyword":"Gemini 4 Neon price","keywords":["Gemini 4 Neon kya hai","Gemini 4 Neon free hai kya","Gemini 4 Neon API price per million tokens","Gemini 4 Neon context window","Gemini 4 Neon vs Carbon","gemini-4-neon model ID","Gemini 4 Neon in Gemini app"],"meta":"Gemini 4 Neon price explained: $3 input and $15 output per million tokens, cached input $0.15, 1M context, who gets it in the Gemini app and the API.","topic_why":"Keyword plan pick for 13 Dec: Indian developers and students are searching what Gemini 4 Neon costs and whether it is free; the planned ChatGPT Go topic could not be verified on OpenAI's help pages in this run.","sources":["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/","https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gemini-4-neon-price-poster.jpg" alt="Gemini 4 Neon price explained: Google model at $3 input and $15 output per million tokens" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The Gemini 4 Neon price for developers is $3 per million input tokens and $15 per million output tokens, with cached input at $0.15 per million. Google launched it on 18 November 2026. In the Gemini app it is for Google AI Pro and Ultra subscribers, and Google does not list it for free users.</p>
+
+<h2>Gemini 4 Neon quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Google</td></tr>
+<tr><th>Announced</th><td>18 November 2026, on Google's official blog (page last updated 23 November 2026)</td></tr>
+<tr><th>Model ID</th><td><code>gemini-4-neon</code></td></tr>
+<tr><th>API price</th><td>$3 per million input tokens, $0.15 per million cached input tokens, $15 per million output tokens. Google shows "$" and we did not convert it</td></tr>
+<tr><th>Context window</th><td>1 million tokens. Google Cloud's guide gives the exact limit as 1,048,576 tokens for input and output together</td></tr>
+<tr><th>Gemini app</th><td>Google AI Pro and Ultra subscribers, from the model drop-down</td></tr>
+<tr><th>Developers</th><td>Gemini API paid tier in Google AI Studio, Gemini for business, Google Antigravity (Pro and Ultra), Android Studio</td></tr>
+</table>
+
+<h2>What is Gemini 4 Neon?</h2>
+<p>Gemini 4 Neon is a new model in Google's Gemini 4 family. Google's launch post describes it as a model for "fast end-to-end task completion" in software work, office-style knowledge work and science. The post also says Neon is good at following instructions that have many steps.</p>
+<p>Google makes some big claims for it. It says Neon is first overall on the Artificial Analysis Coding Agent Index with a score of 58.6, and that it scores 70.5% on Terminal-Bench Science. These numbers come from Google's own post. We did not check the leaderboards ourselves, so read them as the maker's claims.</p>
+<p>If you are new to Gemini, start with our <a href="https://techailatest.blogspot.com/2026/12/google-gemini-explained-december-2026.html">Google Gemini explained guide</a>. It covers the app, the plans and the free options in general.</p>
+
+<h2>Gemini 4 Neon price per million tokens</h2>
+<p>Developers pay per token through the Gemini API. A token is a small piece of text, roughly part of a word. Google's launch post lists these rates:</p>
+<table>
+<tr><th>What you pay for</th><th>Price per 1 million tokens</th></tr>
+<tr><td>Input (your prompt, files, chat history)</td><td>$3</td></tr>
+<tr><td>Cached input (text you send again and again, stored by Google)</td><td>$0.15, which Google calls a 95% discount</td></tr>
+<tr><td>Output (the model's answer)</td><td>$15</td></tr>
+</table>
+<p>Here is a small example, using our own arithmetic. Say your app sends 1 lakh input tokens and gets 10,000 output tokens back. Input costs 0.1 x $3 = $0.30 and output costs 0.01 x $15 = $0.15. The total is $0.45. Output is five times the price of input, so long answers cost the most.</p>
+<p>Google also says Neon costs 32% less per task than Gemini 4 Carbon at high thinking. That is Google's own test. Your bill depends on your prompts and how long the answers are.</p>
+<p>What we could not confirm: Google's full Gemini API pricing page did not open in our check today, so this guide does not cover batch prices, any long-prompt price tier or the rates of other Gemini 4 models. Check the <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Gemini API pricing page</a> before you build a budget.</p>
+
+<h2>Is Gemini 4 Neon free?</h2>
+<p>For most people, no. Google's post names Google AI Pro and Ultra subscribers for the Gemini app and for Antigravity. It does not mention free users or the Google AI Plus plan.</p>
+<p>For developers, the post says to build with the Gemini API "paid tier" in Google AI Studio. It also says Pro and Ultra subscribers can try Neon in AI Studio. So a student on a free Google account should not expect Neon for free today. If Google adds it to a free tier later, the official pricing page will show it.</p>
+
+<h2>Limits and downsides</h2>
+<ul>
+<li><b>Paid only:</b> you need a Pro or Ultra subscription, or a paid API account.</li>
+<li><b>Dollar billing:</b> API prices are in dollars, and an Indian card may add foreign currency charges.</li>
+<li><b>Output cap per reply:</b> Google Cloud's guide says one normal reply segment stops at 65,536 tokens. Longer outputs need extra continuation steps.</li>
+<li><b>Shared limit:</b> the 1,048,576 token limit covers your input and the model's output together, so a huge prompt leaves less room for the answer.</li>
+<li><b>Benchmarks are Google's:</b> test it on your own tasks before you switch a working app to it.</li>
+</ul>
+
+<h2>Who should use Gemini 4 Neon?</h2>
+<table>
+<tr><th>You are...</th><th>Our suggestion</th></tr>
+<tr><td>A developer building coding or agent tools</td><td>Try it on a small set of your real tasks and compare the bill with the model you use now</td></tr>
+<tr><td>A Google AI Pro or Ultra subscriber</td><td>Pick Neon from the model drop-down in the Gemini app for long, multi-step work</td></tr>
+<tr><td>A student on a free account</td><td>Stay with the free Gemini models for now; Neon is not listed for free users</td></tr>
+</table>
+
+<h2>How to try Gemini 4 Neon</h2>
+<ol>
+<li>In the Gemini app, sign in with a Google AI Pro or Ultra account and choose Gemini 4 Neon from the model drop-down.</li>
+<li>For the API, open Google AI Studio with a paid-tier project and select the model <code>gemini-4-neon</code>.</li>
+<li>Turn on caching for long instructions you send every time, since cached input costs $0.15 per million tokens instead of $3.</li>
+<li>Set a spending alert in your Google account before you run big jobs. Our sister blog <a href="https://cloud-hosting-ai.blogspot.com/">Host Smart India</a> has guides on avoiding surprise cloud bills.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<p><b>What is the Gemini 4 Neon price?</b><br/>Google's launch post lists $3 per million input tokens and $15 per million output tokens. Cached input costs $0.15 per million tokens.</p>
+<p><b>Is Gemini 4 Neon free in the Gemini app?</b><br/>Google lists it for Google AI Pro and Ultra subscribers. The launch post does not mention free users or Google AI Plus.</p>
+<p><b>What is the Gemini 4 Neon context window?</b><br/>Google says 1 million tokens. Google Cloud's guide gives 1,048,576 tokens, shared between input and output.</p>
+<p><b>When did Google launch Gemini 4 Neon?</b><br/>Google announced it on 18 November 2026 on its official blog, and the rollout started that day.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" rel="noopener" target="_blank">Google blog: Introducing Gemini 4 Neon (18 November 2026)</a></li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon" rel="noopener" target="_blank">Google Cloud documentation: Developer's guide to Gemini 4 Neon</a></li>
+</ul>
+<p><i>Facts checked on 13 December 2026 on Google's own pages (launch blog post and Google Cloud developer guide). Google's Gemini API pricing page could not be opened in this check, so batch and long-prompt rates are not covered. Prices are shown as "$" by Google and we did not convert them. Prices and access can change, so check the official pages before you pay.</i></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Gemini 4 Neon price?","acceptedAnswer":{"@type":"Answer","text":"Google's launch post lists $3 per million input tokens and $15 per million output tokens. Cached input costs $0.15 per million tokens."}},{"@type":"Question","name":"Is Gemini 4 Neon free in the Gemini app?","acceptedAnswer":{"@type":"Answer","text":"Google lists it for Google AI Pro and Ultra subscribers. The launch post does not mention free users or Google AI Plus."}},{"@type":"Question","name":"What is the Gemini 4 Neon context window?","acceptedAnswer":{"@type":"Answer","text":"Google says 1 million tokens. Google Cloud's guide gives 1,048,576 tokens, shared between input and output."}},{"@type":"Question","name":"When did Google launch Gemini 4 Neon?","acceptedAnswer":{"@type":"Answer","text":"Google announced it on 18 November 2026 on its official blog, and the rollout started that day."}}]}</script>
