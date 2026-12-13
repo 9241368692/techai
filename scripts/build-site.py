@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the static websites (one per blog) for Netlify from the repo.
+"""Build the static websites (one per blog) for Cloudflare Workers (static assets) from the repo.
 
 Usage: python3 scripts/build-site.py [--out site] [--only <key>]
-Output: site/<key>/ (publish directory of that blog's Netlify site).
+Output: site/<key>/ (publish directory of that blog's Cloudflare worker (scripts/cf-deploy.py)).
 
 Sources: posts/*.html (published articles), posts/pages/<key>-*.html (trust pages),
 themes/<prefix>.css and themes/<prefix>-preview.html (design), blogger/network.json
