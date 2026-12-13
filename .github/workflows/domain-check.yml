@@ -21,6 +21,10 @@ jobs:
             echo "  https: $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' https://$h/ || echo fail)"
             echo "  http:  $(curl -s -o /dev/null -m 15 -w '%{http_code} %{redirect_url}' http://$h/ || echo fail)"
           done
+          echo "== analytics tag"
+          for h in www tech shop learn grow safe host; do
+            echo "  $h: ga4=$(curl -s -m 20 -A 'Mozilla/5.0' https://$h.wfhjob.in/ | grep -c 'G-XD6TLW669Q')"
+          done
           echo "== workers.dev"
           for k in jobs techai ecommerce education marketing cyber cloud; do
             for path in / /archive/ /feed.xml /sitemap.xml /nope.html; do
