@@ -1,0 +1,22 @@
+name: Live link check (read-only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check every sitemap URL + old label links on all 7 sites
+        run: |
+          bad=0
+          for h in www tech shop learn grow safe host; do
+            urls=$(curl -s -m 20 -A 'Mozilla/5.0' https://$h.wfhjob.in/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's#<loc>##;s#</loc>##')
+            n=0; for u in $urls; do n=$((n+1)); c=$(curl -s -o /dev/null -m 20 -A 'Mozilla/5.0' -w '%{http_code}' "$u"); [ "$c" != 200 ] && { echo "BAD $c $u"; bad=$((bad+1)); }; done
+            echo "$h: $n sitemap URLs checked"
+          done
+          for u in "https://www.wfhjob.in/search/label/Scam%20Alerts" "https://www.wfhjob.in/search/label/Verified%20Jobs/" "https://safe.wfhjob.in/search/label/Phone%20%26%20UPI" "https://www.wfhjob.in/search/label/Nope%20Label" "https://www.wfhjob.in/p/work-with-karmyug-ai.html" "https://www.wfhjob.in/2026/12/karmyug-ai-hiring-voice-recording-work-in-all-indian-languag.html"; do
+            echo "$u -> $(curl -s -o /dev/null -L -m 20 -A 'Mozilla/5.0' -w '%{http_code} %{url_effective}' "$u")"
+          done
+          echo "TOTAL BAD: $bad"
