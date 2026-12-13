@@ -21,6 +21,21 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BLOGS = {b['key']: b for b in NET['blogs']}
 
 
+KH_CSS = (".kh{position:relative;overflow:hidden;color:#fff4e0;background:radial-gradient(circle at 80% 20%,rgba(255,200,90,.35),transparent 50%),repeating-conic-gradient(from 0deg,#c87510 0 25%,#e39a22 0 50%) 0 0/56px 56px;padding:clamp(2.2rem,6vw,4.5rem) 0 0}"
+          ".kh:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,13,3,.93) 0,rgba(29,13,3,.82) 48%,rgba(29,13,3,.35) 100%)}"
+          ".kh-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem;align-items:center;padding-bottom:1.6rem}"
+          ".kh-air{display:inline-block;padding:.35rem .8rem;border:2px solid #ff4b2b;border-radius:.4rem;color:#ff6a4a;font-weight:800;letter-spacing:.2em;font-size:.8rem;text-shadow:0 0 10px #ff3b1b;box-shadow:0 0 16px rgba(255,70,30,.4)}"
+          ".kh h1{font-size:clamp(2.3rem,1.5rem + 3.4vw,3.8rem);line-height:1.02;margin:.8rem 0;color:#fff}.kh h1 em{font-style:normal;color:#ffb43a}"
+          ".kh p{font-size:1.1rem;max-width:34rem;margin:0 0 1.3rem;color:#f3d9b5}"
+          ".kh .kh-btn{background:#ff4b2b;color:#fff}.kh .btn.kh-ghost{color:#ffd27a;border:2px solid #ffd27a;background:transparent}"
+          ".kh-bubbles{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}"
+          ".kh-bubbles span{background:#fff8ea;color:#2b1406;border:2px solid #2b1406;border-radius:18px;padding:.35rem .85rem;font-weight:700;font-size:1.05rem;box-shadow:4px 4px 0 #2b1406}"
+          ".kh-bubbles span:nth-child(odd){transform:rotate(-3deg)}.kh-bubbles span:nth-child(3n){transform:rotate(2deg)}"
+          ".kh-bubbles span:last-child{background:#2b1406;color:#ffd27a;border-color:#ffd27a}"
+          ".kh-wave{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;height:84px;background:#1d0d03;border-top:5px solid #120700}"
+          ".kh-wave i{display:block;width:5px;border-radius:3px;background:#ffb43a}.kh-wave i:nth-child(7n){background:#ff4b2b}"
+          ".kh-post .post-body h2{border-left:6px solid #ff4b2b;padding-left:.6rem}"
+          "@media(max-width:760px){.kh-grid{grid-template-columns:minmax(0,1fr)}.kh-wave i:nth-child(n+30){display:none}}")
 NF_CSS = (".nf-hero{background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--co) 22%,transparent),transparent 55%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--co) 7%,transparent) 0 14px,transparent 14px 28px);padding:clamp(2rem,6vw,4.5rem) 0}"
           ".nf-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.4rem;align-items:center}"
           ".nf-num{display:flex;align-items:center;justify-content:center;gap:.2rem;font-weight:900;font-size:clamp(5rem,16vw,11rem);line-height:1;color:var(--co);letter-spacing:-.04em}"
@@ -291,6 +306,20 @@ def build(key, out):
                                    '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)))
     # pages
     for pg in pages:
+        if key == 'jobs' and pg['path'] == '/p/work-with-karmyug-ai.html':
+            langs = ['नमस्ते', 'নমস্কার', 'வணக்கம்', 'నమస్కారం', 'ನಮಸ್ಕಾರ', 'നമസ്കാരം', 'નમસ્તે', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'ନମସ୍କାର', 'آداب', '+ your language']
+            bars = ''.join("<i style='height:%dpx'></i>" % (14 + (i * 37) % 46) for i in range(48))
+            hero = ("<section class='kh'><div class='wrap kh-grid'><div><span class='kh-air'>ON AIR · HIRING</span><h1>Work with <em>Karmyug AI</em></h1>"
+                    "<p>Project-based voice recording in every Indian language. Apply on the company's own platform. No fee, ever.</p>"
+                    "<div class='cta'><a class='btn kh-btn' href='%s' rel='noopener'>Apply on work.karmyug.in</a><a class='btn ghost kh-ghost' href='#how'>How it works</a></div></div>"
+                    "<div class='kh-bubbles' aria-label='Indian languages welcome'>%s</div></div><div class='kh-wave' aria-hidden='true'>%s</div></section>"
+                    % (karmyug_link('page-hero'), ''.join("<span>%s</span>" % esc(x) for x in langs), bars))
+            body = pg['body'].replace('<h2>How to apply, step by step</h2>', "<h2 id='how'>How to apply, step by step</h2>", 1)
+            body = re.sub(r'<p><a class="btn"[^>]*>.*?</a></p>\n?', '', body, count=1, flags=re.S)
+            main = hero + "<main class='wrap'><article class='post kh-post'><p class='crumbs'><a href='/'>%s</a></p><div class='post-body'>%s</div><p><a class='btn' href='%s' rel='noopener'>Apply on Karmyug AI</a></p></article></main>" % (esc(b['name']), body, karmyug_link('page-bottom'))
+            pk = dict(parts); pk['style'] = parts['style'] + KH_CSS
+            write(pg['path'], page_html(key, pk, pg['title'] + ' | ' + b['name'], text(pg['body'])[:160], pg['path'], main))
+            continue
         main = "<main class='wrap'><article class='post'><p class='crumbs'><a href='/'>%s</a></p><h1>%s</h1><div class='post-body'>%s</div></article></main>" % (esc(b['name']), esc(pg['title']), pg['body'])
         write(pg['path'], page_html(key, parts, pg['title'] + ' | ' + b['name'], text(pg['body'])[:160], pg['path'], main))
     # labels + archive
