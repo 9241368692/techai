@@ -11,7 +11,7 @@ links and Google rankings carry over). Drafts are never built.
 """
 import argparse, datetime as dt, html, json, os, re, shutil
 from email.utils import format_datetime
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NET = json.load(open(os.path.join(ROOT, 'blogger/network.json')))
@@ -21,6 +21,22 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BLOGS = {b['key']: b for b in NET['blogs']}
 
 
+NF_CSS = (".nf-hero{background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--co) 22%,transparent),transparent 55%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--co) 7%,transparent) 0 14px,transparent 14px 28px);padding:clamp(2rem,6vw,4.5rem) 0}"
+          ".nf-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.4rem;align-items:center}"
+          ".nf-num{display:flex;align-items:center;justify-content:center;gap:.2rem;font-weight:900;font-size:clamp(5rem,16vw,11rem);line-height:1;color:var(--co);letter-spacing:-.04em}"
+          ".nf-num span{text-shadow:6px 6px 0 color-mix(in srgb,var(--co) 25%,transparent)}"
+          ".nf-o{position:relative;width:.78em;height:.78em;border-radius:50%;border:.13em solid var(--co);display:inline-block;animation:nfspin 6s linear infinite}"
+          ".nf-o i{position:absolute;left:50%;top:50%;width:.06em;height:.3em;background:var(--co);transform-origin:50% 0;transform:translate(-50%,0) rotate(200deg);border-radius:9px}"
+          ".nf-o:after{content:'';position:absolute;left:50%;top:50%;width:.1em;height:.1em;border-radius:50%;background:var(--co);transform:translate(-50%,-50%)}"
+          "@keyframes nfspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.nf-o{animation:none}}"
+          ".nf-kick{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.8rem;color:var(--co);margin:0 0 .4rem}"
+          ".nf-hero h1{font-size:clamp(2rem,1.3rem + 3vw,3.2rem);line-height:1.05;margin:0 0 .7rem}.nf-lead{font-size:1.08rem;margin:0 0 1.2rem;opacity:.85}"
+          ".nf-search{display:flex;gap:.5rem;margin:0 0 1rem;max-width:520px}.nf-search input{flex:1;min-height:48px;padding:0 1rem;border-radius:.7rem;border:2px solid color-mix(in srgb,var(--co) 40%,transparent);font:inherit;background:var(--bg,#fff);color:inherit}"
+          ".nf-search button{min-height:48px;padding:0 1.2rem;border:0;border-radius:.7rem;background:var(--co);color:#fff;font:inherit;font-weight:700;cursor:pointer}"
+          ".nf-chips{display:flex;flex-wrap:wrap;gap:.5rem}.nf-chip{padding:.45rem .9rem;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--co) 45%,transparent);text-decoration:none;font-weight:600;font-size:.92rem;color:inherit}"
+          ".nf-chip:hover,.nf-chip.home{background:var(--co);color:#fff;border-color:var(--co)}"
+          ".nf-hire{display:block;margin-top:1.1rem;padding:.9rem 1.1rem;border-radius:.8rem;background:#1d0d03;color:#ffd27a;text-decoration:none;border-left:6px solid #ff4b2b}.nf-hire b{color:#fff}"
+          "@media(max-width:760px){.nf-grid{grid-template-columns:minmax(0,1fr);gap:1rem}.nf-num{justify-content:flex-start}}")
 HIRING_CSS = (".hire{padding:1.6rem 0;background:color-mix(in srgb,var(--co) 9%,transparent);border-top:1px solid color-mix(in srgb,var(--co) 25%,transparent);border-bottom:1px solid color-mix(in srgb,var(--co) 25%,transparent)}"
               ".hire .row{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}.hire h2{margin:0 0 .3rem}.hire p{margin:0;max-width:44rem}"
               ".hire .acts{display:flex;flex-wrap:wrap;gap:.7rem}.hire .grid{margin-top:1.2rem}"
@@ -60,8 +76,13 @@ def slugify(t):
     return s[:60].rstrip('-') or 'post'
 
 
+def label_slug(label):
+    return re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-') or 'all'
+
+
 def label_path(label):
-    return '/search/label/' + quote(label) + '/'
+    # plain ASCII slug: folder names with spaces or %XX broke on Cloudflare (404 on every multi-word section)
+    return '/search/label/' + label_slug(label) + '/'
 
 
 def norm(t):
@@ -213,6 +234,14 @@ def build(key, out):
     parts['header'] = re.sub(r"<form class='search'[^>]*>.*?</form>", "<form class='search' action='https://www.google.com/search' method='get'><input type='hidden' name='sitesearch' value='%s'><input aria-label='Search' name='q' placeholder='Search…' type='search'></form>" % b.get('domain', ''), parts['header'], flags=re.S)
     parts['header'] = re.sub(r"(<a class='brand' href=)'[^']*'", r"\1'/'", parts['header'])
     parts['footer'] = re.sub(r"(<a class='brand' href=)'[^']*'", r"\1'/'", parts['footer'])
+    lab_by = {label_slug(l): l for l in labels}
+    def fix_label_links(body):
+        def rep(m):
+            sl = label_slug(unquote(m.group(2)).replace('+', ' '))
+            return m.group(1) + (label_path(lab_by[sl]) if sl in lab_by else '/archive/')
+        return re.sub(r"((?:https://[a-z]+\.wfhjob\.in)?)/search/label/([^'\"?#]+?)/?(?=['\"?#])", lambda m: rep(m), body)
+    for x in posts + pages:
+        x['body'] = fix_label_links(x['body'])
     hire_posts = []
     if key == 'jobs':
         hire_posts = [p for p in posts if HIRING_LABEL in p['labels']]
@@ -271,7 +300,17 @@ def build(key, out):
         write(label_path(l), page_html(key, parts, l + ' | ' + b['name'], '%s articles on %s' % (l, b['name']), label_path(l), main))
     lis = ''.join("<li><a href='%s'>%s</a><time>%s</time></li>" % (p['path'], esc(p['title']), p['pub'].strftime('%d %b %Y')) for p in posts)
     write('/archive/', page_html(key, parts, 'All articles | ' + b['name'], 'Every article on ' + b['name'], '/archive/', "<main class='wrap'><article class='post'><h1>All articles</h1><ul class='archive'>%s</ul></article></main>" % lis))
-    write('/404.html', page_html(key, parts, 'Page not found | ' + b['name'], 'Page not found', '/404.html', "<main class='wrap'><article class='post'><h1>Page not found</h1><p>This page does not exist or has moved. <a href='/'>Go to the home page</a> or see <a href='/archive/'>all articles</a>.</p></article></main>"))
+    chips = ''.join("<a class='nf-chip' href='%s'>%s</a>" % (label_path(l), esc(l)) for l in labels)
+    nf_cards = ''.join(card(p, b) for p in posts[:3])
+    nf_hire = ("<a class='nf-hire' href='/p/work-with-karmyug-ai.html'><b>Looking for work?</b> Karmyug AI is hiring voice recorders in every Indian language. See how to apply &rarr;</a>" if key == 'jobs' else '')
+    nf = ("<main class='nf'><section class='nf-hero'><div class='wrap nf-grid'><div class='nf-num' aria-hidden='true'><span>4</span><span class='nf-o'><i></i></span><span>4</span></div>"
+          "<div><p class='nf-kick'>Wrong turn</p><h1>This page took a day off.</h1><p class='nf-lead'>The link may be old or typed wrong. Search the site, jump to a section, or pick a fresh article below.</p>"
+          "<form class='nf-search' action='https://www.google.com/search' method='get'><input type='hidden' name='sitesearch' value='%s'><input name='q' aria-label='Search this site' placeholder='Search %s…'><button type='submit'>Search</button></form>"
+          "<div class='nf-chips'><a class='nf-chip home' href='/'>Home</a>%s<a class='nf-chip' href='/archive/'>All articles</a></div>%s</div></div></section>"
+          "<section class='band zone'><div class='wrap'><div class='head'><h2>Fresh on %s</h2></div><div class='grid'>%s</div></div></section></main>"
+          % (urlparse(site_url(b)).netloc, esc(b['name']), chips, nf_hire, esc(b['name']), nf_cards))
+    parts_nf = dict(parts); parts_nf['style'] = parts['style'] + NF_CSS
+    write('/404.html', page_html(key, parts_nf, 'Page not found | ' + b['name'], 'Page not found', '/404.html', nf, extra_head='<meta name="robots" content="noindex">'))
     # sitemap, robots, feed, redirects, headers
     base = site_url(b).rstrip('/')
     urls = [('/', posts[0]['pub'] if posts else None)] + [(p['path'], p['pub']) for p in posts] + [(pg['path'], None) for pg in pages] + [(label_path(l), None) for l in labels]

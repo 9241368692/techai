@@ -12,6 +12,17 @@ export default {
     const p = url.pathname;
     if (p === '/feeds' || p.startsWith('/feeds/')) return Response.redirect(url.origin + '/feed.xml', 301);
     if (p === '/search') return Response.redirect(url.origin + '/archive/', 302);
+    if (p.startsWith('/search/label/')) {
+      // old Blogger-style label links (spaces, %20, no trailing slash) -> /search/label/<slug>/
+      let raw = p.slice('/search/label/'.length).replace(/\/+$/, '');
+      try { raw = decodeURIComponent(raw.replace(/\+/g, ' ')); } catch (e) {}
+      const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const target = '/search/label/' + slug + '/';
+      if (slug && target !== p) {
+        const r = await env.ASSETS.fetch(new Request(url.origin + target + 'index.html', { method: 'GET', headers: request.headers }));
+        return Response.redirect(url.origin + (r.status === 200 ? target : '/archive/'), 301);
+      }
+    }
 
     const asset = (path) => env.ASSETS.fetch(new Request(url.origin + path, { method: 'GET', headers: request.headers }));
 
