@@ -82,10 +82,10 @@ Make a NEW-STYLE illustrated poster, not the plain fact-card template. Do NOT us
 
 ## Steps
 1. Read this playbook and `blogger/network.json` (Rule 0).
-2. Check existing topics for your key. Research (web search), confirm every fact on official pages, pick the most useful topic for Indian readers.
+2. Check existing topics for your key. Research (web search), confirm every fact on official pages, pick the most useful topic for this blog's readers (see AUDIENCE RULE).
 3. Write the article and poster, verify, push the poster.
 4. Commit the article: in `posts/drafts/` if paused; else `git mv` to `posts/`. `git pull --rebase origin main` then `git -c push.negotiate=true push origin HEAD:main`.
-5. If published: wait ~90 s, `git fetch origin techai-posts-log && git show FETCH_HEAD:posts-report.txt`, find the `PUBLISHED … -> <url>` line for your title (check again up to 3 times, 20 min apart).
+5. If published: Blogger posting is OFF (owner, 13 Dec 2026); the article goes live on the new domain only. Wait for the `Build and deploy websites (Cloudflare)` run triggered by your push to finish with success (`gh run list --workflow site.yml -L 3`; check again up to 3 times, 5 minutes apart). Your live link is the output of `python3 scripts/post-url.py posts/<your file>.html` (the domain from `blogger/network.json`). Do NOT read `techai-posts-log`.
 6. Add one row to the Sheet log (section below).
 7. Final message (short Hinglish): blog, title, live link or "draft ready (API paused)", why this topic, anything not verified.
 

@@ -30,7 +30,7 @@ Poster: make a NEW-STYLE illustrated poster, that matches NO earlier poster (rea
 1. Find the draft dated today in `posts/drafts/`. If none: do the NIGHT steps now (research + write), then continue.
 2. Re-open the official pages for every price/limit/date in the draft. If anything changed, fix the text; if you cannot verify something, remove the claim; if the whole article cannot be verified, do NOT publish — report why.
 3. Update "Facts checked on" to today's date. `git mv posts/drafts/<file> posts/<file>`, remove `topic_why`/`sources` from the header comment only if the publisher rejects extra keys (it ignores them), commit, push to main (`git -c push.negotiate=true push origin HEAD:main`).
-4. Wait ~90 seconds, then `git fetch origin techai-posts-log && git show FETCH_HEAD:posts-report.txt`. Expect a `PUBLISHED … -> <url>` line. If it says limit reached because setup pages are queued, wait for the next hourly run (check again up to 3 times, 20 min apart). If a 403 appears, Blogger's spam limiter is active: report it and do not retry in a loop.
+4. Blogger posting is OFF (owner, 13 Dec 2026): the article goes live only on tech.wfhjob.in. Wait for the `Build and deploy websites (Cloudflare)` run from your push to succeed (`gh run list --workflow site.yml -L 3`; recheck up to 3 times, 5 minutes apart). Live link = output of `python3 scripts/post-url.py posts/<file>.html`. Do not read `techai-posts-log`.
 5. Final message (Hinglish, short): title, live link, one line why this topic, anything that could not be verified.
 
 ## NIGHT run steps

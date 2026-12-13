@@ -1,11 +1,8 @@
 name: Publish hand-written posts
 # Every hour (and when posts/ changes): publishes at most 1 new page/post per blog per run (hourly), so new blogs are not flagged as spam.
+# OWNER DECISION 13 Dec 2026: Blogger posting is STOPPED. Articles now go live only on the new domains (site.yml builds posts/ on every push).
+# This workflow stays available by hand (workflow_dispatch) in case Blogger is ever needed again.
 on:
-  schedule:
-    - cron: '41 * * * *'
-  push:
-    branches: [main]
-    paths: ['posts/**']
   workflow_dispatch: {}
 concurrency:
   group: techai-posts
