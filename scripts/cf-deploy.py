@@ -176,7 +176,15 @@ def main():
         open(os.path.join(d, 'build-hash.txt'), 'w').write(hsh + '\n')
         urls = (['https://' + b['domain']] if zone_ok else []) + (['https://%s.%s.workers.dev' % (name, sub)] if sub else [])
         if not a.force and live_hash(urls) == hsh:
-            print('%-10s unchanged, skipped' % key)
+            have = {x.get('hostname') for x in (cf('GET', '/accounts/%s/workers/domains?service=%s' % (ACCOUNT, name)).get('result') or [])}
+            missing = [h for h in hosts if h not in have] if zone_ok else []
+            if not missing:
+                print('%-10s unchanged, skipped' % key)
+                continue
+            for h in missing:
+                clear_dns(zone['id'], h)
+                cd = cf('PUT', '/accounts/%s/workers/domains' % ACCOUNT, {'hostname': h, 'service': name, 'zone_id': zone['id'], 'environment': 'production'})
+                print('%-10s unchanged; attach %s -> %s' % (key, h, 'ok' if cd.get('success') else cd.get('errors')))
             continue
         if zone_ok:
             for h in hosts:
