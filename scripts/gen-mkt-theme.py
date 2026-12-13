@@ -38,7 +38,7 @@ others = [b for b in net['blogs'] if b['key']!='marketing']
 SHORT = {'techai':'TechAI','jobs':'WFHJobs','ecommerce':'ShopSmart','education':'SkillUp','marketing':'GrowOnline','cyber':'SafeOnline','cloud':'HostSmart'}
 NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(SHORT[b['key']])}</a></li>" for b in others)
 HERO_TEXT = ("<h1>Grow online, <span>without wasting budget.</span></h1>"
-             "<p>Plain-language digital marketing guides for small businesses and creators in India: SEO, social media, ads and analytics. We explain what works, what it costs and how we know.</p>")
+             "<p>Plain-language digital marketing guides for small businesses and creators: SEO, social media, ads and analytics. We explain what works, what it costs and how we know.</p>")
 def page_links(blogger):
     items=[('About','about'),('Contact','contact'),('Privacy Policy','privacy-policy'),('Disclaimer','disclaimer'),('Terms of Use','terms-of-use')]
     return ''.join(f"<li><a {('expr:href=' + chr(39) + 'data:blog.homepageUrl + &quot;p/'+s+'.html&quot;' + chr(39)) if blogger else 'href=#'}>{t}</a></li>" for t,s in items)
@@ -53,8 +53,8 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#be185d' name='theme-color'/>
-<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://digitalmarketing-techai.blogspot.com/#website","url":"https://digitalmarketing-techai.blogspot.com/","name":"Grow Online","description":"Digital marketing guides for small businesses and creators in India, checked against official platform pages.","inLanguage":"en-IN","potentialAction":{{"@type":"SearchAction","target":"https://digitalmarketing-techai.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
-<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Digital marketing guides for India<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
+<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://digitalmarketing-techai.blogspot.com/#website","url":"https://digitalmarketing-techai.blogspot.com/","name":"Grow Online","description":"Digital marketing guides for small businesses and creators, checked against official platform pages.","inLanguage":"en-US","potentialAction":{{"@type":"SearchAction","target":"https://digitalmarketing-techai.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Digital marketing guides<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[{css}]]></b:skin>
 <script>//<![CDATA[
@@ -129,7 +129,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 </main>
 <footer class='foot'><div class='wrap'>
 <div class='cols'>
-<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Grow<em>Online</em></span></a><p>Plain digital marketing guides for India: SEO, social media, ads and analytics. Checked against official platform pages, and every affiliate link is disclosed.</p>
+<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Grow<em>Online</em></span></a><p>Plain digital marketing guides for small businesses: SEO, social media, ads and analytics. Checked against official platform pages, and every affiliate link is disclosed.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
 <div><h3>Grow Online</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
@@ -142,7 +142,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 open('themes/mkt.xml','w').write(xml)
 
 # ---------- static preview (same CSS, sample cards) ----------
-samples = [('Verified Jobs','7 genuine marketing guides in India (checked)'),('Part-Time & Students','Part-time jobs for students: what is real'),('Scam Alerts','Is it a scam? 8 red flags in work from home offers')]
+samples = [('Verified Jobs','7 marketing guides, checked against official pages'),('Part-Time & Students','Part-time jobs for students: what is real'),('Scam Alerts','Is it a scam? 8 red flags in work from home offers')]
 cards = ''.join(f"<article class='card'><a class='thumb' href='#'><span>Grow Online</span></a><div class='pad'><a class='lab' href='#'>{X(l)}</a><h3><a href='#'>{X(t)}</a></h3><p>Sample card: real articles will appear here once published.</p><time>Coming soon</time></div></article>" for l,t in samples)
 pv = f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
 <title>Grow Online theme preview</title>
@@ -165,7 +165,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Topics we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Grow<em>Online</em></span></a><p>Plain digital marketing guides for India: SEO, social media, ads and analytics. Checked against official platform pages, and every affiliate link is disclosed.</p></div><div><h3>Grow Online</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Grow Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Platform rules and prices change; confirm on the official page.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Grow<em>Online</em></span></a><p>Plain digital marketing guides for small businesses: SEO, social media, ads and analytics. Checked against official platform pages, and every affiliate link is disclosed.</p></div><div><h3>Grow Online</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Grow Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Platform rules and prices change; confirm on the official page.</small></div></footer>
 </body></html>"""
 open('themes/mkt-preview.html','w').write(pv)
 print('ok')

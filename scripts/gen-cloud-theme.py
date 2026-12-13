@@ -38,7 +38,7 @@ others = [b for b in net['blogs'] if b['key']!='cloud']
 SHORT = {'techai':'TechAI','jobs':'WFHJobs','ecommerce':'ShopSmart','education':'SkillUp','marketing':'GrowOnline','cyber':'SafeOnline','cloud':'HostSmart'}
 NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(SHORT[b['key']])}</a></li>" for b in others)
 HERO_TEXT = ("<h1>Host your site, <span>without the jargon.</span></h1>"
-             "<p>Step-by-step guides to web hosting, VPS, domains and cloud basics for small sites in India. Plans and limits come from the provider's own page, and affiliate links are always disclosed.</p>")
+             "<p>Step-by-step guides to web hosting, VPS, domains and cloud basics for small sites. Plans and limits come from the provider's own page, and affiliate links are always disclosed.</p>")
 def page_links(blogger):
     items=[('About','about'),('Contact','contact'),('Privacy Policy','privacy-policy'),('Disclaimer','disclaimer'),('Terms of Use','terms-of-use')]
     return ''.join(f"<li><a {('expr:href=' + chr(39) + 'data:blog.homepageUrl + &quot;p/'+s+'.html&quot;' + chr(39)) if blogger else 'href=#'}>{t}</a></li>" for t,s in items)
@@ -53,8 +53,8 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#0369a1' name='theme-color'/>
-<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://cloud-hosting-ai.blogspot.com/#website","url":"https://cloud-hosting-ai.blogspot.com/","name":"Host Smart","description":"Step-by-step web hosting, VPS, domain and cloud guides for small sites in India, checked on provider pages.","inLanguage":"en-IN","potentialAction":{{"@type":"SearchAction","target":"https://cloud-hosting-ai.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
-<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Web hosting and cloud guides for India<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
+<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://cloud-hosting-ai.blogspot.com/#website","url":"https://cloud-hosting-ai.blogspot.com/","name":"Host Smart","description":"Step-by-step web hosting, VPS, domain and cloud guides for small sites, checked on provider pages.","inLanguage":"en-US","potentialAction":{{"@type":"SearchAction","target":"https://cloud-hosting-ai.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Web hosting and cloud guides<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[{css}]]></b:skin>
 <script>//<![CDATA[
@@ -129,7 +129,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 </main>
 <footer class='foot'><div class='wrap'>
 <div class='cols'>
-<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Host<em>Smart</em></span></a><p>Step-by-step hosting, VPS, domain and cloud guides for India, checked on the provider's own page. Affiliate links are disclosed.</p>
+<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Host<em>Smart</em></span></a><p>Step-by-step hosting, VPS, domain and cloud guides for beginners, checked on the provider's own page. Affiliate links are disclosed.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
 <div><h3>Host Smart</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
@@ -165,7 +165,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Topics we cover</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Host<em>Smart</em></span></a><p>Step-by-step hosting, VPS, domain and cloud guides for India, checked on the provider's own page. Affiliate links are disclosed.</p></div><div><h3>Host Smart</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Host Smart, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Plans and prices change; confirm on the provider's page.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Host<em>Smart</em></span></a><p>Step-by-step hosting, VPS, domain and cloud guides for beginners, checked on the provider's own page. Affiliate links are disclosed.</p></div><div><h3>Host Smart</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Host Smart, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Plans and prices change; confirm on the provider's page.</small></div></footer>
 </body></html>"""
 open('themes/cloud-preview.html','w').write(pv)
 print('ok')

@@ -16,7 +16,7 @@
     {
       "key": "cyber",
       "name": "Safe Online",
-      "topic": "plain-language online safety for India: scams, passwords, UPI and phone safety, checked against official sources",
+      "topic": "plain-language online safety for the US, UK, Canada and Australia: scams, passwords, payments and phone safety, checked against official sources",
       "blog_id": "6152081954766377735",
       "url": "https://cybersecuritykios.blogspot.com/",
       "color": "#8a1c1c",
@@ -28,7 +28,7 @@
     {
       "key": "cloud",
       "name": "Host Smart",
-      "topic": "step-by-step web hosting, VPS, domain and cloud guides for small sites in India",
+      "topic": "step-by-step web hosting, VPS, domain and cloud guides for small sites, checked on provider pages",
       "blog_id": "2938823786125073666",
       "url": "https://cloud-hosting-ai.blogspot.com/",
       "color": "#00668a",
@@ -40,7 +40,7 @@
     {
       "key": "marketing",
       "name": "Grow Online",
-      "topic": "plain digital marketing guides for small businesses and creators in India: SEO, social media, ads and analytics",
+      "topic": "plain digital marketing guides for small businesses and creators: SEO, social media, ads and analytics",
       "blog_id": "1884652487897136355",
       "url": "https://digitalmarketing-techai.blogspot.com/",
       "color": "#7a2e8e",

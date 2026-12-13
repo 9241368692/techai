@@ -4,7 +4,7 @@ css = open('themes/cyber.css').read()
 net = json.load(open('blogger/network.json'))
 X = lambda s: html.escape(s, quote=True)
 LOGO = "<svg viewBox='0 0 40 40' aria-hidden='true'><rect width='40' height='40' rx='10' fill='#b91c1c'/><path d='M20 8 31 12v8c0 6-4.5 10.500-11 12-6.500-1.500-11-6-11-12v-8z' fill='#fff'/><path d='M15 20l4 4 7-8' fill='none' stroke='#b91c1c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><circle cx='31' cy='9' r='4' fill='#f59e0b'/></svg>"
-FAMS = [('Passwords','Strong and simple','#b91c1c'),('Phishing','Spot fake messages','#dc2626'),('UPI & Banking','Pay safely','#16a34a'),('Phone Safety','Apps and calls','#2563eb'),('Data Breaches','If your data leaks','#7c3aed'),('Wi-Fi & Home','Router basics','#0891b2'),('Kids Online','Safer screens','#db2777'),('Business Security','Small shops','#475569')]
+FAMS = [('Passwords','Strong and simple','#b91c1c'),('Phishing','Spot fake messages','#dc2626'),('Banking & Payments','Pay safely','#16a34a'),('Phone Safety','Apps and calls','#2563eb'),('Data Breaches','If your data leaks','#7c3aed'),('Wi-Fi & Home','Router basics','#0891b2'),('Kids Online','Safer screens','#db2777'),('Business Security','Small shops','#475569')]
 # hero "model map": hub in the middle, families on a ring
 cx, cy, R = 210, 170, 128
 nodes, lines = [], []
@@ -19,7 +19,7 @@ MAP = (f"<svg class='map' viewBox='0 0 420 340' role='img' aria-label='Topics co
        f"<g class='spokes'>{''.join(lines)}</g>"
        f"<circle cx='{cx}' cy='{cy}' r='34' fill='#b91c1c'/><text x='{cx}' y='{cy+5}' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='15' font-weight='700' fill='#fff'>Safe</text>"
        f"{''.join(nodes)}</svg>")
-SECS = [('!','Scam Alerts','Red flags and how to report fraud'),('Ac','Account Safety','Passwords, 2-step and recovery'),('Up','Phone & UPI','Pay and call safely'),('Db','Data Breaches','What to do if your data leaks'),('\u2713','How We Check','Official sources, no fear selling'),('1930','Report Fraud','Where to report in India')]
+SECS = [('!','Scam Alerts','Red flags and how to report fraud'),('Ac','Account Safety','Passwords, 2-step and recovery'),('Up','Phone & Payments','Pay and call safely'),('Db','Data Breaches','What to do if your data leaks'),('\u2713','How We Check','Official sources, no fear selling'),('Rep','Report Fraud','Where to report in US, UK, CA, AU')]
 def lab_url(t, blogger):
     q = t.replace('&','%26').replace(' ','%20')
     return f"expr:href='data:blog.homepageUrl + &quot;search/label/{q}&quot;'" if blogger else f"href='#'"
@@ -38,7 +38,7 @@ others = [b for b in net['blogs'] if b['key']!='cyber']
 SHORT = {'techai':'TechAI','jobs':'WFHJobs','ecommerce':'ShopSmart','education':'SkillUp','marketing':'GrowOnline','cyber':'SafeOnline','cloud':'HostSmart'}
 NETLIST = ''.join(f"<li><a href='{X(b['url'])}'>{X(SHORT[b['key']])}</a></li>" for b in others)
 HERO_TEXT = ("<h1>Stay safe online, <span>in plain language.</span></h1>"
-             "<p>Practical help for everyday people in India: scams, passwords, UPI and phone safety. We use official sources, and we always tell you where to report fraud.</p>")
+             "<p>Practical help for everyday people: scams, passwords, payments and phone safety. We use official sources, and we always tell you where to report fraud.</p>")
 def page_links(blogger):
     items=[('About','about'),('Contact','contact'),('Privacy Policy','privacy-policy'),('Disclaimer','disclaimer'),('Terms of Use','terms-of-use')]
     return ''.join(f"<li><a {('expr:href=' + chr(39) + 'data:blog.homepageUrl + &quot;p/'+s+'.html&quot;' + chr(39)) if blogger else 'href=#'}>{t}</a></li>" for t,s in items)
@@ -53,8 +53,8 @@ xml = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <b:include data='blog' name='all-head-content'/>
 <meta content='max-image-preview:large' name='robots'/>
 <meta content='#b91c1c' name='theme-color'/>
-<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://cybersecuritykios.blogspot.com/#website","url":"https://cybersecuritykios.blogspot.com/","name":"Safe Online","description":"Plain-language online safety for India: scams, passwords, UPI and phone safety, checked against official sources.","inLanguage":"en-IN","potentialAction":{{"@type":"SearchAction","target":"https://cybersecuritykios.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
-<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Online safety guides for India<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
+<b:if cond='data:view.isHomepage'><script type='application/ld+json'>{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://cybersecuritykios.blogspot.com/#website","url":"https://cybersecuritykios.blogspot.com/","name":"Safe Online","description":"Plain-language online safety for the US, UK, Canada and Australia: scams, passwords, payments and phone safety, checked against official sources.","inLanguage":"en-US","potentialAction":{{"@type":"SearchAction","target":"https://cybersecuritykios.blogspot.com/search?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}]}}</script></b:if>
+<title><b:if cond='data:view.isHomepage'><data:blog.title.escaped/> | Online safety guides<b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
 <link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[{css}]]></b:skin>
 <script>//<![CDATA[
@@ -113,9 +113,9 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <article class='post'>
 <p class='crumbs'><a expr:href='data:blog.homepageUrl'>Safe Online</a><b:if cond='data:post.labels'> / <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></p>
 <h1><data:post.title/></h1>
-<b:if cond='data:view.isPost'><p class='meta'>By <data:post.author.name/> · <time class='ago' expr:datetime='data:post.timestampValue'><data:post.date/></time></p><p class='disc'>Security advice changes as threats change. If you were cheated, call 1930 or report at cybercrime.gov.in. <a expr:href='data:blog.homepageUrl + &quot;p/how-we-check-security-advice.html&quot;'>How we check</a>.</p></b:if>
+<b:if cond='data:view.isPost'><p class='meta'>By <data:post.author.name/> · <time class='ago' expr:datetime='data:post.timestampValue'><data:post.date/></time></p><p class='disc'>Security advice changes as threats change. If you were cheated, report it to your national fraud agency (FTC, Action Fraud, CAFC or Scamwatch). <a expr:href='data:blog.homepageUrl + &quot;p/how-we-check-security-advice.html&quot;'>How we check</a>.</p></b:if>
 <div class='post-body'><data:post.body/></div>
-<b:if cond='data:view.isPost'><aside class='related'><h2>Keep reading</h2><ul><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Scam%20Alerts&quot;'>All scam alerts</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Account%20Safety&quot;'>Account safety</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Phone%20%26%20UPI&quot;'>Phone and UPI safety</a></li></ul></aside></b:if>
+<b:if cond='data:view.isPost'><aside class='related'><h2>Keep reading</h2><ul><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Scam%20Alerts&quot;'>All scam alerts</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Account%20Safety&quot;'>Account safety</a></li><li><a expr:href='data:blog.homepageUrl + &quot;search/label/Phone%20%26%20UPI&quot;'>Phone and payment safety</a></li></ul></aside></b:if>
 </article>
 </b:loop>
 </div>
@@ -129,12 +129,12 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 </main>
 <footer class='foot'><div class='wrap'>
 <div class='cols'>
-<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p>
+<div><a class='brand' expr:href='data:blog.homepageUrl'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for everyday people. Scams, passwords, payments and phone safety, checked against official sources.</p>
 <b:section id='footer' showaddelement='true'><b:widget id='ContactForm1' locked='false' title='Contact us' type='ContactForm' version='2' visible='true'/></b:section></div>
 <div><h3>Safe Online</h3><ul>{page_links(True)}</ul></div>
 <div><h3>Our network</h3><ul>{NETLIST}</ul></div>
 </div>
-<small>&#169; 2026 Safe Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change. If you were cheated, call 1930 or report at cybercrime.gov.in.</small>
+<small>&#169; 2026 Safe Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change. If you were cheated, report it to your national fraud agency (FTC, Action Fraud, CAFC or Scamwatch).</small>
 </div></footer>
 </body>
 </html>
@@ -165,7 +165,7 @@ document.addEventListener('click',function(e){{var b=e.target.closest&&e.target.
 <section class='band'><div class='wrap'><div class='head'><h2>Find what you need</h2></div><div class='secs'>{sec_cards(False)}</div></div></section>
 <section class='band zone'><div class='wrap'><div class='head'><h2>Latest guides</h2></div><div class='grid'>{cards}</div></div></section>
 <section class='band'><div class='wrap'><div class='head'><h2>Safety topics</h2></div><div class='fams'>{FAMHTML}</div></div></section>
-<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for India. Scams, passwords, UPI and phone safety, checked against official sources.</p></div><div><h3>Safe Online</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Safe Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change; check official sources.</small></div></footer>
+<footer class='foot'><div class='wrap'><div class='cols'><div><a class='brand' href='#'>{LOGO}<span>Safe<em>Online</em></span></a><p>Plain-language online safety for everyday people. Scams, passwords, payments and phone safety, checked against official sources.</p></div><div><h3>Safe Online</h3><ul>{page_links(False)}</ul></div><div><h3>Our network</h3><ul>{NETLIST}</ul></div></div><small>&#169; 2026 Safe Online, part of the <a href='https://techailatest.blogspot.com/'>TechAI</a> network. Threats and advice change; check official sources.</small></div></footer>
 </body></html>"""
 open('themes/cyber-preview.html','w').write(pv)
 print('ok')

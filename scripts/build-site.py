@@ -251,7 +251,7 @@ def build(key, out):
     write('/robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % base)
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description></item>'
                     % (esc(p['title']), esc(base + p['path']), esc(base + p['path']), format_datetime(p['pub']), esc(p['desc'])) for p in posts[:30])
-    write('/feed.xml', '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/</link><description>%s</description><language>en-in</language>%s</channel></rss>' % (esc(b['name']), base, esc(b['topic']), items))
+    write('/feed.xml', '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/</link><description>%s</description><language>%s</language>%s</channel></rss>' % (esc(b['name']), base, esc(b['topic']), 'en-in' if b.get('audience')=='india' else 'en-us', items))
     write('/_redirects', '/feeds/posts/default  /feed.xml  301\n/feeds/*  /feed.xml  301\n/search  /archive/  302\n')
     write('/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.html\n  Cache-Control: public, max-age=300\n')
     if b.get('adsense_pub'):
