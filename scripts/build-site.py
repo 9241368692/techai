@@ -169,9 +169,11 @@ def page_html(key, parts, title, desc, path, main, kind='website', img='', extra
     return '\n'.join(x for x in h if x)
 
 
-# Google tag (Analytics) container for the wfhjob.in domain, exactly as issued by Google.
-GOOGLE_TAG = ("<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-558XFH5Q\"></script>"
-              "<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());</script>")
+# Google Analytics 4 (property wfhjob.in, one measurement ID for all 7 subdomains).
+GA_ID = 'G-XD6TLW669Q'
+GOOGLE_TAG = ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>"
+              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+              "gtag('js',new Date());gtag('config','%s');</script>") % (GA_ID, GA_ID)
 
 
 def short(t, n):
