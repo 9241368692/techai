@@ -12,3 +12,8 @@ Skip: posts published manually (e.g. Qwen4 draft), trust pages.
 2026-12-13 | posts/2026-12-09-start-selling-on-amazon-india.html | done
 2026-12-13 | posts/2026-12-09-swayam-nptel-free-courses-explained.html | done
 2026-12-13 | posts/2026-12-09-upi-fraud-first-hour-what-to-do.html | done
+2026-12-14 | posts/2026-12-09-upi-safety-6-rules-before-you-pay.html | done
+2026-12-14 | posts/2026-12-10-am-fake-credit-card-offer-call-scam.html | done
+2026-12-14 | posts/2026-12-10-am-fake-discount-sale-check.html | done
+2026-12-14 | posts/2026-12-10-am-google-december-2026-core-update-small-business.html | done
+Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/archive/2026-12-09-spot-fake-wfh-jobs.html skipped: not in blogger/url-map.json and not built by the site (not live), and they have no image.
