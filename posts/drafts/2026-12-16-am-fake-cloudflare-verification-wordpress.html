@@ -1,0 +1,80 @@
+<!--{"blog": "cloud", "slot": "Morning", "poster": "pending", "title": "Fake Cloudflare Verification on WordPress: How to Remove It", "labels": ["Backups & Safety", "Hosting Guides"], "keyword": "fake Cloudflare verification WordPress", "keywords": ["fake Cloudflare captcha on my website", "WordPress site asks visitors to paste a command", "remove fake verification malware", "unknown WordPress plugin hacked", "is Cloudflare verification real", "ClickFix WordPress"], "meta": "Fake Cloudflare verification on a WordPress site usually means it was hacked. See how to confirm it, warn visitors, and clean files, users and passwords.", "topic_why": "Keyword plan 16 Dec 2026 Morning pick for cloud. Search results are technical write-ups from firms that sell clean-up; owners need a plain-order checklist based on WordPress.org, Cloudflare, NCSC New Zealand and Google pages.", "sources": ["https://wordpress.org/documentation/article/faq-my-site-was-hacked/", "https://www.ncsc.govt.nz/alerts/compromised-websites-serving-clickfix-pages/", "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/", "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique", "https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/", "https://developer.wordpress.org/advanced-administration/security/application-passwords/", "https://developer.wordpress.org/news/2024/09/website-security-checks-wp-cli-for-site-owners-and-administrators/", "https://support.google.com/webmasters/answer/9044101?hl=en", "https://malcure.com/blog/malware-removal-guides/fake-cloudflare-verification-clickfix-wordpress-malware/", "https://mysites.guru/blog/fake-cloudflare-captcha-wordpress-core-functions-php/"]}-->
+<p><img src="POSTER_URL" alt="Fake Cloudflare verification on a WordPress site: a fake human check box page asking a visitor to paste a command" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> A fake Cloudflare verification WordPress page, the kind that tells visitors to copy, paste and run a command, usually means your site has been hacked. Take the site offline, save a copy, remove the bad code, change every password, then find out how the attacker got in.</p>
+
+<p>Often the owner is the last to know. A customer emails to say your site asked them to "prove you are human" in a strange way, and when you look, everything seems normal. Security people call this trick ClickFix. New Zealand's National Cyber Security Centre (NCSC) <a href="https://www.ncsc.govt.nz/alerts/compromised-websites-serving-clickfix-pages/" rel="noopener" target="_blank">published an alert about it on September 2, 2026</a> and said these campaigns commonly use compromised WordPress websites.</p>
+
+<h2>Is the Cloudflare verification real or fake?</h2>
+<p>Cloudflare does run real checks, so start with what the page asks for. <a href="https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/" rel="noopener" target="_blank">Cloudflare's documentation</a> says a real challenge page may ask the visitor to check a box or select a button. If no action is needed, the check typically takes less than five seconds.</p>
+<table>
+<tr><th>What you see</th><th>Real check</th><th>Fake check</th></tr>
+<tr><td>What it asks for</td><td>Wait, tick a box or select a button</td><td>Open the Run box, Terminal or PowerShell and paste something</td></tr>
+<tr><td>Where it happens</td><td>Inside the browser</td><td>Moves you out of the browser and into your computer</td></tr>
+<tr><td>When it shows</td><td>Before the page loads</td><td>Often on top of a page that has already loaded</td></tr>
+<tr><td>Clipboard</td><td>Not needed</td><td>A command is copied without you noticing</td></tr>
+</table>
+<p>If you have never set up Cloudflare for your domain, a Cloudflare check on your own site is suspicious. Some hosts add Cloudflare for customers, so ask yours before you panic. <a href="https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique" rel="noopener" target="_blank">Microsoft's research on ClickFix</a> names password stealers such as Lumma Stealer among the programs these commands install.</p>
+
+<h2>Why you cannot see it when you are logged in</h2>
+<p>Some versions are built to hide from you. In one case <a href="https://malcure.com/blog/malware-removal-guides/fake-cloudflare-verification-clickfix-wordpress-malware/" rel="noopener" target="_blank">described by Malcure</a>, a company that sells WordPress clean-up tools, the bad plugin skipped anyone logged in as an administrator, editor or author. The NCSC also warns that scanners and crawlers may be shown a clean page.</p>
+<p>So test the way a stranger would visit:</p>
+<ul>
+<li>Open the site in a private window, logged out.</li>
+<li>Try a phone on mobile data and a different computer.</li>
+<li>Ask the person who reported it for a screenshot, the page address and the time.</li>
+</ul>
+<p>Do not follow the instructions on the page, even to test it. One clean visit does not clear the site.</p>
+
+<h2>What to do in the first hour</h2>
+<ol>
+<li><b>Protect visitors.</b> Ask your host to take the site offline or put up a plain maintenance page. The NCSC says to do this immediately if you are not comfortable fixing the site yourself, then reset your WordPress credentials and contact an IT service provider.</li>
+<li><b>Call your host.</b> Ask whether other accounts on the server are affected, what backups they hold and how far back those go.</li>
+<li><b>Save a copy of the site as it is.</b> WordPress.org advises one more snapshot before cleaning, even of an infected site. Label it "infected" so nobody restores it by mistake.</li>
+<li><b>Scan your own computer.</b> A stolen password from your laptop may be how they got in.</li>
+</ol>
+
+<h2>How to remove fake Cloudflare verification from WordPress</h2>
+<p>Our order below follows <a href="https://wordpress.org/documentation/article/faq-my-site-was-hacked/" rel="noopener" target="_blank">the WordPress.org guide for hacked sites</a>, with extra places to look taken from recent cases.</p>
+<ol>
+<li><b>Check the plugin list.</b> Look for any plugin you did not install. Malcure found one posing as a performance tool called "Page Database Optimizer". If a name is unfamiliar, ask your developer before you delete it.</li>
+<li><b>Check must-use plugins.</b> These live in <code>wp-content/mu-plugins</code>. <a href="https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/" rel="noopener" target="_blank">They do not appear in the normal plugin list</a>, and you cannot switch them off from the dashboard. Some hosts put their own files there, so ask before removing one.</li>
+<li><b>Check the theme.</b> The files to open first are <code>functions.php</code>, <code>header.php</code> and <code>footer.php</code>. Compare them with a fresh copy of the same theme version from its maker.</li>
+<li><b>Replace the WordPress core folders.</b> In an October 2026 case, <a href="https://mysites.guru/blog/fake-cloudflare-captcha-wordpress-core-functions-php/" rel="noopener" target="_blank">mySites.guru found the code in a core file</a>, <code>wp-includes/functions.php</code>. WordPress.org says you can replace <code>wp-admin</code> and <code>wp-includes</code> with clean copies of the same version. It also says not to use the reinstall button in the dashboard for this.</li>
+<li><b>Review users.</b> Delete administrators nobody recognizes. Open each remaining profile and <a href="https://developer.wordpress.org/advanced-administration/security/application-passwords/" rel="noopener" target="_blank">revoke application passwords</a> you do not use. These are separate logins for apps.</li>
+<li><b>Change every password.</b> That covers WordPress, the hosting panel, SFTP and the database. Put the new database password in <code>wp-config.php</code> too, or the site will stop loading. Changing the secret keys in that file logs everyone out, including the attacker.</li>
+<li><b>Clear all caches.</b> Empty your caching plugin, your host's cache and your CDN, or visitors may still get the infected page.</li>
+<li><b>Update everything</b> once the site is clean, then change the passwords one more time, as WordPress.org suggests.</li>
+</ol>
+<p>If your host gives you command-line access, <code>wp core verify-checksums</code> compares core files with the official ones. WordPress's own developer blog <a href="https://developer.wordpress.org/news/2024/09/website-security-checks-wp-cli-for-site-owners-and-administrators/" rel="noopener" target="_blank">warns that a success message is not proof</a>, because malicious changes can sit in places it does not check.</p>
+
+<h2>Should you restore a backup instead?</h2>
+<p>A backup helps only if it was made before the break-in, and you may not know that date. It also brings back the weak plugin or stolen password that let the attacker in. If you restore, update everything and change all passwords before you reopen the site. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">website backup checklist</a> shows how to keep copies away from your host.</p>
+
+<h2>After the clean-up</h2>
+<p>Open Google Search Console and look at the Security Issues report. If your site is listed, fix every page and then select Request Review. <a href="https://support.google.com/webmasters/answer/9044101?hl=en" rel="noopener" target="_blank">Google says a review can take</a> from a few days to a few weeks.</p>
+<p>Tell visitors what happened. The NCSC suggests a notice telling people not to run any command copied to their clipboard. Anyone who already ran one should run a security scan right away and reset their passwords.</p>
+<p>To make a repeat less likely, remove plugins and themes you do not use, turn on multi-factor login for every administrator and switch off file editing in the dashboard. Old server software is another risk, and our guide to the <a href="https://host.wfhjob.in/2026/12/php-8-2-end-of-life-check-your-version-and-upgrade-safely.html">PHP 8.2 end of life</a> has the upgrade steps. More help is in our <a href="https://cloud-hosting-ai.blogspot.com/search/label/Backups%20%26%20Safety">backups and safety guides</a>.</p>
+<p>If the page comes back after you clean it, a back door is still there. Pay a professional at that point, or ask your host to move you to a fresh account with clean files.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is Cloudflare verification ever real?</b><br/>Yes. Many sites use it, and it may ask you to wait, tick a box or select a button. It does not need you to open Run, Terminal or PowerShell and paste a command.</p>
+<p><b>Did Cloudflare get hacked?</b><br/>Seeing this page does not mean that. The attacker copied the look of a Cloudflare check and placed it on a hacked website. The site can show it even if the owner has never used Cloudflare.</p>
+<p><b>A visitor ran the command. What should they do?</b><br/>They should run a full security scan right away and reset their passwords, ideally from a different device that is clean. If it is a work computer, they should tell their IT team immediately.</p>
+<p><b>Will deleting the strange plugin fix my site?</b><br/>It may stop the page from showing, but it does not tell you how the attacker got in. Check users, theme files, must-use plugins and core files too, and change every password.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://wordpress.org/documentation/article/faq-my-site-was-hacked/" rel="noopener" target="_blank">FAQ: My site was hacked, WordPress.org</a></li>
+<li><a href="https://www.ncsc.govt.nz/alerts/compromised-websites-serving-clickfix-pages/" rel="noopener" target="_blank">Compromised Websites Serving ClickFix Pages, NCSC New Zealand</a></li>
+<li><a href="https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/" rel="noopener" target="_blank">Interstitial Challenge Pages, Cloudflare docs</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique" rel="noopener" target="_blank">Think before you Click(Fix), Microsoft Security Blog</a></li>
+<li><a href="https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/" rel="noopener" target="_blank">Must-Use Plugins, WordPress Developer Resources</a></li>
+<li><a href="https://developer.wordpress.org/advanced-administration/security/application-passwords/" rel="noopener" target="_blank">Application Passwords, WordPress Developer Resources</a></li>
+<li><a href="https://developer.wordpress.org/news/2024/09/website-security-checks-wp-cli-for-site-owners-and-administrators/" rel="noopener" target="_blank">Website security checks with WP-CLI, WordPress Developer Blog</a></li>
+<li><a href="https://support.google.com/webmasters/answer/9044101?hl=en" rel="noopener" target="_blank">Security Issues report, Google Search Console Help</a></li>
+<li><a href="https://malcure.com/blog/malware-removal-guides/fake-cloudflare-verification-clickfix-wordpress-malware/" rel="noopener" target="_blank">Case details, Malcure (sells clean-up tools)</a></li>
+<li><a href="https://mysites.guru/blog/fake-cloudflare-captcha-wordpress-core-functions-php/" rel="noopener" target="_blank">Core file case, mySites.guru (sells site management tools)</a></li>
+</ul>
+<p><small>Facts checked on 16 December 2026 on the pages above. Malcure and mySites.guru are companies that sell WordPress tools; we used them only for where the code was found and have no link with them. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Cloudflare verification ever real?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many sites use it, and it may ask you to wait, tick a box or select a button. It does not need you to open Run, Terminal or PowerShell and paste a command."}}, {"@type": "Question", "name": "Did Cloudflare get hacked?", "acceptedAnswer": {"@type": "Answer", "text": "Seeing this page does not mean that. The attacker copied the look of a Cloudflare check and placed it on a hacked website. The site can show it even if the owner has never used Cloudflare."}}, {"@type": "Question", "name": "A visitor ran the command. What should they do?", "acceptedAnswer": {"@type": "Answer", "text": "They should run a full security scan right away and reset their passwords, ideally from a different device that is clean. If it is a work computer, they should tell their IT team immediately."}}, {"@type": "Question", "name": "Will deleting the strange plugin fix my site?", "acceptedAnswer": {"@type": "Answer", "text": "It may stop the page from showing, but it does not tell you how the attacker got in. Check users, theme files, must-use plugins and core files too, and change every password."}}]}</script>
