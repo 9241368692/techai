@@ -1,0 +1,67 @@
+<!--{"blog":"cloud","slot":"Morning","poster":"done","title":"PHP 8.2 End of Life: Check Your Version and Upgrade Safely","labels":["Hosting Guides","Backups & Safety"],"keyword":"PHP 8.2 end of life","keywords":["PHP 8.2 security support ends December 31 2026","how to check PHP version in cPanel","upgrade PHP version WordPress","which PHP version should I use","PHP 8.3 vs 8.4 vs 8.5","change PHP version in MultiPHP Manager"],"meta":"PHP 8.2 end of life is December 31, 2026. See how to check your site's PHP version, which version to pick, and how to switch in cPanel without breaking it.","topic_why":"Keyword plan 15 Dec 2026 Morning pick for cloud. PHP 8.2 security support ends in 16 days. No night draft existed for this slot, so this was written fresh in the day run from php.net, WordPress.org and cPanel documentation.","sources":["https://www.php.net/supported-versions.php","https://php.net/eol.php","https://www.php.net/archive/2026.php","https://www.php.net/manual/de/migration83.php","https://wordpress.org/about/requirements/","https://wordpress.org/support/update-php/","https://make.wordpress.org/hosting/handbook/compatibility/version/7-2/","https://wordpress.org/documentation/article/site-health-screen/","https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/","https://support.cpanel.net/hc/en-us/articles/4406413783959-How-does-PHP-inheritance-work"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/php-8-2-end-of-life-poster.jpg" alt="PHP 8.2 end of life: a row of dominoes with PHP 8.1 fallen, 8.2 tipping over and newer versions standing" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The PHP 8.2 end of life date is December 31, 2026. Your site will keep loading after that, but the PHP project will stop releasing security fixes for 8.2. Back up, update your plugins, then switch to PHP 8.3 or newer in your hosting panel.</p>
+
+<p>PHP is the programming language that runs WordPress and many other website tools. Your host installs it, and in most cases you choose the version. That choice is easy to forget about until a warning shows up in your dashboard.</p>
+
+<h2>What PHP 8.2 end of life means for your site</h2>
+<p>Each PHP version gets two years of full support and then two years of security fixes only. After that, php.net calls it "a release that is no longer supported" and tells users to upgrade as soon as possible. PHP 8.2 came out on December 8, 2022, so its four years are nearly up. PHP 8.1 reached the same point on December 31, 2025.</p>
+<p>The risk builds slowly. If someone finds a hole in PHP 8.2 next spring, the PHP project will not ship a fix for it. Plugin and theme makers can also drop old versions over time, which may leave you unable to update them.</p>
+
+<h2>PHP support dates: 8.2 to 8.6</h2>
+<p>These dates come from the <a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">supported versions table on php.net</a>.</p>
+<table>
+<tr><th>Version</th><th>Released</th><th>Bug fixes until</th><th>Security fixes until</th></tr>
+<tr><td>PHP 8.2</td><td>Dec 8, 2022</td><td>Dec 31, 2024</td><td><b>Dec 31, 2026</b></td></tr>
+<tr><td>PHP 8.3</td><td>Nov 23, 2023</td><td>Dec 31, 2025</td><td>Dec 31, 2027</td></tr>
+<tr><td>PHP 8.4</td><td>Nov 21, 2024</td><td>Dec 31, 2026</td><td>Dec 31, 2028</td></tr>
+<tr><td>PHP 8.5</td><td>Nov 20, 2025</td><td>Dec 31, 2027</td><td>Dec 31, 2029</td></tr>
+<tr><td>PHP 8.6</td><td>Nov 19, 2026</td><td>Dec 31, 2028</td><td>Dec 31, 2030</td></tr>
+</table>
+
+<h2>How to check your PHP version</h2>
+<p>In WordPress, go to Tools, then Site Health. The Status tab warns you when PHP is outdated. The Info tab has a Server section with details about your PHP setup.</p>
+<p>In cPanel, open MultiPHP Manager. It lists your domains and the PHP version each one uses. Check every domain, including old test sites and subdomains.</p>
+<p>You may see the word "inherit" next to a domain. That means you have not fixed a version for it, so it normally follows the server's default, which only your host can change. cPanel's documentation says its default profile includes PHP 8.1 and 8.2, so an inherited version could be an old one.</p>
+
+<h2>Which PHP version should you choose?</h2>
+<p>WordPress.org <a href="https://wordpress.org/about/requirements/" rel="noopener" target="_blank">recommends PHP 8.3 or greater</a>. The WordPress hosting handbook goes further for new installs of WordPress 7.2, released on December 8, 2026, and <a href="https://make.wordpress.org/hosting/handbook/compatibility/version/7-2/" rel="noopener" target="_blank">recommends PHP 8.4 or 8.5</a>.</p>
+<p>For most small sites, 8.4 is a sensible first try, with security fixes until the end of 2028. If a plugin you depend on is only tested up to 8.3, use 8.3 and plan another move before the end of 2027. PHP 8.6 is less than a month old. WordPress 7.2 supports it, but the handbook does not recommend it yet, so a business site can wait.</p>
+
+<h2>How to upgrade from PHP 8.2 without breaking your site</h2>
+<ol>
+<li><b>Take a full backup.</b> Save both files and database, and keep a copy away from your host. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">website backup checklist</a> has the cPanel and WordPress steps.</li>
+<li><b>Update everything else first.</b> Install pending updates for WordPress, your theme and your plugins.</li>
+<li><b>Check each plugin and theme.</b> Look for its supported PHP versions on its own page. Replace anything the maker has abandoned.</li>
+<li><b>Test on a staging copy.</b> Many hosts offer one. The PHP manual also advises testing before you change the version on a live site.</li>
+<li><b>Switch the version.</b> In cPanel's MultiPHP Manager, tick the domain, pick the version from the PHP Version menu and click Apply. Other panels have a similar setting, or your host's support team can do it.</li>
+<li><b>Test what earns you money.</b> Load the home page, log in, send yourself a contact form message and run a test order if you have a shop.</li>
+</ol>
+<p>Choose a quiet hour for step 5, and change one domain at a time so you know which switch caused a problem.</p>
+
+<h2>If the site breaks or the version is missing</h2>
+<p>Go back to the old version in the same menu, then look for the cause. A plugin or theme using code that the newer PHP has removed is a common one. WordPress.org suggests contacting your host or a web developer if you cannot find it, and <a href="https://wordpress.org/support/update-php/" rel="noopener" target="_blank">its PHP update guide</a> covers restoring your backup.</p>
+<p>If 8.3 or newer is not in the cPanel menu, your host has not installed it or has not made it available to your account. Ask when it will be. Also ask whether they will keep patching PHP 8.2 themselves after December 31, and get the answer in writing. A host with no plan for either is worth reconsidering at renewal. Our post on the <a href="https://host.wfhjob.in/2026/12/cpanel-price-increase-2027-what-it-means-for-your-hosting-bi.html">2027 cPanel price increase</a> and our other <a href="https://cloud-hosting-ai.blogspot.com/search/label/Hosting%20Guides">hosting guides</a> can help with that decision.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Will my website stop working on January 1, 2027?</b><br/>No. PHP 8.2 keeps running after its end-of-life date. What stops is the supply of security fixes from the PHP project, so any flaw found later stays open unless your host patches it.</p>
+<p><b>Which PHP version should I use for WordPress?</b><br/>WordPress.org recommends PHP 8.3 or greater. For new installs of WordPress 7.2, the WordPress hosting handbook recommends PHP 8.4 or 8.5. Pick the newest of these that your theme and plugins support.</p>
+<p><b>Can I skip from PHP 8.2 straight to 8.4 or 8.5?</b><br/>Yes, you can select any version your host offers. You then need to check the changes for each version in between, so test on a staging copy first.</p>
+<p><b>Can I go back if the new version breaks my site?</b><br/>Usually, yes. Choose the old version again in your hosting panel or ask your host to do it. Treat that as a short pause while you fix or replace the plugin that failed.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">Supported Versions, php.net</a></li>
+<li><a href="https://php.net/eol.php" rel="noopener" target="_blank">Unsupported Branches, php.net</a></li>
+<li><a href="https://www.php.net/archive/2026.php" rel="noopener" target="_blank">News Archive 2026, php.net</a></li>
+<li><a href="https://www.php.net/manual/de/migration83.php" rel="noopener" target="_blank">Migrating from PHP 8.2.x to PHP 8.3.x (German page), PHP Manual</a></li>
+<li><a href="https://wordpress.org/about/requirements/" rel="noopener" target="_blank">Requirements, WordPress.org</a></li>
+<li><a href="https://wordpress.org/support/update-php/" rel="noopener" target="_blank">Update your PHP today, WordPress.org</a></li>
+<li><a href="https://make.wordpress.org/hosting/handbook/compatibility/version/7-2/" rel="noopener" target="_blank">WordPress 7.2 Server Compatibility, WordPress Hosting Handbook</a></li>
+<li><a href="https://wordpress.org/documentation/article/site-health-screen/" rel="noopener" target="_blank">Site Health screen, WordPress.org</a></li>
+<li><a href="https://docs.cpanel.net/cpanel/software/multiphp-manager-for-cpanel/" rel="noopener" target="_blank">MultiPHP Manager for cPanel, cPanel documentation</a></li>
+<li><a href="https://support.cpanel.net/hc/en-us/articles/4406413783959-How-does-PHP-inheritance-work" rel="noopener" target="_blank">How does PHP inheritance work?, cPanel Support</a></li>
+</ul>
+<p><small>Facts checked on 15 December 2026 on the official pages above. We have not tested your theme or plugins, so check those with their makers. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will my website stop working on January 1, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "No. PHP 8.2 keeps running after its end-of-life date. What stops is the supply of security fixes from the PHP project, so any flaw found later stays open unless your host patches it."}}, {"@type": "Question", "name": "Which PHP version should I use for WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "WordPress.org recommends PHP 8.3 or greater. For new installs of WordPress 7.2, the WordPress hosting handbook recommends PHP 8.4 or 8.5. Pick the newest of these that your theme and plugins support."}}, {"@type": "Question", "name": "Can I skip from PHP 8.2 straight to 8.4 or 8.5?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can select any version your host offers. You then need to check the changes for each version in between, so test on a staging copy first."}}, {"@type": "Question", "name": "Can I go back if the new version breaks my site?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Choose the old version again in your hosting panel or ask your host to do it. Treat that as a short pause while you fix or replace the plugin that failed."}}]}</script>
