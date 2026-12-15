@@ -17,3 +17,7 @@ Skip: posts published manually (e.g. Qwen4 draft), trust pages.
 2026-12-14 | posts/2026-12-10-am-fake-discount-sale-check.html | done
 2026-12-14 | posts/2026-12-10-am-google-december-2026-core-update-small-business.html | done
 Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/archive/2026-12-09-spot-fake-wfh-jobs.html skipped: not in blogger/url-map.json and not built by the site (not live), and they have no image.
+2026-12-15 | posts/2026-12-10-am-ncs-portal-free-government-job-site-guide.html | done
+2026-12-15 | posts/2026-12-10-am-nsp-scholarship-2026-27-last-date-otr-steps.html | done
+2026-12-15 | posts/2026-12-10-am-web-hosting-renewal-price-india.html | done
+2026-12-15 | posts/2026-12-10-pm-data-entry-work-from-home-real-or-fake.html | done
