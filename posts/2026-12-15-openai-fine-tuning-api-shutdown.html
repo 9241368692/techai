@@ -27,7 +27,7 @@
 <p>Yes, for now. OpenAI says you can keep using each fine-tuned model ID for inference through the Chat Completions and Responses APIs until its base model shuts down. Fine-tuned versions follow the same schedule as the model they were built on.</p>
 <p>That makes the base model's date the one that matters. Here are the dates OpenAI lists:</p>
 <table>
-<tr><th>Base model</th><th>Shutdown date</th><th>Status on Dec 14, 2026</th></tr>
+<tr><th>Base model</th><th>Shutdown date</th><th>Status on Dec 15, 2026</th></tr>
 <tr><td>gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini</td><td>January 14, 2027</td><td>Still running</td></tr>
 <tr><td>o4-mini (including ft-o4-mini-2025-04-16)</td><td>October 23, 2026</td><td>Already shut down</td></tr>
 <tr><td>gpt-3.5-turbo</td><td>October 23, 2026</td><td>Already shut down</td></tr>
@@ -66,5 +66,5 @@
 <ul>
 <li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">Deprecations, OpenAI API documentation</a></li>
 </ul>
-<p><small>Facts checked on 14 December 2026 against OpenAI's deprecations page. Dates and model names change often, so confirm on the official page before you change production code. This is general information, not advice for your particular app.</small></p>
+<p><small>Facts checked on 15 December 2026 against OpenAI's deprecations page. Dates and model names change often, so confirm on the official page before you change production code. This is general information, not advice for your particular app.</small></p>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does the OpenAI fine-tuning API shut down?","acceptedAnswer":{"@type":"Answer","text":"OpenAI's deprecations page lists December 15, 2026. From that date it stops accepting new self-serve fine-tuning jobs and removes the Fine-tuning tab from the dashboard. OpenAI gave notice on May 7, 2026."}},{"@type":"Question","name":"What happens to my fine-tuned model?","acceptedAnswer":{"@type":"Answer","text":"It keeps working for inference until its base model shuts down. OpenAI says fine-tuned versions follow the same schedule as the base model."}},{"@type":"Question","name":"Can I still use a fine-tuned GPT-4o after December 15?","acceptedAnswer":{"@type":"Answer","text":"Yes, until the gpt-4o shutdown on January 14, 2027. After that date, plan to move to another model."}},{"@type":"Question","name":"Can I check my fine-tuning job history after the shutdown?","acceptedAnswer":{"@type":"Answer","text":"No. OpenAI says you will not be able to check job status or history in the dashboard or through the API, so save your job, file and checkpoint IDs first."}}]}</script>
