@@ -1,0 +1,21 @@
+name: Live SEO + analytics audit (read-only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for h in www tech shop learn grow safe host; do
+            u=https://$h.wfhjob.in/
+            body=$(curl -s -m 20 -A 'Mozilla/5.0' $u)
+            hdr=$(curl -sI -m 20 -A 'Mozilla/5.0' $u | tr -d '\r' | grep -i -E '^(HTTP|x-robots-tag|content-type)' | tr '\n' ' ')
+            echo "$h | $hdr | ga=$(echo "$body" | grep -c 'G-XD6TLW669Q') | noindex=$(echo "$body" | grep -ci 'noindex') | canonical=$(echo "$body" | grep -o "rel='canonical' href='[^']*'" | head -1) | sitemapURLs=$(curl -s -m 20 $u/sitemap.xml | grep -o '<loc>' | wc -l) | robots=$(curl -s -m 20 ${u}robots.txt | tr '\n' ' ')"
+          done
+          echo "--- old blogspot hosts still serving? ---"
+          for b in techailatest workfromhomejobsai e-commerce-techai education-skills-techai digitalmarketing-techai cybersecuritykios cloud-hosting-ai; do
+            echo "$b: $(curl -s -o /dev/null -m 20 -A 'Mozilla/5.0' -w '%{http_code} %{redirect_url}' https://$b.blogspot.com/) ga-new=$(curl -s -m 20 -A 'Mozilla/5.0' https://$b.blogspot.com/ | grep -c 'G-XD6TLW669Q') canon-new=$(curl -s -m 20 -A 'Mozilla/5.0' https://$b.blogspot.com/ | grep -c 'wfhjob.in')"
+          done
