@@ -21,3 +21,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-15 | posts/2026-12-10-am-nsp-scholarship-2026-27-last-date-otr-steps.html | done
 2026-12-15 | posts/2026-12-10-am-web-hosting-renewal-price-india.html | done
 2026-12-15 | posts/2026-12-10-pm-data-entry-work-from-home-real-or-fake.html | done
+2026-12-16 | posts/2026-12-10-pm-fake-scholarship-scam-checks.html | done
+2026-12-16 | posts/2026-12-10-pm-fake-shopping-website-check.html | done
+2026-12-16 | posts/2026-12-10-pm-gpt-6-2-astra-sol-explained.html | done
+2026-12-16 | posts/2026-12-10-pm-new-year-greeting-link-scam-whatsapp.html | done
