@@ -1,0 +1,84 @@
+<!--{"blog":"techai","title":"DeepSeek V4.1 Flash Price and Peak Hours (Dec 2026)","labels":["Free & Pricing","DeepSeek"],"slot":"Morning","keyword":"DeepSeek V4.1 Flash price","keywords":["DeepSeek peak hours in US time","DeepSeek V4.1 Flash 1214","DeepSeek off-peak pricing","deepseek-flash API price per million tokens","DeepSeek V4 Flash retired"],"meta":"DeepSeek V4.1 Flash price: $0.15 input and $0.60 output per million tokens off-peak, double at peak. Peak hours in Eastern, Pacific, UK and Sydney time.","topic_why":"DeepSeek updated V4.1 Flash to the 1214 version on 14 December and its pricing page splits prices by UTC peak hours, which US readers rarely convert; our blog has no DeepSeek guide yet.","sources":["https://api-docs.deepseek.com/quick_start/pricing/","https://www.deepseek.com/en/news/deepseek-v4-1-flash/","https://api-docs.deepseek.com/news/news260910"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/deepseek-v4-1-flash-price-peak-hours-poster.jpg" alt="DeepSeek V4.1 Flash price: $0.15 input and $0.60 output per million tokens off-peak, with peak hours" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The DeepSeek V4.1 Flash price is $0.15 per million input tokens and $0.60 per million output tokens at off-peak times, and exactly double ($0.30 and $1.20) during peak hours, which DeepSeek lists in UTC on weekdays only.</p>
+
+<h2>DeepSeek V4.1 Flash quick facts</h2>
+<table>
+<tr><th>Maker</th><td>DeepSeek</td></tr>
+<tr><th>API model name</th><td>deepseek-flash, served by DeepSeek-V4.1-Flash-1214</td></tr>
+<tr><th>Context window</th><td>1M tokens</td></tr>
+<tr><th>Maximum output</th><td>384K tokens (one figure is shown for the model row)</td></tr>
+<tr><th>Modes</th><td>Thinking (the default) and non-thinking; image input is marked as supported</td></tr>
+<tr><th>Price, off-peak, per 1M tokens</th><td>$0.15 input (cache miss), $0.003 input (cache hit), $0.60 output</td></tr>
+<tr><th>Price, peak, per 1M tokens</th><td>$0.30 input (cache miss), $0.006 input (cache hit), $1.20 output</td></tr>
+<tr><th>Official pages</th><td><a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noopener" target="_blank">DeepSeek pricing page</a> · <a href="https://www.deepseek.com/en/news/deepseek-v4-1-flash/" rel="noopener" target="_blank">DeepSeek V4.1 Flash announcement</a></td></tr>
+</table>
+<p>DeepSeek's pricing page shows dollars without a currency code, and we have not converted anything.</p>
+
+<h2>What is DeepSeek V4.1 Flash 1214?</h2>
+<p>DeepSeek announced V4.1 Flash on September 10, 2026 and describes it as a mixture-of-experts model with 552 billion parameters. A banner on DeepSeek's docs now says the model was updated to version V4.1-Flash-1214, and the docs list that release under December 14, 2026. DeepSeek's pricing page says the way you call it has not changed: you set the model name to <b>deepseek-flash</b>.</p>
+<p>The older names deepseek-v4-flash and deepseek-v4-flash-vision-exp still work, but DeepSeek calls those models retired. Requests sent to them are answered by V4.1-Flash-1214 and billed at the Flash price. If your code still uses an old name, switch it to deepseek-flash so you know what you are calling.</p>
+
+<h2>When are DeepSeek's peak hours in US time?</h2>
+<p>DeepSeek defines peak hours as 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday through Friday, excluding Chinese public holidays. Every other hour is off-peak, including all of Saturday and Sunday. We converted the windows below for December, when the US is on standard time. The conversion is ours, so check it against a clock you trust before you schedule a large job.</p>
+<table>
+<tr><th>Your time zone (December)</th><th>Peak window 1</th><th>Peak window 2</th></tr>
+<tr><td>US Eastern (UTC-5)</td><td>Sunday to Thursday, 8 PM to 11 PM</td><td>Monday to Friday, 1 AM to 5 AM</td></tr>
+<tr><td>US Pacific (UTC-8)</td><td>Sunday to Thursday, 5 PM to 8 PM</td><td>Sunday to Thursday, 10 PM to 2 AM (ending after midnight)</td></tr>
+<tr><td>UK (GMT)</td><td>Monday to Friday, 1 AM to 4 AM</td><td>Monday to Friday, 6 AM to 10 AM</td></tr>
+<tr><td>Sydney (UTC+11)</td><td>Monday to Friday, 12 PM to 3 PM</td><td>Monday to Friday, 5 PM to 9 PM</td></tr>
+</table>
+<p>Canada follows the Eastern and Pacific rows. When your clocks change, the windows shift by an hour, because DeepSeek's schedule stays fixed in UTC.</p>
+<p>The pattern is easy to miss. A typical US workday, 9 AM to 5 PM Eastern, falls entirely in off-peak hours. UK and Australian business hours, on the other hand, run into peak pricing.</p>
+
+<h2>How much does DeepSeek V4.1 Flash cost for a real job?</h2>
+<p>Take a day when your app sends 4 million input tokens (none cached) and gets 1 million output tokens back.</p>
+<ul>
+<li><b>Off-peak:</b> 4 x $0.15 + 1 x $0.60 = <b>$1.20</b></li>
+<li><b>Peak:</b> 4 x $0.30 + 1 x $1.20 = <b>$2.40</b></li>
+</ul>
+<p>Cached input is far cheaper at $0.003 per million off-peak. It applies when you resend text DeepSeek has already seen, such as the same long instructions at the start of every request. A token is roughly a short word or a piece of one.</p>
+
+<h2>Is DeepSeek V4.1 Flash free?</h2>
+<p>We did not find a free tier or free credits on the two DeepSeek pages we read. Treat the API as pay-as-you-go until DeepSeek says otherwise on its own site. We also could not open the model's Hugging Face page, so we say nothing here about its license or whether you can download the weights.</p>
+
+<h2>Limits and things to check</h2>
+<ul>
+<li><b>The Pro name is unclear.</b> DeepSeek's September announcement said deepseek-v4-pro requests would be routed to V4.1 Flash at Flash rates until a V4.1 Pro launches. The pricing page still lists deepseek-v4-pro with its own, higher prices ($1.32 input and $3.96 output at peak). If you use that name, watch your bill and ask DeepSeek which rate applies.</li>
+<li><b>Prices change.</b> DeepSeek's pricing page shows no "last updated" date, so recheck it before you plan a budget.</li>
+<li><b>Holiday rule.</b> Chinese public holidays are off-peak for the whole day, so the schedule is not identical every week.</li>
+<li><b>Rate limit.</b> The page lists a concurrency limit of 2500 for deepseek-flash.</li>
+<li><b>Check the output.</b> Any model can be wrong, so verify facts, numbers and anything medical, legal or about money.</li>
+</ul>
+
+<h2>Who should use DeepSeek V4.1 Flash?</h2>
+<table>
+<tr><th>If you…</th><th>Then</th></tr>
+<tr><td>Run batch jobs such as summaries or data cleanup</td><td>Schedule them in off-peak windows. The same job costs half as much.</td></tr>
+<tr><td>Work in a US daytime time zone</td><td>You mostly pay off-peak rates already, so there is little to optimize.</td></tr>
+<tr><td>Work in the UK or Australia</td><td>Move non-urgent jobs to evenings or weekends in your time zone.</td></tr>
+<tr><td>Only chat and write occasionally</td><td>You do not need an API. A chat app is simpler. See our guides to <a href="https://techailatest.blogspot.com/2026/12/google-gemini-explained-december-2026.html">Google Gemini</a> and <a href="https://techailatest.blogspot.com/2026/12/gpt-6-3-astra-price-and-access-explained-dec-2026.html">GPT-6.3 Astra</a>.</td></tr>
+</table>
+<p>Looking at other models you can run yourself? Read our guides to <a href="https://techailatest.blogspot.com/2026/12/mistral-large-4-explained-december-2026.html">Mistral Large 4</a> and the <a href="https://techailatest.blogspot.com/2026/12/qwen4-35b-a3b-explained-december-2026.html">Qwen4-35B-A3B open model</a>.</p>
+
+<h2>How to try DeepSeek V4.1 Flash</h2>
+<ol>
+<li>Open DeepSeek's <a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noopener" target="_blank">pricing page</a> and confirm the current rates and peak hours.</li>
+<li>In your API request, set the model name to <b>deepseek-flash</b>.</li>
+<li>Run a small test in an off-peak window and check the cost shown for your account before scaling up.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<p><b>What is the DeepSeek V4.1 Flash price?</b><br/>Off-peak, DeepSeek lists $0.15 per million input tokens, $0.003 for cached input and $0.60 per million output tokens. Peak prices are double: $0.30, $0.006 and $1.20.</p>
+<p><b>What are DeepSeek's peak hours in US time?</b><br/>Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays. In US Eastern time in December, that is Sunday to Thursday 8 PM to 11 PM and Monday to Friday 1 AM to 5 AM.</p>
+<p><b>Is DeepSeek cheaper on weekends?</b><br/>Yes. DeepSeek says all hours outside the weekday peak windows are off-peak, which includes the whole weekend and Chinese public holidays.</p>
+<p><b>What is deepseek-flash?</b><br/>It is the API name for DeepSeek V4.1 Flash. DeepSeek says it is now served by version V4.1-Flash-1214, and that the older deepseek-v4-flash names are retired.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noopener" target="_blank">Models and pricing, DeepSeek API docs</a></li>
+<li><a href="https://www.deepseek.com/en/news/deepseek-v4-1-flash/" rel="noopener" target="_blank">DeepSeek-V4.1-Flash announcement, DeepSeek</a></li>
+<li><a href="https://api-docs.deepseek.com/news/news260910" rel="noopener" target="_blank">DeepSeek-V4.1-Flash release notes, DeepSeek API docs</a></li>
+</ul>
+<p><small>Facts checked on 16 December 2026 against DeepSeek's pricing page and release notes. Both pages were read as stored copies from 15 and 16 December, and we could not open the V4.1-Flash-1214 release note itself, so details of what changed in 1214 are not covered. Time zone conversions are our own. Prices and plans change often, so confirm on the official pages before you pay or build.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the DeepSeek V4.1 Flash price?","acceptedAnswer":{"@type":"Answer","text":"Off-peak, DeepSeek lists $0.15 per million input tokens, $0.003 for cached input and $0.60 per million output tokens. Peak prices are double: $0.30, $0.006 and $1.20."}},{"@type":"Question","name":"What are DeepSeek's peak hours in US time?","acceptedAnswer":{"@type":"Answer","text":"Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays. In US Eastern time in December, that is Sunday to Thursday 8 PM to 11 PM and Monday to Friday 1 AM to 5 AM."}},{"@type":"Question","name":"Is DeepSeek cheaper on weekends?","acceptedAnswer":{"@type":"Answer","text":"Yes. DeepSeek says all hours outside the weekday peak windows are off-peak, which includes the whole weekend and Chinese public holidays."}},{"@type":"Question","name":"What is deepseek-flash?","acceptedAnswer":{"@type":"Answer","text":"It is the API name for DeepSeek V4.1 Flash. DeepSeek says it is now served by version V4.1-Flash-1214, and that the older deepseek-v4-flash names are retired."}}]}</script>
