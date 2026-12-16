@@ -1,0 +1,79 @@
+<!--{"blog":"marketing","slot":"Evening","poster":"pending","title":"GA4 Generative AI Report: Why You May Not See It","labels":["Analytics"],"keyword":"GA4 generative AI report","keywords":["AI Overviews clicks in Search Console","AI Mode traffic GA4","why can't I see the generative AI report","link Search Console to GA4","track AI search traffic","publish Search Console collection GA4"],"meta":"Can't find the GA4 generative AI report? Link Search Console, publish the collection, and learn what its AI Overviews and AI Mode clicks can tell you.","topic_why":"Keyword plan pick. Google announced the report on December 10, 2026, and most coverage is for SEO teams. Owners first need to know why the report is missing and how to turn it on.","sources":["https://support.google.com/analytics/answer/19061024?hl=en","https://support.google.com/analytics/answer/10737381?hl=en","https://support.google.com/analytics/answer/10460557?hl=en","https://support.google.com/analytics/answer/9164320?hl=en","https://support.google.com/webmasters/answer/16984139?hl=en","https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports"]}-->
+<p><img src="POSTER_URL" alt="GA4 generative AI report showing where to find AI Overviews and AI Mode clicks" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The GA4 generative AI report shows how often Google's AI Overviews and AI Mode displayed your pages and sent you clicks. If you can't see it, Search Console is probably not linked to Google Analytics, or its group of reports is still unpublished. Both are free to fix if you have the right access.</p>
+
+<p>Google announced the report on <a href="https://support.google.com/analytics/answer/9164320?hl=en" rel="noopener" target="_blank">December 10, 2026</a>. Once it is switched on, open <b>Reports</b>, expand <b>Search Console</b> and choose <b>Generative AI</b>.</p>
+
+<h2>Why can't I see the GA4 generative AI report?</h2>
+<p>Work down this table in order. The first two rows are setup steps that every new link needs.</p>
+<table>
+<tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr>
+<tr><td>No Search Console entry in Reports</td><td>Search Console is not linked</td><td>Link it (steps below)</td></tr>
+<tr><td>Linked, but still no entry</td><td>The Search Console collection is unpublished, which is the default</td><td>Publish it from Library</td></tr>
+<tr><td>No Library option</td><td>You don't have edit access</td><td>Ask an administrator or editor of the GA4 property</td></tr>
+<tr><td>Newest days are missing</td><td>Search Console data arrives 48 hours after it is collected</td><td>Check again in two days</td></tr>
+<tr><td>Nothing before spring 2026</td><td>The data begins on May 18, 2026</td><td>Pick a later start date</td></tr>
+<tr><td>Empty or almost empty</td><td>Few or no appearances in AI features</td><td>Check the same report in Search Console</td></tr>
+</table>
+<p>On the last row, <a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener" target="_blank">Search Console's help page</a> says a missing report usually means the site has not had enough impressions in AI features. It gives no number. The other cause it names is that the property was excluded from Search generative AI features, so ask whoever manages your site if they changed that setting.</p>
+
+<h2>How to link Search Console to GA4</h2>
+<p>You need two permissions on the same Google account: the Editor role in Google Analytics, and verified owner status in Search Console. If an agency set up your site, it may hold one of them.</p>
+<ol>
+<li>In Google Analytics, open <b>Admin</b>. Under <b>Product links</b>, click <b>Search Console links</b>.</li>
+<li>Click <b>Link</b>, then <b>Choose accounts</b>, and select your Search Console property.</li>
+<li>Click <b>Confirm</b>, then <b>Next</b>.</li>
+<li>Select the web data stream for your site, click <b>Next</b>, review and submit.</li>
+</ol>
+<p>Choose carefully, because <a href="https://support.google.com/analytics/answer/10737381?hl=en" rel="noopener" target="_blank">a link cannot be edited later</a>. You would have to delete it and make a new one. Each web stream links to one Search Console property only.</p>
+
+<h2>Publish the Search Console collection</h2>
+<p>A collection is GA4's name for a group of reports in the left menu. To show this one to everyone who uses the property:</p>
+<ol>
+<li>Open <b>Reports</b> and click <b>Library</b> at the bottom of the left menu.</li>
+<li>Find the <b>Search Console</b> card.</li>
+<li>Click the <b>More</b> menu on the card, then <b>Publish</b>.</li>
+</ol>
+<p>Only an <a href="https://support.google.com/analytics/answer/10460557?hl=en" rel="noopener" target="_blank">administrator or editor</a> can do this.</p>
+
+<h2>What AI Overviews and AI Mode numbers can you see?</h2>
+<p>The <a href="https://support.google.com/analytics/answer/19061024?hl=en" rel="noopener" target="_blank">report</a> has three numbers, and you can view them by page, country or device.</p>
+<ul>
+<li><b>Impressions:</b> how many times links to your site were shown in an AI feature on Google Search.</li>
+<li><b>Clicks:</b> how many times someone went to your site from one.</li>
+<li><b>CTR:</b> clicks divided by impressions. As a made-up example, 40 clicks from 2,000 impressions is a CTR of 2%.</li>
+</ul>
+<p>AI Overviews and AI Mode are counted together. The report does not list search queries either, so you can see which page was shown but not what the person asked.</p>
+
+<h2>What the report cannot tell you</h2>
+<p>It does not show whether AI visitors bought anything. Google keeps these numbers apart from sessions, active users and key events (GA4's name for actions such as a sale or a form).</p>
+<p>It also covers Google Search only. Search Console's version leaves out the Gemini app, and visits from other companies' chatbots are not part of it. Look for those under <b>Reports</b>, then <b>Acquisition</b>, then <b>Traffic acquisition</b>, where a chatbot's site may be listed as a source.</p>
+<p>Don't add the AI clicks to your normal Google Search clicks. Search Console says its AI report is built from the Web data in the main Performance report, so adding them would count the same visits twice.</p>
+
+<h2>A 10-minute monthly check for small businesses</h2>
+<ol>
+<li>Set the date range to last month and sort pages by clicks. Write down the top five.</li>
+<li>Note pages with many impressions and few clicks. The AI answer may already satisfy the searcher, so check that the page offers something more, such as prices, photos or a booking form.</li>
+<li>Open the Landing page report in GA4 and look up the same five pages. Compare their key events with the month before. This covers all visitors, so treat it only as a hint about AI traffic.</li>
+<li>Save the totals in a simple sheet. Search Console keeps only 16 months of data.</li>
+</ol>
+<p>With only a handful of clicks, one busy day can change the CTR a lot, so wait for a few months of data before you rewrite pages. Our <a href="https://grow.wfhjob.in/2026/12/ga4-year-over-year-comparison-a-simple-guide-for-owners.html">GA4 year over year comparison guide</a> covers the wider yearly check. You can also read <a href="https://digitalmarketing-techai.blogspot.com/p/how-we-review-tools.html">how we check marketing tools</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Where is the generative AI report in Google Analytics?</b><br/>Open Reports, expand Search Console and select Generative AI. The entry appears only after Search Console is linked and its collection is published in Library.</p>
+<p><b>Can GA4 separate AI Overviews from AI Mode?</b><br/>No. The report combines both. You can break the numbers down by page, country and device, but not by AI feature or by search query.</p>
+<p><b>How far back does the AI data go?</b><br/>It begins on May 18, 2026. If you pick an earlier start date, the report still has data only from May 18 onward.</p>
+<p><b>Can I see AI clicks without Google Analytics?</b><br/>Yes. Search Console has its own Generative AI performance report with clicks, impressions and CTR. Google says it has been available to all properties worldwide since August 31, 2026.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/19061024?hl=en" rel="noopener" target="_blank">Generative AI report, Analytics Help</a></li>
+<li><a href="https://support.google.com/analytics/answer/10737381?hl=en" rel="noopener" target="_blank">Connect Search Console to Google Analytics, Analytics Help</a></li>
+<li><a href="https://support.google.com/analytics/answer/10460557?hl=en" rel="noopener" target="_blank">Customize report navigation, Analytics Help</a></li>
+<li><a href="https://support.google.com/analytics/answer/9164320?hl=en" rel="noopener" target="_blank">What's new in Google Analytics, Analytics Help</a></li>
+<li><a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener" target="_blank">Generative AI performance report (Search), Search Console Help</a></li>
+<li><a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" rel="noopener" target="_blank">Introducing Search Generative AI performance reports, Google Search Central Blog</a></li>
+</ul>
+<p><small>Facts checked on 17 December 2026 on the Google pages above. The report is new and Google may change it. Disclosure: this guide was prepared with the help of an AI model and checked against these sources. No affiliate links.</small></p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the generative AI report in Google Analytics?","acceptedAnswer":{"@type":"Answer","text":"Open Reports, expand Search Console and select Generative AI. The entry appears only after Search Console is linked and its collection is published in Library."}},{"@type":"Question","name":"Can GA4 separate AI Overviews from AI Mode?","acceptedAnswer":{"@type":"Answer","text":"No. The report combines both. You can break the numbers down by page, country and device, but not by AI feature or by search query."}},{"@type":"Question","name":"How far back does the AI data go?","acceptedAnswer":{"@type":"Answer","text":"It begins on May 18, 2026. If you pick an earlier start date, the report still has data only from May 18 onward."}},{"@type":"Question","name":"Can I see AI clicks without Google Analytics?","acceptedAnswer":{"@type":"Answer","text":"Yes. Search Console has its own Generative AI performance report with clicks, impressions and CTR. Google says it has been available to all properties worldwide since August 31, 2026."}}]}</script>
