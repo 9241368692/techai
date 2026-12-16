@@ -1,0 +1,89 @@
+<!--{"blog":"techai","title":"Magenta RealTime 3: Can Your Mac Run Google's Free Music AI?","labels":["New Releases","Google Magenta"],"slot":"Evening","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/magenta-realtime-3-mac-poster.jpg","keyword":"Magenta RealTime 3","keywords":["Magenta RealTime 3 download","free AI music model","can I run Magenta RealTime 3 on my computer","Magenta RealTime 3 license","Magenta RealTime 3 vs RealTime 2","HelloA2A app"],"meta":"Magenta RealTime 3 is Google's free AI that plays along with you live. See which Macs can run it, how to download the app, and what the license allows.","topic_why":"Evening pick in the keyword plan: Google's Magenta team released it on 8 Dec 2026, and the official page rules out standard M-series Macs, which a buyer or hobbyist needs to know before downloading.","sources":["https://magenta.withgoogle.com/mrt3","https://magenta.withgoogle.com/magenta-realtime-3","https://huggingface.co/google/magenta-realtime-3","https://huggingface.co/google/magenta-realtime-3/tree/main","https://magenta.withgoogle.com/plugins"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/magenta-realtime-3-mac-poster.jpg" alt="Magenta RealTime 3 shown as a cassette tape: you play, it joins in, needs an M2 Max or M3 Pro Mac or newer" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Magenta RealTime 3 is a free, open music model from Google that listens to you play and adds live bass, drums or other parts. Google's Mac app needs an M2 Max or M3 Pro chip, or a newer Max or Pro. Macs with a standard M1 to M5 chip are not supported.</p>
+
+<h2>Magenta RealTime 3 quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Google's Magenta team</td></tr>
+<tr><th>Announced</th><td>December 8, 2026</td></tr>
+<tr><th>What it does</th><td>Plays along with live audio in real time</td></tr>
+<tr><th>App</th><td>HelloA2A, for Macs with Apple Silicon</td></tr>
+<tr><th>Model size</th><td>2.3 billion parameters</td></tr>
+<tr><th>Files on Hugging Face</th><td>13.7 GB for the whole model repository</td></tr>
+<tr><th>License</th><td>Apache 2.0 for the code, Creative Commons Attribution 4.0 for the model weights</td></tr>
+<tr><th>Price</th><td>Open download. We saw no price on Google's pages.</td></tr>
+</table>
+
+<h2>Can I run Magenta RealTime 3 on my computer?</h2>
+<p>Check your chip before you download anything. On a Mac, open the Apple menu and choose About This Mac. Then compare the chip name with Google's list:</p>
+<table>
+<tr><th>Your chip</th><th>Will the app run?</th></tr>
+<tr><td>M2 Max or a newer Max</td><td>Yes</td></tr>
+<tr><td>M3 Pro or a newer Pro</td><td>Yes</td></tr>
+<tr><td>M1 Max, M1 Pro or M2 Pro</td><td>Below the minimum Google lists</td></tr>
+<tr><td>Standard M1, M2, M3, M4 or M5</td><td>No. Google says these are not supported.</td></tr>
+<tr><td>Windows or Linux PC</td><td>Google's download page offers only a Mac app</td></tr>
+</table>
+<p>The launch post just says "MacBook" in its hardware table, so it is easy to assume any recent MacBook will do. The download page is stricter. Google does not list a minimum amount of memory or a macOS version there.</p>
+<p>Unofficial ports for Linux PCs with NVIDIA cards have already appeared on GitHub. Google did not make them and we have not tested them.</p>
+
+<h2>What does it do when you play?</h2>
+<p>You play guitar, hum a melody or send in audio from your music software. The model follows your harmony and rhythm and plays a part next to you. Most music generators work the other way: you type a prompt, wait, and get a finished song.</p>
+<p>You can steer it in a few ways:</p>
+<ul>
+<li>Pick a role, such as bass or drums.</li>
+<li>Set the style with words, like "flute", or with a short audio example.</li>
+<li>Turn up the Mirror knob to make it copy your playing more closely.</li>
+</ul>
+<p>It works in slices of 40 milliseconds and puts out stereo sound at 48 kHz. Everything runs on your laptop, and Google says you can use it with no internet connection.</p>
+
+<h2>How to download and try it</h2>
+<ol>
+<li>Confirm your chip is on the supported list above.</li>
+<li>Go to the <a href="https://magenta.withgoogle.com/mrt3" rel="noopener" target="_blank">official Magenta download page</a> and download HelloA2A, the Mac app. It comes as a zip file.</li>
+<li>Open the app and choose your microphone or audio interface as the input.</li>
+<li>Pick a role and a style, then start playing.</li>
+<li>If the part sounds early or late, adjust the offset calibration knob. Google added it because delay varies from one audio setup to another.</li>
+</ol>
+<p>With a microphone, use headphones. Otherwise the mic can pick up the AI's part along with yours. That tip is ours, not Google's.</p>
+<p>A plugin version for music software is marked "Coming Soon". For now, you can route sound from your music software into the app.</p>
+
+<h2>RealTime 3 vs RealTime 2</h2>
+<table>
+<tr><th></th><th>RealTime 2</th><th>RealTime 3</th></tr>
+<tr><td>You control it with</td><td>MIDI, text or audio prompts</td><td>Live audio, plus text or audio prompts</td></tr>
+<tr><td>Model sizes</td><td>2.4B and 230M</td><td>2.3B only</td></tr>
+<tr><td>Best suited to</td><td>Building and playing AI instruments</td><td>Getting a live backing part</td></tr>
+</table>
+<p>RealTime 2 is still listed on Magenta's site. If you play from a MIDI keyboard and want the AI to be the instrument, look at that one first.</p>
+
+<h2>What does the license let you do?</h2>
+<p>The model weights use Creative Commons Attribution 4.0, so credit Google if you share them or build on them. As for the music, the model card says Google "claims no rights in outputs you generate". You are responsible for what you make, and the card tells users not to create anything that infringes someone else's copyright.</p>
+
+<h2>Limits to know first</h2>
+<ul>
+<li><b>No real singing.</b> It learned from mostly instrumental stock music, about 71,000 hours. Any vocal sounds tend to have no words.</li>
+<li><b>Some genres will be weaker.</b> Google says genre coverage has the same kind of gaps as the first version.</li>
+<li><b>It won't plan a whole song.</b> Controls for song structure are listed as future work.</li>
+<li><b>No published test results yet.</b> Google says a technical report is coming, so treat quality claims with care.</li>
+</ul>
+
+<h2>Who should try it?</h2>
+<p>It suits a solo musician who already owns a supported MacBook Pro and wants something to jam with. Buying a new Mac only for this would be hard to justify while the app is this new. If you need a finished track with lyrics, this is the wrong tool.</p>
+<p>Using AI for pictures, video or design instead? See our guides to <a href="https://techailatest.blogspot.com/2026/12/flux-31-video-price-and-features.html">FLUX 3.1 Video pricing</a> and <a href="https://tech.wfhjob.in/2026/12/canva-cora-free-plan-limits-explained-december-2026.html">Canva Cora's free plan limits</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is Magenta RealTime 3 free?</b><br/>Google offers the Mac app and the model weights as open downloads, and we saw no price on its pages. The weights use the Creative Commons Attribution 4.0 license.</p>
+<p><b>Does Magenta RealTime 3 work on a MacBook Air?</b><br/>No, not on models with a standard M1 to M5 chip. Google lists M2 or higher for Max chips and M3 or higher for Pro chips, and says the standard series is not supported.</p>
+<p><b>Is there a Windows version?</b><br/>Google's download page offers only a Mac app. Some developers have posted unofficial ports, but Google did not make them.</p>
+<p><b>Can I use the music I make with it?</b><br/>Google says it claims no rights in what you generate. You are still responsible for the result, including making sure it does not infringe anyone's copyright.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://magenta.withgoogle.com/mrt3" rel="noopener" target="_blank">Magenta RealTime 3 download page and Mac requirements, Google Magenta</a></li>
+<li><a href="https://magenta.withgoogle.com/magenta-realtime-3" rel="noopener" target="_blank">Launch post, Google Magenta</a></li>
+<li><a href="https://huggingface.co/google/magenta-realtime-3" rel="noopener" target="_blank">Model card, Google on Hugging Face</a></li>
+<li><a href="https://magenta.withgoogle.com/plugins" rel="noopener" target="_blank">Plugins and apps list, Google Magenta</a></li>
+</ul>
+<p><small>Facts checked on 16 December 2026 against Google's Magenta pages and the model card. The 13.7 GB figure is from the model's file page as saved on December 9. We have not tested the app. Requirements can change, so check the official page before you download. Disclosure: this guide was prepared with the help of Claude, an AI model made by Anthropic, a company that competes with Google.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Magenta RealTime 3 free?","acceptedAnswer":{"@type":"Answer","text":"Google offers the Mac app and the model weights as open downloads, and we saw no price on its pages. The weights use the Creative Commons Attribution 4.0 license."}},{"@type":"Question","name":"Does Magenta RealTime 3 work on a MacBook Air?","acceptedAnswer":{"@type":"Answer","text":"No, not on models with a standard M1 to M5 chip. Google lists M2 or higher for Max chips and M3 or higher for Pro chips, and says the standard series is not supported."}},{"@type":"Question","name":"Is there a Windows version?","acceptedAnswer":{"@type":"Answer","text":"Google's download page offers only a Mac app. Some developers have posted unofficial ports, but Google did not make them."}},{"@type":"Question","name":"Can I use the music I make with it?","acceptedAnswer":{"@type":"Answer","text":"Google says it claims no rights in what you generate. You are still responsible for the result, including making sure it does not infringe anyone's copyright."}}]}</script>
