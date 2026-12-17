@@ -1,0 +1,97 @@
+<!--{"blog": "techai", "title": "Amazon Ergo Price: Is It Free, and Can Your PC Run It?", "labels": ["Free & Pricing", "Amazon"], "slot": "Evening", "keyword": "Amazon Ergo price", "keywords": ["what is Amazon Ergo", "is Amazon Ergo free", "Amazon Ergo open weights license", "Amazon Ergo Bedrock pricing", "can I run Amazon Ergo on my computer"], "meta": "Amazon Ergo price explained: $1 input and $3 output per million tokens on Bedrock, free weights to download, the $20 million license rule and the file size.", "topic_why": "Amazon released Ergo on 1 December 2026; existing guides are written for engineers, and readers want to know the cost, who may use it free and whether a home PC can run it.", "sources": ["https://aws.amazon.com/products/ergo/pricing/", "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html", "https://aws.amazon.com/products/ergo/", "https://huggingface.co/Amazon-FMR/Ergo", "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/amazon-ergo-price-poster.jpg" alt="Amazon Ergo price: free 626 GB download, or $1 input and $3 output per million tokens on Bedrock" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The Amazon Ergo price on Amazon Bedrock is $1 per million input tokens and $3 per million output tokens. The model files are also free to download, and most people and businesses may use them commercially, but the smallest version is 626 GB, so a home PC cannot realistically run it.</p>
+
+<h2>Amazon Ergo quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Amazon</td></tr>
+<tr><th>Released</th><td>December 1, 2026</td></tr>
+<tr><th>Type</th><td>Open-weights text model, aimed at coding and AI agents</td></tr>
+<tr><th>Size</th><td>1.1 trillion parameters in total, 55 billion active per token</td></tr>
+<tr><th>Context window</th><td>1M tokens</td></tr>
+<tr><th>Maximum output</th><td>128K tokens</td></tr>
+<tr><th>Knowledge cutoff</th><td>June 2026</td></tr>
+<tr><th>Price per 1M tokens (global route)</th><td>$1.00 input, $0.03 cached input, $3.00 output</td></tr>
+<tr><th>Official pages</th><td><a href="https://aws.amazon.com/products/ergo/pricing/" rel="noopener" target="_blank">AWS Ergo pricing</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" rel="noopener" target="_blank">Bedrock model card</a> · <a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noopener" target="_blank">Hugging Face model card</a></td></tr>
+</table>
+
+<h2>What is Amazon Ergo?</h2>
+<p>Ergo is a language model that Amazon built mainly for writing software and for agents, which are programs that work through a task in several steps. "Open weights" means Amazon publishes the trained model files, so anyone with suitable hardware can run their own copy.</p>
+<p>You can also skip the download and pay to use Ergo on Amazon Bedrock, the AWS service for calling AI models. None of the pages we read mention a consumer chat app for it.</p>
+
+<h2>What is the Amazon Ergo price on Bedrock?</h2>
+<p>AWS lists prices in US dollars per million tokens. A token is roughly a short word or a piece of one. The rate depends on where AWS is allowed to process your request.</p>
+<table>
+<tr><th>Per 1M tokens</th><th>Global route</th><th>US-only route</th></tr>
+<tr><td>Input</td><td>$1.00</td><td>$1.10</td></tr>
+<tr><td>Output</td><td>$3.00</td><td>$3.30</td></tr>
+<tr><td>Cache read</td><td>$0.03</td><td>$0.033</td></tr>
+<tr><td>Cache write (30 minutes)</td><td>$1.25</td><td>$1.375</td></tr>
+</table>
+<p>The US-only route keeps processing in four US regions and costs 10% more. AWS does not offer Ergo inside one single region, so check this first if your company has data location rules.</p>
+<p>AWS lists the same rates for Standard, Flex and Batch, so sending a job as a batch does not make Ergo cheaper. A faster Turbo mode is in limited preview, and the pages we read show no price for it.</p>
+
+<h2>What would a real job cost?</h2>
+<p>Suppose an app sends 4 million input tokens, none of them cached, and gets 1 million output tokens back. This is our own arithmetic from the listed prices:</p>
+<table>
+<tr><th>Model</th><th>Listed price (input / output)</th><th>Same job</th></tr>
+<tr><td>Amazon Ergo, global route</td><td>$1.00 / $3.00</td><td>$7.00</td></tr>
+<tr><td>Amazon Ergo, US-only route</td><td>$1.10 / $3.30</td><td>$7.70</td></tr>
+<tr><td><a href="https://tech.wfhjob.in/2026/12/mistral-large-4-explained-december-2026.html">Mistral Large 4</a> (checked December 11)</td><td>$0.70 / $2.10</td><td>$4.90</td></tr>
+<tr><td><a href="https://tech.wfhjob.in/2026/12/deepseek-v4-1-flash-price-and-peak-hours-dec-2026.html">DeepSeek V4.1 Flash</a>, off-peak (checked December 17)</td><td>$0.15 / $0.60</td><td>$1.20</td></tr>
+</table>
+<p>The table compares price only. Models also use different numbers of tokens for the same task. Ergo always reasons before it answers, and Amazon's model card warns that this uses more output tokens on simple tasks.</p>
+
+<h2>Is Amazon Ergo free for commercial use?</h2>
+<p>For most users, yes. The <a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" rel="noopener" target="_blank">Amazon Ergo Open-Weights License</a> gives free permission to run, modify, share and sell the model, as long as you include the license with copies and follow Amazon's Acceptable Use Policy.</p>
+<p>One group needs a separate written agreement with Amazon first. It covers you if both of these are true:</p>
+<ul>
+<li>You or an affiliate run a "Model as a Service" business, meaning customers get access to AI models through an API or hosted endpoint, control what goes in, and receive what comes out.</li>
+<li>Your combined gross revenue, affiliates included, is over US$20 million in any 12 months in a row.</li>
+</ul>
+<p>The license says the rule does not apply to internal use, to research, or to using Ergo to power a feature in your own product, provided that is not part of a Model as a Service business. If your product sits close to that line, ask a lawyer to read the license. This summary is not legal advice.</p>
+
+<h2>Can you run Amazon Ergo on your own computer?</h2>
+<p>A regular PC or Mac is not a realistic home for it. Amazon publishes three main versions, and these are the download sizes on its Hugging Face pages:</p>
+<ul>
+<li>MXFP4, the smallest: 626 GB</li>
+<li>MXFP8: 1.17 TB</li>
+<li>BF16, the one Amazon points to for fine-tuning with Hugging Face Transformers: 2.22 TB</li>
+</ul>
+<p>Many laptops have 16 or 32 GB of memory. On a steady 100 Mbps connection, the smallest version alone would take about 14 hours to download. Amazon's card names two server tools that support Ergo, SGLang and vLLM, but gives no minimum hardware. Expect data-center equipment, and price it before you treat the free download as the cheap option.</p>
+
+<h2>Limits to know before you pay</h2>
+<ul>
+<li>Ergo is text only. It cannot read images, screenshots or diagrams.</li>
+<li>Reasoning cannot be turned off. The Bedrock card says effort settings from low to max are accepted but do not change how much the model reasons.</li>
+<li>Amazon says Ergo can give wrong answers with confidence, and that its first-attempt accuracy trails the strongest closed models.</li>
+<li>Amazon says Ergo leads US open-weight models on seven coding benchmarks. Those are Amazon's own results, and three of the seven are its internal tests.</li>
+</ul>
+
+<h2>Who should try Amazon Ergo?</h2>
+<p>It makes most sense for developers and small teams already on AWS who want a coding or agent model and like having the option to host it themselves later. If cost per token is your main concern, test <a href="https://tech.wfhjob.in/2026/12/deepseek-v4-1-flash-price-and-peak-hours-dec-2026.html">DeepSeek V4.1 Flash</a> or <a href="https://tech.wfhjob.in/2026/12/mistral-large-4-explained-december-2026.html">Mistral Large 4</a> on the same task first.</p>
+<p>If you only want to chat, write emails or ask questions about photos, Ergo is the wrong tool. Our guide to <a href="https://tech.wfhjob.in/2026/12/google-gemini-explained-december-2026.html">Google Gemini</a> covers an app with free access.</p>
+
+<h2>How to try it</h2>
+<ol>
+<li>Open the <a href="https://aws.amazon.com/products/ergo/pricing/" rel="noopener" target="_blank">AWS Ergo pricing page</a> and confirm today's rates.</li>
+<li>In Amazon Bedrock, use the profile <code>global.amazon.ergo-1.0</code>, or <code>us.amazon.ergo-1.0</code> to keep processing in the US.</li>
+<li>Run a few of your real tasks and look at the output tokens billed before you scale up.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<p><b>How much does Amazon Ergo cost?</b><br/>On Amazon Bedrock, Ergo costs $1.00 per million input tokens and $3.00 per million output tokens through the global route. The US-only route costs $1.10 and $3.30.</p>
+<p><b>Is Amazon Ergo free?</b><br/>The model files are free to download from Hugging Face, and the license allows commercial use. Running Ergo on Amazon Bedrock is paid, and we found no free tier on the AWS pages we read.</p>
+<p><b>Can I run Amazon Ergo on my computer?</b><br/>For a normal home PC, no. The smallest official download is 626 GB, far more than the memory in a typical laptop or gaming computer. Most people would use Ergo through Amazon Bedrock.</p>
+<p><b>Can Amazon Ergo read images?</b><br/>No. Amazon's model card says this release is text only, so it cannot read photos, screenshots or diagrams.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://aws.amazon.com/products/ergo/pricing/" rel="noopener" target="_blank">Amazon Ergo pricing, AWS</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" rel="noopener" target="_blank">Amazon Ergo-1.0 model card, Amazon Bedrock user guide</a></li>
+<li><a href="https://aws.amazon.com/products/ergo/" rel="noopener" target="_blank">Amazon Ergo product page and FAQ, AWS</a></li>
+<li><a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noopener" target="_blank">Amazon Ergo model card, Hugging Face</a></li>
+<li><a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md" rel="noopener" target="_blank">Amazon Ergo Open-Weights License, Hugging Face</a></li>
+</ul>
+<p><small>Facts checked on 17 December 2026 on the AWS and Hugging Face pages above. We read stored copies: the AWS pages dated 15 and 16 December, the license 16 December, and the pages for the two larger downloads 3 and 8 December. Amazon's launch post did not open, so nothing here relies on it. Prices and terms can change, so confirm them on the official pages before you pay or build.</small></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Amazon Ergo cost?", "acceptedAnswer": {"@type": "Answer", "text": "On Amazon Bedrock, Ergo costs $1.00 per million input tokens and $3.00 per million output tokens through the global route. The US-only route costs $1.10 and $3.30."}}, {"@type": "Question", "name": "Is Amazon Ergo free?", "acceptedAnswer": {"@type": "Answer", "text": "The model files are free to download from Hugging Face, and the license allows commercial use. Running Ergo on Amazon Bedrock is paid, and we found no free tier on the AWS pages we read."}}, {"@type": "Question", "name": "Can I run Amazon Ergo on my computer?", "acceptedAnswer": {"@type": "Answer", "text": "For a normal home PC, no. The smallest official download is 626 GB, far more than the memory in a typical laptop or gaming computer. Most people would use Ergo through Amazon Bedrock."}}, {"@type": "Question", "name": "Can Amazon Ergo read images?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amazon's model card says this release is text only, so it cannot read photos, screenshots or diagrams."}}]}</script>
