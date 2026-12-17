@@ -16,7 +16,7 @@
 <p>DeepSeek's pricing page shows dollars without a currency code, and we have not converted anything.</p>
 
 <h2>What is DeepSeek V4.1 Flash 1214?</h2>
-<p>DeepSeek announced V4.1 Flash on September 10, 2026 and describes it as a mixture-of-experts model with 552 billion parameters. A banner on DeepSeek's docs now says the model was updated to version V4.1-Flash-1214, and the docs list that release under December 14, 2026. DeepSeek's pricing page says the way you call it has not changed: you set the model name to <b>deepseek-flash</b>.</p>
+<p>DeepSeek's release notes list V4.1 Flash under September 10, 2026. A banner on DeepSeek's docs now says the model was updated to version V4.1-Flash-1214, and the docs list that release under December 14, 2026. DeepSeek's pricing page says the way you call it has not changed: you set the model name to <b>deepseek-flash</b>.</p>
 <p>The older names deepseek-v4-flash and deepseek-v4-flash-vision-exp still work, but DeepSeek calls those models retired. Requests sent to them are answered by V4.1-Flash-1214 and billed at the Flash price. If your code still uses an old name, switch it to deepseek-flash so you know what you are calling.</p>
 
 <h2>When are DeepSeek's peak hours in US time?</h2>
@@ -44,7 +44,7 @@
 
 <h2>Limits and things to check</h2>
 <ul>
-<li><b>The Pro name is unclear.</b> DeepSeek's September announcement said deepseek-v4-pro requests would be routed to V4.1 Flash at Flash rates until a V4.1 Pro launches. The pricing page still lists deepseek-v4-pro with its own, higher prices ($1.32 input and $3.96 output at peak). If you use that name, watch your bill and ask DeepSeek which rate applies.</li>
+<li><b>The Pro name is unclear.</b> DeepSeek's pricing page lists a separate model, deepseek-v4-pro, with higher prices ($1.32 input and $3.96 output per million tokens at peak). Do not assume it costs the same as Flash. Check the pricing page for the name you use.</li>
 <li><b>Prices change.</b> DeepSeek's pricing page shows no "last updated" date, so recheck it before you plan a budget.</li>
 <li><b>Holiday rule.</b> Chinese public holidays are off-peak for the whole day, so the schedule is not identical every week.</li>
 <li><b>Rate limit.</b> The page lists a concurrency limit of 2500 for deepseek-flash.</li>
@@ -57,9 +57,9 @@
 <tr><td>Run batch jobs such as summaries or data cleanup</td><td>Schedule them in off-peak windows. The same job costs half as much.</td></tr>
 <tr><td>Work in a US daytime time zone</td><td>You mostly pay off-peak rates already, so there is little to optimize.</td></tr>
 <tr><td>Work in the UK or Australia</td><td>Move non-urgent jobs to evenings or weekends in your time zone.</td></tr>
-<tr><td>Only chat and write occasionally</td><td>You do not need an API. A chat app is simpler. See our guides to <a href="https://techailatest.blogspot.com/2026/12/google-gemini-explained-december-2026.html">Google Gemini</a> and <a href="https://techailatest.blogspot.com/2026/12/gpt-6-3-astra-price-and-access-explained-dec-2026.html">GPT-6.3 Astra</a>.</td></tr>
+<tr><td>Only chat and write occasionally</td><td>You do not need an API. A chat app is simpler. See our guides to <a href="https://tech.wfhjob.in/2026/12/google-gemini-explained-december-2026-models-free-access-pla.html">Google Gemini</a> and <a href="https://tech.wfhjob.in/2026/12/gpt-6-3-astra-price-and-access-explained-dec-2026.html">GPT-6.3 Astra</a>.</td></tr>
 </table>
-<p>Looking at other models you can run yourself? Read our guides to <a href="https://techailatest.blogspot.com/2026/12/mistral-large-4-explained-december-2026.html">Mistral Large 4</a> and the <a href="https://techailatest.blogspot.com/2026/12/qwen4-35b-a3b-explained-december-2026.html">Qwen4-35B-A3B open model</a>.</p>
+<p>Looking at other models? Read our guide to <a href="https://tech.wfhjob.in/2026/12/mistral-large-4-explained-december-2026-open-weights-and-pri.html">Mistral Large 4</a>.</p>
 
 <h2>How to try DeepSeek V4.1 Flash</h2>
 <ol>
@@ -80,5 +80,5 @@
 <li><a href="https://www.deepseek.com/en/news/deepseek-v4-1-flash/" rel="noopener" target="_blank">DeepSeek-V4.1-Flash announcement, DeepSeek</a></li>
 <li><a href="https://api-docs.deepseek.com/news/news260910" rel="noopener" target="_blank">DeepSeek-V4.1-Flash release notes, DeepSeek API docs</a></li>
 </ul>
-<p><small>Facts checked on 16 December 2026 against DeepSeek's pricing page and release notes. Both pages were read as stored copies from 15 and 16 December, and we could not open the V4.1-Flash-1214 release note itself, so details of what changed in 1214 are not covered. Time zone conversions are our own. Prices and plans change often, so confirm on the official pages before you pay or build.</small></p>
+<p><small>Facts checked on 17 December 2026 against DeepSeek's pricing page and changelog. Both pages were read as stored copies dated 16 December, and we could not open the V4.1-Flash-1214 release note itself, so details of what changed in 1214 are not covered. Time zone conversions are our own. Prices and plans change often, so confirm on the official pages before you pay or build.</small></p>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the DeepSeek V4.1 Flash price?","acceptedAnswer":{"@type":"Answer","text":"Off-peak, DeepSeek lists $0.15 per million input tokens, $0.003 for cached input and $0.60 per million output tokens. Peak prices are double: $0.30, $0.006 and $1.20."}},{"@type":"Question","name":"What are DeepSeek's peak hours in US time?","acceptedAnswer":{"@type":"Answer","text":"Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays. In US Eastern time in December, that is Sunday to Thursday 8 PM to 11 PM and Monday to Friday 1 AM to 5 AM."}},{"@type":"Question","name":"Is DeepSeek cheaper on weekends?","acceptedAnswer":{"@type":"Answer","text":"Yes. DeepSeek says all hours outside the weekday peak windows are off-peak, which includes the whole weekend and Chinese public holidays."}},{"@type":"Question","name":"What is deepseek-flash?","acceptedAnswer":{"@type":"Answer","text":"It is the API name for DeepSeek V4.1 Flash. DeepSeek says it is now served by version V4.1-Flash-1214, and that the older deepseek-v4-flash names are retired."}}]}</script>
