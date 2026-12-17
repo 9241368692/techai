@@ -25,3 +25,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-16 | posts/2026-12-10-pm-fake-shopping-website-check.html | done
 2026-12-16 | posts/2026-12-10-pm-gpt-6-2-astra-sol-explained.html | done
 2026-12-16 | posts/2026-12-10-pm-new-year-greeting-link-scam-whatsapp.html | done
+2026-12-17 | posts/2026-12-10-pm-website-cost-india-small-business-2026.html | done
+2026-12-17 | posts/2026-12-10-pm-whatsapp-business-catalogue-setup.html | done
+2026-12-17 | posts/2026-12-11-am-bis-registration-number-check-electronics.html | done
+2026-12-17 | posts/2026-12-11-am-fake-government-app-apk-scam.html | done
