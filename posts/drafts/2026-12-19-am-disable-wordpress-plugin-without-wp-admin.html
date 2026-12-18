@@ -1,0 +1,79 @@
+<!--{"blog": "cloud", "slot": "Morning", "poster": "pending", "title": "How to Disable a WordPress Plugin Without wp-admin Access", "labels": ["Hosting Guides", "Backups & Safety"], "keyword": "disable WordPress plugin without wp-admin", "keywords": ["deactivate plugin without admin access", "disable all WordPress plugins from cPanel", "rename plugins folder WordPress", "wp plugin deactivate command", "WordPress recovery mode email", "locked out of WordPress after plugin update"], "meta": "Locked out after a bad update? Here is how to disable a WordPress plugin without wp-admin, using your host's file manager, WP-CLI or the database.", "topic_why": "Own keyword research: the plan's Morning idea (Popup Maker plugin malware) was dropped because Wordfence's advisory came back empty in this run, and the plan says to publish only if it opens. This evergreen guide answers the practical need behind that news. Most results come from a single host or plugin maker and cover only its own method; few explain that you must open the Plugins page before renaming the folder back.", "sources": ["https://wordpress.org/documentation/article/faq-troubleshooting/", "https://wordpress.org/documentation/article/recovery-mode/", "https://developer.wordpress.org/cli/commands/plugin/deactivate/", "https://www.hostinger.com/support/4411258-how-to-disable-wordpress-plugins-without-access-to-the-admin-page-at-hostinger/", "https://www.namecheap.com/support/knowledgebase/article.aspx/9555/2187/how-to-disable-wordpress-plugins", "https://jetpack.com/support/deactivate-a-plugin-or-theme-without-wp-admin-access/", "https://kinsta.com/knowledgebase/disable-wordpress-plugins/"]}-->
+<p><img src="POSTER_URL" alt="How to disable a WordPress plugin without wp-admin by renaming its folder in the file manager" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> To disable a WordPress plugin without wp-admin, open your host's file manager, go to wp-content/plugins and rename that plugin's folder, for example from plugin-name to plugin-name-off. WordPress can no longer find the plugin, so it stops loading. Nothing is deleted, and the rest of your site stays as it was.</p>
+
+<p>You usually need this when an update breaks the site and the login page shows an error. It also helps when you have been told to stay out of the dashboard until a plugin is fixed. Most people can do it from their hosting account without a developer.</p>
+
+<h2>Which method should you use?</h2>
+<table>
+<tr><th>Method</th><th>Good for</th><th>What you need</th></tr>
+<tr><td>Recovery Mode email</td><td>A plugin that crashed the site</td><td>The site's admin inbox</td></tr>
+<tr><td>Plugin switch in your hosting account</td><td>Turning one plugin off</td><td>A host that has this screen</td></tr>
+<tr><td>Rename the plugin folder</td><td>One plugin, on almost any host</td><td>File manager or FTP</td></tr>
+<tr><td>WP-CLI command</td><td>One plugin or all of them</td><td>Terminal or SSH access</td></tr>
+<tr><td>Edit the database</td><td>All plugins, when nothing else works</td><td>phpMyAdmin and a fresh backup</td></tr>
+</table>
+<p>Take a backup first if your host lets you. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">website backup checklist</a> shows what to copy.</p>
+
+<h2>Check your email for a Recovery Mode link</h2>
+<p>Since version 5.2, WordPress has had a safety net for fatal errors. When a plugin crashes a normal page load, WordPress emails the site administrator a special login link. If you log in through it, <a href="https://wordpress.org/documentation/article/recovery-mode/" rel="noopener" target="_blank">the faulty plugin is paused just for your session</a>, so you can open the Plugins page and deactivate it properly. Visitors keep seeing the error until you do.</p>
+<p>Look in spam too. WordPress warns that this email can go missing, because a plugin that handles your mail may not have loaded yet. If it never arrives, use one of the methods below.</p>
+
+<h2>Look for a plugin switch in your hosting account</h2>
+<p>Some hosts let you turn plugins off without opening WordPress.</p>
+<ul>
+<li>Hostinger: go to Websites, choose Manage site, then Updates. Under "Installed plugins", <a href="https://www.hostinger.com/support/4411258-how-to-disable-wordpress-plugins-without-access-to-the-admin-page-at-hostinger/" rel="noopener" target="_blank">use the toggle to disable or enable each one</a>. Agency Hosting plans do not have this page.</li>
+<li>Namecheap: in cPanel, open WordPress Manager by Softaculous and choose Manage Plugins. <a href="https://www.namecheap.com/support/knowledgebase/article.aspx/9555/2187/how-to-disable-wordpress-plugins" rel="noopener" target="_blank">On the Installed tab, switch off the toggle</a> in the Status column.</li>
+<li>Kinsta: in MyKinsta, go to Sites, then Plugins. Open the three-dot menu and <a href="https://kinsta.com/knowledgebase/disable-wordpress-plugins/" rel="noopener" target="_blank">choose "Deactivate plugin"</a>.</li>
+</ul>
+
+<h2>How to disable a WordPress plugin without wp-admin by renaming its folder</h2>
+<ol>
+<li>Log in to your hosting account and open File Manager. An FTP program such as FileZilla works too.</li>
+<li>Open your site's folder, then <code>wp-content</code>, then <code>plugins</code>. Each plugin has its own folder.</li>
+<li>Write down the exact name of the folder you want to switch off.</li>
+<li>Rename it by adding a few letters to the end. <a href="https://jetpack.com/support/deactivate-a-plugin-or-theme-without-wp-admin-access/" rel="noopener" target="_blank">Jetpack's support page</a> adds <code>.deactivate</code>, but any ending works.</li>
+<li>Try your site and the login page again.</li>
+<li>If you can log in, open the Plugins page. Jetpack says you will see a message that the plugin was deactivated because its file no longer exists.</li>
+</ol>
+<p>Open that Plugins page before you change the folder name back. WordPress records the plugin as deactivated at that point, and it stays off until you activate it yourself. Hostinger notes that restoring the original names will enable the plugins again, so a broken plugin could start running the moment you rename it.</p>
+
+<h3>If you do not know which plugin is the problem</h3>
+<p>Rename the whole <code>plugins</code> folder to <code>plugins.hold</code>. <a href="https://wordpress.org/documentation/article/faq-troubleshooting/" rel="noopener" target="_blank">WordPress's troubleshooting guide</a> says this disables every plugin. Log in, visit the Plugins page, then rename the folder back to <code>plugins</code>. Everything stays deactivated, and you can switch plugins on one at a time until the error returns.</p>
+<p>While all plugins are off, forms, the store checkout and any security plugin stop working too. Pick a quiet hour if the site is still partly up. Hostinger also tells Elementor users to leave the Elementor folder name alone and rename the other folders one by one.</p>
+
+<h2>Use WP-CLI or the database if you are comfortable with them</h2>
+<p>WP-CLI is the official command-line tool for WordPress, and many hosts include it. Run these from your site's folder:</p>
+<ul>
+<li>One plugin: <code>wp plugin deactivate plugin-name --skip-plugins --skip-themes</code></li>
+<li>All plugins: <code>wp plugin deactivate --all --skip-plugins --skip-themes</code></li>
+</ul>
+<p>Use the folder name as the plugin name. The two skip options stop WP-CLI from loading your plugins and theme, which helps when one of them is crashing. <a href="https://developer.wordpress.org/cli/commands/plugin/deactivate/" rel="noopener" target="_blank">The command reference</a> also lists <code>--exclude</code> for plugins you want to keep on. Do not add <code>--uninstall</code>, because that goes further and uninstalls the plugin.</p>
+<p>The database route turns everything off at once. Export a copy of the database first. Then open phpMyAdmin, select your WordPress database and find the <code>wp_options</code> table (the <code>wp_</code> part may be different on your site). In the row named <code>active_plugins</code>, change <code>option_value</code> to <code>a:0:{}</code> and click Go.</p>
+
+<h2>What if the plugin is still running?</h2>
+<p>Clear your host's cache and your browser cache, then look again. Namecheap warns that some plugins, such as caching ones, are hard-coded, and renaming the folder will not disable them. Must-use plugins are another exception. They live in a separate <code>mu-plugins</code> folder, and WP-CLI's skip option does not cover them. Your host may have put files there on purpose, so ask support before you touch it.</p>
+<p>If the error stays with every plugin off, the cause is probably the theme, the PHP version or the server. Our <a href="https://host.wfhjob.in/2026/12/php-8-2-end-of-life-check-your-version-and-upgrade-safely.html">PHP version guide</a> covers one common cause.</p>
+
+<h2>Disabling a plugin does not clean a hacked site</h2>
+<p>Switching off a bad plugin stops its code from loading. It does not remove extra admin accounts or files that an attacker added through it. If you suspect a hack, ask your host for a malware scan, check the list of administrators, and change your WordPress and hosting passwords. Our guide to the <a href="https://host.wfhjob.in/2026/12/fake-cloudflare-verification-on-wordpress-how-to-remove-it.html">fake Cloudflare verification hack</a> covers cleanup in more detail.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Will I lose my settings if I rename a plugin folder?</b><br/>Renaming only changes the folder's name. The plugin's files stay on the server, and its settings are normally kept in the database, which this step does not touch. Make a backup anyway before you change anything.</p>
+<p><b>Can I delete the plugin folder instead?</b><br/>Rename it first. A renamed folder is easy to put back, while a deleted one has to be reinstalled. Once the site works and you are sure you do not need the plugin, delete it from the Plugins page.</p>
+<p><b>How do I disable all WordPress plugins at once?</b><br/>Rename the wp-content/plugins folder to plugins.hold, or run wp plugin deactivate --all if you have WP-CLI. Log in and open the Plugins page, then rename the folder back to plugins. The plugins stay off until you activate them.</p>
+<p><b>What if I have no file manager or FTP access?</b><br/>Ask your host's support team to rename the folder for you. Give them the site address and the exact plugin name. On some managed plans you can also turn plugins off from the hosting account itself.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://wordpress.org/documentation/article/faq-troubleshooting/" rel="noopener" target="_blank">FAQ Troubleshooting, WordPress.org</a></li>
+<li><a href="https://wordpress.org/documentation/article/recovery-mode/" rel="noopener" target="_blank">Recovery Mode, WordPress.org</a></li>
+<li><a href="https://developer.wordpress.org/cli/commands/plugin/deactivate/" rel="noopener" target="_blank">wp plugin deactivate, WordPress Developer Resources</a></li>
+<li><a href="https://www.hostinger.com/support/4411258-how-to-disable-wordpress-plugins-without-access-to-the-admin-page-at-hostinger/" rel="noopener" target="_blank">Disable WordPress plugins without the admin page, Hostinger</a></li>
+<li><a href="https://www.namecheap.com/support/knowledgebase/article.aspx/9555/2187/how-to-disable-wordpress-plugins" rel="noopener" target="_blank">How to disable WordPress plugins, Namecheap</a></li>
+<li><a href="https://jetpack.com/support/deactivate-a-plugin-or-theme-without-wp-admin-access/" rel="noopener" target="_blank">Deactivate a plugin or theme without WP Admin access, Jetpack</a></li>
+<li><a href="https://kinsta.com/knowledgebase/disable-wordpress-plugins/" rel="noopener" target="_blank">How to disable WordPress plugins, Kinsta</a></li>
+</ul>
+<p><small>Facts checked on 19 December 2026 on the pages above. Hosts change their screens, so menu names may differ slightly. None of the links are affiliate links. See <a href="https://cloud-hosting-ai.blogspot.com/p/how-we-review-hosting.html">how we review hosting</a>. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will I lose my settings if I rename a plugin folder?", "acceptedAnswer": {"@type": "Answer", "text": "Renaming only changes the folder's name. The plugin's files stay on the server, and its settings are normally kept in the database, which this step does not touch. Make a backup anyway before you change anything."}}, {"@type": "Question", "name": "Can I delete the plugin folder instead?", "acceptedAnswer": {"@type": "Answer", "text": "Rename it first. A renamed folder is easy to put back, while a deleted one has to be reinstalled. Once the site works and you are sure you do not need the plugin, delete it from the Plugins page."}}, {"@type": "Question", "name": "How do I disable all WordPress plugins at once?", "acceptedAnswer": {"@type": "Answer", "text": "Rename the wp-content/plugins folder to plugins.hold, or run wp plugin deactivate --all if you have WP-CLI. Log in and open the Plugins page, then rename the folder back to plugins. The plugins stay off until you activate them."}}, {"@type": "Question", "name": "What if I have no file manager or FTP access?", "acceptedAnswer": {"@type": "Answer", "text": "Ask your host's support team to rename the folder for you. Give them the site address and the exact plugin name. On some managed plans you can also turn plugins off from the hosting account itself."}}]}</script>

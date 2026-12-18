@@ -1,0 +1,67 @@
+<!--{"blog": "cloud", "slot": "Evening", "poster": "pending", "title": "Let's Encrypt 64-Day Certificates: Will Your SSL Still Renew?", "labels": ["Hosting Guides", "Backups & Safety"], "keyword": "Let's Encrypt 64-day certificates", "keywords": ["Let's Encrypt certificate lifetime February 2027", "will my SSL renew automatically", "certbot renew every 60 days", "Let's Encrypt 45 days 2028", "how to test SSL renewal", "AutoSSL Let's Encrypt renewal"], "meta": "Let's Encrypt 64-day certificates start February 10, 2027. See if your free SSL will still renew, on shared hosting or a VPS, and what to fix now.", "topic_why": "Keyword plan's Evening idea, confirmed on Let's Encrypt's own pages. Ranking pages are written for server admins; this one splits the job into shared hosting (what to check and one question for the host) and VPS (four Certbot commands), and adds that expiry emails have ended.", "sources": ["https://letsencrypt.org/2026/10/07/64-day-certs", "https://letsencrypt.org/2025/12/02/from-90-to-45", "https://letsencrypt.org/docs/cert-lifetimes/", "https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended", "https://eff-certbot.readthedocs.io/en/stable/using.html", "https://certbot.eff.org/instructions?ws=nginx&os=snap", "https://docs.cpanel.net/whm/ssl-tls/manage-autossl/88/", "https://www.godaddy.com/en/help/what-is-autossl-40020?Preview=true", "https://www.inmotionhosting.com/support/website/ssl/auto-ssl-guide/"]}-->
+<p><img src="POSTER_URL" alt="Let's Encrypt 64-day certificates replacing 90-day ones from February 10, 2027" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Let's Encrypt 64-day certificates become the default on February 10, 2027, replacing today's 90-day ones. If your SSL renews automatically, you probably have nothing to change. The sites at risk are those that renew by hand or run a fixed "every 60 days" job, which would leave only four days to spare.</p>
+
+<p>Let's Encrypt is the free certificate service behind the padlock on many small sites. You may be using it without knowing, because many hosts install it for you. Check now, because visitors see a full-page security warning once a certificate runs out.</p>
+
+<h2>When do Let's Encrypt 64-day certificates start?</h2>
+<table>
+<tr><th>Date</th><th>What changes for a normal certificate</th></tr>
+<tr><td>Today</td><td>Lasts 90 days</td></tr>
+<tr><td>February 10, 2027</td><td>New and renewed certificates last 64 days</td></tr>
+<tr><td>May 11, 2027</td><td>The last 90-day certificate is expected to expire</td></tr>
+<tr><td>February 16, 2028</td><td>New and renewed certificates last 45 days</td></tr>
+</table>
+<p>The dates come from <a href="https://letsencrypt.org/2026/10/07/64-day-certs" rel="noopener" target="_blank">Let's Encrypt's October 2026 announcement</a> and its <a href="https://letsencrypt.org/2025/12/02/from-90-to-45" rel="noopener" target="_blank">earlier 45-day plan</a>. Let's Encrypt says it will not revoke valid ones as part of this change, so yours keeps its current expiry date and the next renewal after February 10 gets the shorter life.</p>
+<p>Let's Encrypt is moving ahead of an industry rule that <a href="https://letsencrypt.org/docs/cert-lifetimes/" rel="noopener" target="_blank">limits certificates to 47 days from March 15, 2029</a>. Paid certificates are shrinking as well, on a different schedule. Our post on the <a href="https://cloud-hosting-ai.blogspot.com/2026/12/ssl-certificate-validity-200-days-what.html">200-day SSL limit</a> covers those.</p>
+
+<h2>Why a fixed 60-day renewal is a problem</h2>
+<p>Many older setup guides told people to renew every 60 days. On a 90-day certificate that left 30 days to notice a failure. On a 64-day certificate it leaves four, and on a 45-day certificate the site would already have been broken for about two weeks.</p>
+<p>Let's Encrypt gives two better options. The first is a renewal program that supports ACME Renewal Information (ARI), which lets Let's Encrypt tell the program when to renew. The second is to renew about two thirds of the way through the certificate's life. For 64 days, that is around day 43.</p>
+
+<h2>If you are on shared hosting</h2>
+<p>Your host runs the renewals, so your job is to confirm that they work.</p>
+<ol>
+<li>Open your site, click the icon beside the address and view the certificate. Note the issuer and the expiry date. If the issuer is not Let's Encrypt, these dates do not apply to you. cPanel's own AutoSSL, for example, <a href="https://docs.cpanel.net/whm/ssl-tls/manage-autossl/88/" rel="noopener" target="_blank">uses Sectigo by default</a> and offers Let's Encrypt as an alternative.</li>
+<li>In cPanel, open SSL/TLS Status. Look for "AutoSSL Domain Validated" next to every domain and subdomain you use. GoDaddy says its <a href="https://www.godaddy.com/en/help/what-is-autossl-40020?Preview=true" rel="noopener" target="_blank">AutoSSL scans your account daily</a>.</li>
+<li>If a name shows an error, fix the cause before you run AutoSSL again. <a href="https://www.inmotionhosting.com/support/website/ssl/auto-ssl-guide/" rel="noopener" target="_blank">InMotion's guide</a> lists common ones: the domain points to another server, an old AAAA record is still there, or a security rule blocks the check.</li>
+<li>Ask support one question: "Are my Let's Encrypt certificates renewed automatically, and will that still work with 64-day certificates from February 10, 2027?"</li>
+</ol>
+<p>Check the expiry date again a few weeks before it arrives. If it has moved forward without you doing anything, renewal works.</p>
+
+<h2>If you run your own VPS with Certbot</h2>
+<p>Certbot is a common program for Let's Encrypt certificates on a server. Run these in order:</p>
+<ol>
+<li><code>certbot --version</code> shows your version. <a href="https://eff-certbot.readthedocs.io/en/stable/using.html" rel="noopener" target="_blank">Certbot's user guide</a> says that from 4.0.0 it renews when less than one third of the certificate's life remains. For 64 days, that means roughly the last 21 days. Older versions used a fixed 30 days before expiry.</li>
+<li><code>sudo certbot certificates</code> lists each certificate, its domains and its expiry date.</li>
+<li><code>sudo certbot renew --dry-run</code> tests renewal without replacing your real certificate.</li>
+<li><code>systemctl list-timers</code> shows scheduled jobs. <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener" target="_blank">Certbot's instructions</a> say the job may also be in <code>/etc/crontab</code> or <code>/etc/cron.*/*</code>.</li>
+</ol>
+<p>The job should run often. Certbot's sample cron line runs twice a day and does nothing until a certificate is due. If you find a script of your own that renews on a set day, replace it. Let's Encrypt suggests searching cron jobs and scripts for the numbers 83, 80 and 60.</p>
+<p>Certificates made with Certbot's <code>--manual</code> option do not renew by themselves unless you add an authentication script. Also make sure your web server reloads after each renewal, or it will keep serving the old certificate. Running a server means owning jobs like this one, which is worth weighing in the <a href="https://host.wfhjob.in/2026/12/vps-vs-shared-hosting-for-small-business-when-to-upgrade.html">VPS vs shared hosting</a> choice.</p>
+
+<h2>Set up an expiry alert, because the emails have stopped</h2>
+<p>Let's Encrypt used to email people before a certificate ran out. <a href="https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended" rel="noopener" target="_blank">That service ended on June 4, 2025</a>, so a failed renewal can go unnoticed until a visitor complains. Let's Encrypt recommends a monitoring service and names Red Sift Certificates Lite, which it describes as free for up to 250 certificates. Many uptime monitors can also check the expiry date.</p>
+<p>Set the alert for about 14 days before expiry. A healthy 64-day certificate renews well before that, so an alert at 14 days tells you something is wrong while you still have time to fix it. Also check renewal after you change hosts or DNS. Our guide to <a href="https://host.wfhjob.in/2026/12/how-to-move-a-website-to-a-new-host-without-losing-email.html">moving a website to a new host</a> has the order of steps.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Do I need to do anything if my SSL renews automatically?</b><br/>Probably not. Let's Encrypt says most users who issue certificates automatically will not have to make changes, but it asks you to check that your setup works with shorter lifetimes. Look at your expiry date and run a test renewal if you manage the server.</p>
+<p><b>Will my current 90-day certificate stop working in February 2027?</b><br/>No. It stays valid until the expiry date printed on it, and Let's Encrypt says it will not revoke valid certificates for this change. The 64-day life applies to certificates issued or renewed on or after February 10, 2027.</p>
+<p><b>Will Let's Encrypt still be free?</b><br/>The announcement changes how long certificates last and does not mention any charge. Let's Encrypt also says its rate limits are not affected.</p>
+<p><b>Can I keep renewing Let's Encrypt certificates by hand?</b><br/>You can, but Let's Encrypt does not recommend it. At 64 days you would renew about six times a year, and at 45 days at least eight. Ask your host about automatic SSL or set up a program such as Certbot.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://letsencrypt.org/2026/10/07/64-day-certs" rel="noopener" target="_blank">64-day certificates announcement, Let's Encrypt</a></li>
+<li><a href="https://letsencrypt.org/2025/12/02/from-90-to-45" rel="noopener" target="_blank">Decreasing certificate lifetimes to 45 days, Let's Encrypt</a></li>
+<li><a href="https://letsencrypt.org/docs/cert-lifetimes/" rel="noopener" target="_blank">Certificate lifetime rationale and plans, Let's Encrypt</a></li>
+<li><a href="https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended" rel="noopener" target="_blank">Expiration notification service has ended, Let's Encrypt</a></li>
+<li><a href="https://eff-certbot.readthedocs.io/en/stable/using.html" rel="noopener" target="_blank">Certbot user guide</a></li>
+<li><a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener" target="_blank">Certbot instructions for Nginx, EFF</a></li>
+<li><a href="https://docs.cpanel.net/whm/ssl-tls/manage-autossl/88/" rel="noopener" target="_blank">Manage AutoSSL, cPanel docs</a></li>
+<li><a href="https://www.godaddy.com/en/help/what-is-autossl-40020?Preview=true" rel="noopener" target="_blank">What is AutoSSL, GoDaddy Help</a></li>
+<li><a href="https://www.inmotionhosting.com/support/website/ssl/auto-ssl-guide/" rel="noopener" target="_blank">AutoSSL guide, InMotion Hosting</a></li>
+</ul>
+<p><small>Facts checked on 19 December 2026 on the pages above. Day counts such as "day 43" are our own arithmetic. None of the links are affiliate links. See <a href="https://cloud-hosting-ai.blogspot.com/p/how-we-review-hosting.html">how we review hosting</a>. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to do anything if my SSL renews automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Probably not. Let's Encrypt says most users who issue certificates automatically will not have to make changes, but it asks you to check that your setup works with shorter lifetimes. Look at your expiry date and run a test renewal if you manage the server."}}, {"@type": "Question", "name": "Will my current 90-day certificate stop working in February 2027?", "acceptedAnswer": {"@type": "Answer", "text": "No. It stays valid until the expiry date printed on it, and Let's Encrypt says it will not revoke valid certificates for this change. The 64-day life applies to certificates issued or renewed on or after February 10, 2027."}}, {"@type": "Question", "name": "Will Let's Encrypt still be free?", "acceptedAnswer": {"@type": "Answer", "text": "The announcement changes how long certificates last and does not mention any charge. Let's Encrypt also says its rate limits are not affected."}}, {"@type": "Question", "name": "Can I keep renewing Let's Encrypt certificates by hand?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but Let's Encrypt does not recommend it. At 64 days you would renew about six times a year, and at 45 days at least eight. Ask your host about automatic SSL or set up a program such as Certbot."}}]}</script>
