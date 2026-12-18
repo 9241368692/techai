@@ -29,3 +29,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-17 | posts/2026-12-10-pm-whatsapp-business-catalogue-setup.html | done
 2026-12-17 | posts/2026-12-11-am-bis-registration-number-check-electronics.html | done
 2026-12-17 | posts/2026-12-11-am-fake-government-app-apk-scam.html | done
+2026-12-18 | posts/2026-12-11-am-online-task-job-scam-whatsapp-telegram.html | done
+2026-12-18 | posts/2026-12-11-am-whatsapp-business-ai-small-business.html | done
+2026-12-18 | posts/2026-12-11-meta-muse-ember-1-1-explained.html | done
+2026-12-18 | posts/2026-12-11-pm-domain-expired-what-to-do.html | done
