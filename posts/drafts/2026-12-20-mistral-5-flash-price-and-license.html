@@ -1,0 +1,76 @@
+<!--{"blog":"techai","title":"Mistral 5 Flash Price and License (Dec 2026)","labels":["Free & Pricing","Mistral"],"slot":"Morning","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/mistral-5-flash-price-poster.jpg","keyword":"Mistral 5 Flash price","keywords":["Mistral 5 Nano price","Mistral 5 Flash vs Nano","Mistral 5 open weights license","is Mistral 5 free","Mistral 5 preview","Mistral 5 vs Mistral Large 4"],"meta":"Mistral 5 Flash price: $0.21 per million input tokens and $0.60 output in preview. Nano costs half. See the open-weight license and a cost example.","topic_why":"Mistral released Mistral 5 Nano and Flash as previews on 17 December and people ask what they cost and whether a small business can use the open weights; our blog covers Mistral Large 4 but not the new models.","sources":["https://mistral.ai/news/mistral-5","https://docs.mistral.ai/inference/pricing","https://docs.mistral.ai/llms/models/mistral-5-nano/llms.txt","https://mistral.ai/en/pricing"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/mistral-5-flash-price-poster.jpg" alt="Mistral 5 Flash price: $0.21 input and $0.60 output per million tokens, Nano at half the cost" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The Mistral 5 Flash price is $0.21 per million input tokens and $0.60 per million output tokens in USD on Mistral's pricing page. Mistral 5 Nano costs half as much. Both are preview releases, and the open weights come with a modified MIT license that has limits for big earners.</p>
+
+<h2>Mistral 5 Flash price and quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Mistral AI</td></tr>
+<tr><th>Announced</th><td>December 17, 2026 (Mistral's news post)</td></tr>
+<tr><th>Status</th><td>Preview. Mistral says more improvement is coming.</td></tr>
+<tr><th>Mistral 5 Flash price, per 1M tokens</th><td>$0.21 input, $0.025 cached input, $0.60 output</td></tr>
+<tr><th>Mistral 5 Nano price, per 1M tokens</th><td>$0.105 input, $0.0125 cached input, $0.30 output</td></tr>
+<tr><th>Size</th><td>Flash: 422B parameters, 24B active. Nano: 95B parameters, about 7B active. Both are mixture-of-experts models.</td></tr>
+<tr><th>Where to get them</th><td>Mistral's platform, OpenRouter and Hugging Face</td></tr>
+<tr><th>Official pages</th><td><a href="https://mistral.ai/news/mistral-5" rel="noopener" target="_blank">Mistral 5 announcement</a> · <a href="https://docs.mistral.ai/inference/pricing" rel="noopener" target="_blank">Mistral API pricing</a></td></tr>
+</table>
+<p>The pricing page shows US dollars with a euro toggle. We did not convert anything. Mistral's Nano model page also lists a 1M token context window, text and image input, and the model name mistral-5-nano. We could not open Flash's own model page, so we do not give its context window or model name here.</p>
+
+<h2>What are Mistral 5 Flash and Nano?</h2>
+<p>Mistral built both models with NVIDIA and calls them the NemoChonks. Flash is the larger one. Mistral says it matches the latest models from DeepSeek, GLM and Qwen, and gives it a score of 40.4 on the Artificial Analysis Intelligence Index. That is Mistral's own claim, and we did not test it.</p>
+<p>Nano is much smaller. Mistral says it runs on a single NVIDIA Hopper GPU, which is a data-center card and not a laptop part. If you only want to chat with a model, neither one is aimed at you. They are for developers who call an API or host the weights themselves.</p>
+
+<h2>How much does a day of work cost?</h2>
+<p>Say your app sends 4 million input tokens (none cached) and gets 1 million output tokens back in a day. A token is roughly a short word or a piece of one. The sums use the prices above.</p>
+<table>
+<tr><th>Model</th><th>Calculation</th><th>Cost per day</th></tr>
+<tr><td>Mistral 5 Nano</td><td>4 x $0.105 + 1 x $0.30</td><td>$0.72</td></tr>
+<tr><td>Mistral 5 Flash</td><td>4 x $0.21 + 1 x $0.60</td><td>$1.44</td></tr>
+<tr><td>Mistral Large 4</td><td>4 x $0.70 + 1 x $2.10</td><td>$4.90</td></tr>
+</table>
+<p>The Large 4 row uses the $0.70 input and $2.10 output rates on the same pricing page. Our <a href="https://techailatest.blogspot.com/2026/12/mistral-large-4-explained-december-2026.html">Mistral Large 4 guide</a> covers that model. For another low-cost option, see our <a href="https://tech.wfhjob.in/2026/12/deepseek-v4-1-flash-price-and-peak-hours-dec-2026.html">DeepSeek V4.1 Flash price guide</a>, which has its own peak-hour rule.</p>
+
+<h2>Is Mistral 5 free, and what does the license say?</h2>
+<p>We found no free API tier on Mistral's pricing pages. The "Free" plan on mistral.ai/pricing is for the Vibe consumer app, and it is not API credit. Mistral does say Flash and Nano are in Vibe for paid users.</p>
+<p>The weights are a different matter. Mistral calls the license "Mistral Ecosystem Open-Weight 5" and describes it as a modified MIT license. In its own words, the models are free to use "unless you are making a lot of money from them". It names model hosters and big companies as the groups affected, and says testing and benchmarking are permitted.</p>
+<p>Mistral's news post gives no revenue number, and we did not read the license text. Some third-party sites quote a specific threshold. We could not confirm it, so we leave it out. A small business should read the license file on Hugging Face before it ships a product, and a company that sells access to the model should read it twice.</p>
+
+<h2>Limits and things to check</h2>
+<ul>
+<li>Both models are previews, so prices, names and behavior can change.</li>
+<li>Mistral's news post does not state a context window for either model. The Nano model page says 1M tokens, and we found no confirmed figure for Flash.</li>
+<li>We did not check whether the Hugging Face download needs a login or an access request.</li>
+<li>The pricing page does not mark Nano and Flash as previews, but the announcement does. Trust the announcement.</li>
+<li>Any model can be wrong. Check facts, numbers and anything medical, legal or about money.</li>
+</ul>
+
+<h2>Who should use Mistral 5 Flash or Nano?</h2>
+<table>
+<tr><th>If you...</th><th>Then</th></tr>
+<tr><td>Run high-volume tasks such as tagging or summaries</td><td>Test Nano first. It costs half as much as Flash.</td></tr>
+<tr><td>Need stronger answers on harder tasks</td><td>Try Flash on a small batch and compare it with your current model.</td></tr>
+<tr><td>Plan to host the weights yourself</td><td>Read the license, then price the GPU hours. Flash has 422B parameters in total.</td></tr>
+<tr><td>Want a chat app</td><td>Skip the API. Use an app you already have, such as <a href="https://techailatest.blogspot.com/2026/12/google-gemini-explained-december-2026.html">Google Gemini</a>.</td></tr>
+</table>
+
+<h2>How to try Mistral 5 Flash</h2>
+<ol>
+<li>Open Mistral's <a href="https://docs.mistral.ai/inference/pricing" rel="noopener" target="_blank">pricing page</a> and confirm the current rates.</li>
+<li>Create an API key in your Mistral account and set the model name from the model page.</li>
+<li>Send 20 to 50 real requests, read the cost your account shows, and only then scale up.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<p><b>What is the Mistral 5 Flash price?</b><br/>Mistral lists $0.21 per million input tokens, $0.025 per million cached input tokens and $0.60 per million output tokens. The page shows US dollars.</p>
+<p><b>Is Mistral 5 free to use?</b><br/>The API is pay as you go, and we saw no free API tier. The open weights are free to download under a modified MIT license, with limits for large earners and companies that host the model.</p>
+<p><b>What is the difference between Mistral 5 Flash and Nano?</b><br/>Flash is larger, with 422B parameters (24B active), and costs $0.21 input and $0.60 output. Nano has 95B parameters (about 7B active) and costs $0.105 input and $0.30 output.</p>
+<p><b>Is Mistral 5 final?</b><br/>No. Mistral calls both models preview releases and says more improvement is coming.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://mistral.ai/news/mistral-5" rel="noopener" target="_blank">Mistral 5: Nano and Flash, Mistral AI</a></li>
+<li><a href="https://docs.mistral.ai/inference/pricing" rel="noopener" target="_blank">Pricing, Mistral docs</a></li>
+<li><a href="https://docs.mistral.ai/llms/models/mistral-5-nano/llms.txt" rel="noopener" target="_blank">Mistral 5 Nano model page, Mistral docs</a></li>
+<li><a href="https://mistral.ai/en/pricing" rel="noopener" target="_blank">Plans and pricing, Mistral AI</a></li>
+</ul>
+<p><small>Facts checked on 19 December 2026 against Mistral's announcement, pricing page and Nano model page. These were read as stored copies dated 18 and 19 December. We could not open Flash's model page, the Hugging Face pages or the license text. Prices and plans change often, so confirm on the official pages before you pay or build.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Mistral 5 Flash price?","acceptedAnswer":{"@type":"Answer","text":"Mistral lists $0.21 per million input tokens, $0.025 per million cached input tokens and $0.60 per million output tokens. The page shows US dollars."}},{"@type":"Question","name":"Is Mistral 5 free to use?","acceptedAnswer":{"@type":"Answer","text":"The API is pay as you go, and we saw no free API tier. The open weights are free to download under a modified MIT license, with limits for large earners and companies that host the model."}},{"@type":"Question","name":"What is the difference between Mistral 5 Flash and Nano?","acceptedAnswer":{"@type":"Answer","text":"Flash is larger, with 422B parameters (24B active), and costs $0.21 input and $0.60 output. Nano has 95B parameters (about 7B active) and costs $0.105 input and $0.30 output."}},{"@type":"Question","name":"Is Mistral 5 final?","acceptedAnswer":{"@type":"Answer","text":"No. Mistral calls both models preview releases and says more improvement is coming."}}]}</script>
