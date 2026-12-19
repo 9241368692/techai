@@ -33,3 +33,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-18 | posts/2026-12-11-am-whatsapp-business-ai-small-business.html | done
 2026-12-18 | posts/2026-12-11-meta-muse-ember-1-1-explained.html | done
 2026-12-18 | posts/2026-12-11-pm-domain-expired-what-to-do.html | done
+2026-12-19 | posts/2026-12-11-pm-fake-offer-letter-check.html | done
+2026-12-19 | posts/2026-12-11-pm-free-ai-course-government-certificate.html | done
+2026-12-19 | posts/2026-12-11-pm-how-to-get-google-reviews-for-business.html | done
+2026-12-19 | posts/2026-12-11-pm-mistral-large-4-explained.html | done
