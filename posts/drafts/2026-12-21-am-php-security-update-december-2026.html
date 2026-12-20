@@ -1,0 +1,76 @@
+<!--{"blog":"cloud","slot":"Morning","poster":"pending","title":"PHP Security Update December 2026: What Site Owners Should Do","labels":["Hosting Guides","Backups & Safety"],"keyword":"PHP security update December 2026","keywords":["PHP 8.5.14","PHP 8.4.29","PHP 8.2.37","does my host update PHP","how to check PHP version","PHP CVE-2026-151113","PHP mod_php vulnerability","PHP 8.1 security fixes"],"meta":"The PHP security update of December 2026 fixed 15 CVEs in PHP 8.2 to 8.6. Here is what shared hosting and WordPress owners need to check and ask their host.","topic_why":"Keyword plan 21 Dec 2026 Morning pick for cloud (time-sensitive). PHP released 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 on 17 Dec 2026 with 15 CVE fixes. Results are written for server admins; this explains it for shared hosting and WordPress owners: who installs the fix, how to check the version, what to ask support. Links our PHP 8.2 and PHP 8.6 posts instead of repeating them.","sources":["https://www.php.net/archive/2026.php","https://www.php.net/ChangeLog-8.php","https://www.php.net/releases/index.php","https://www.php.net/supported-versions.php","https://www.php.net/eol.php"]}-->
+<p><img src="POSTER_URL" alt="PHP security update December 2026 for website owners on shared hosting" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The PHP security update of December 2026 came out on December 17 as PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37, with fixes for 15 CVEs. On shared hosting your host installs these builds, so check which PHP version your site runs and ask support whether the patch is in.</p>
+
+<p>PHP is the language behind WordPress and most small business sites. When the PHP project ships a security release, the fix only reaches your site once the server running it is updated. On a VPS that is you. On shared or managed hosting it is your host.</p>
+
+<h2>What the PHP security update of December 2026 includes</h2>
+<p>On December 16, php.net posted an advance notice of an upcoming critical security release. It said the highest severity was critical, and that the critical issues "require either non-default configuration or uncommon setups". The releases followed the next day, and the <a href="https://www.php.net/archive/2026.php" rel="noopener" target="_blank">php.net news archive</a> calls them security releases and encourages every PHP 8.2 to 8.6 user to upgrade.</p>
+<table>
+<tr><th>Your branch</th><th>Patched version (Dec 17, 2026)</th><th>Security fixes until</th></tr>
+<tr><td>PHP 8.6</td><td>8.6.1</td><td>Dec 31, 2030</td></tr>
+<tr><td>PHP 8.5</td><td>8.5.14</td><td>Dec 31, 2029</td></tr>
+<tr><td>PHP 8.4</td><td>8.4.29</td><td>Dec 31, 2028</td></tr>
+<tr><td>PHP 8.3</td><td>8.3.38</td><td>Dec 31, 2027</td></tr>
+<tr><td>PHP 8.2</td><td>8.2.37</td><td><b>Dec 31, 2026</b></td></tr>
+<tr><td>PHP 8.1 and older</td><td>No fix</td><td>Ended Dec 31, 2025</td></tr>
+</table>
+<p>The support dates come from the <a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">supported versions page</a> and the <a href="https://www.php.net/eol.php" rel="noopener" target="_blank">unsupported branches page</a> on php.net.</p>
+
+<h2>Which parts of PHP the 15 fixes touch</h2>
+<p>The <a href="https://www.php.net/ChangeLog-8.php" rel="noopener" target="_blank">PHP 8 ChangeLog</a> lists the same 15 CVEs under each of the five new versions. The ChangeLog does not give a severity for each one, so we cannot tell you which five or so are the critical ones. What it does show is where each bug lives:</p>
+<ul>
+<li><b>Apache module (mod_php):</b> two fixes, including CVE-2026-151113, a use-after-free during internal redirects. These matter only if your server runs PHP inside Apache this way.</li>
+<li><b>PHP-FPM:</b> one fix, for cross-site scripting on the sample status page.</li>
+<li><b>MySQL driver (mysqlnd):</b> two fixes, one of them an escaping bypass with the gb18030 character set that can lead to SQL injection.</li>
+<li><b>Shell escaping:</b> two fixes, one of them a bypass with legacy character sets that can lead to command injection.</li>
+<li><b>The rest:</b> OPcache and JIT (two), SOAP (two), and one each for sessions, dates, PDO Firebird and leftover temporary files.</li>
+</ul>
+<p>Many of these depend on how the server is set up, such as which module runs PHP or which character set the database uses. Your host knows that. You usually do not, so let them answer whether you were exposed.</p>
+
+<h2>Does my host update PHP for me?</h2>
+<p>On shared, reseller and managed WordPress hosting, yes in most cases. You pick a PHP branch such as 8.4 in your control panel, and the host keeps that branch on its newest build. The timing differs by host, and some take days or weeks.</p>
+<p>On an unmanaged VPS or cloud server, nobody updates PHP unless you do it. Use your operating system's package updates or your server panel's update tool, then restart PHP-FPM or Apache so the new build is actually loaded.</p>
+<p>A host can only patch a branch that still gets fixes. If your site runs PHP 8.1 or older, this release has no fix for you, whatever your host does.</p>
+
+<h2>How to check your PHP version</h2>
+<p>You need two things: the branch (for example 8.4) and the full build number (for example 8.4.29).</p>
+<ol>
+<li><b>Find the branch in your hosting panel.</b> In cPanel this is the MultiPHP Manager. Our <a href="https://host.wfhjob.in/2026/12/php-8-2-end-of-life-check-your-version-and-upgrade-safely.html">PHP 8.2 end of life guide</a> walks through it and through WordPress Site Health.</li>
+<li><b>Find the full build number.</b> WordPress Site Health shows the PHP version in its Info tab. Many panels also show it next to the branch.</li>
+<li><b>Compare it with the table above.</b> 8.4.29 or higher on the 8.4 branch means the December fixes are in. Anything lower means they are not yet.</li>
+</ol>
+
+<h2>What to ask your host's support team</h2>
+<p>Keep the message short and specific. Something like this works:</p>
+<p><i>"PHP released security updates on December 17, 2026 (8.5.14, 8.4.29, 8.3.38, 8.2.37). Is the PHP version on my account already patched? If not, when will it be? Does my site run PHP through Apache mod_php or PHP-FPM?"</i></p>
+<p>Ask for the answer in writing. If the host says it will not patch, or gives no date, treat that as a warning sign for your next renewal.</p>
+
+<h2>When to worry more</h2>
+<table>
+<tr><th>Your situation</th><th>What to do</th></tr>
+<tr><td>Shared hosting on PHP 8.3, 8.4 or 8.5</td><td>Check the build number after a few days. Ask support if it has not moved.</td></tr>
+<tr><td>PHP 8.2</td><td>This is likely one of its last fixes. Security support ends December 31, 2026, so plan the move to 8.4 now.</td></tr>
+<tr><td>PHP 8.1 or older</td><td>No fix from the PHP project. Upgrade the branch as soon as your plugins allow.</td></tr>
+<tr><td>Your own VPS or cloud server</td><td>Install the update yourself and restart PHP. Nobody else will.</td></tr>
+<tr><td>Considering PHP 8.6 because it is newest</td><td>Read our <a href="https://host.wfhjob.in/2026/12/php-8-6-wordpress-guide-should-you-upgrade-now-or-wait.html">PHP 8.6 WordPress guide</a> first. Plugins may not be ready.</td></tr>
+</table>
+<p>Before any branch change, take a full backup of files and database. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">backup checklist</a> covers cPanel and WordPress. A security update within the same branch, such as 8.4.28 to 8.4.29, rarely breaks a site, but a backup costs little.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Do I need to do anything about the PHP security update on shared hosting?</b><br/>Usually you only need to check. Your host installs new PHP builds on shared hosting, so confirm your build number is 8.5.14, 8.4.29, 8.3.38 or 8.2.37 or higher on your branch, and ask support if it is not.</p>
+<p><b>Is PHP 8.1 getting a fix for these CVEs?</b><br/>No. PHP 8.1 reached end of life on December 31, 2025, and php.net says PHP 8.1 and older no longer receive updates from the PHP project. Move to a supported branch such as 8.4.</p>
+<p><b>What is CVE-2026-151113?</b><br/>It is a use-after-free bug in the PHP Apache module during internal redirects, fixed on December 17, 2026. It affects servers that run PHP as an Apache module (mod_php). Your host can tell you whether your account uses it.</p>
+<p><b>Will the PHP security update break my WordPress site?</b><br/>It is unlikely, because these are bug fix builds inside the same branch. Changing the branch, for example from 8.2 to 8.4, is the step that can break plugins, so back up and test that separately.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.php.net/archive/2026.php" rel="noopener" target="_blank">News Archive 2026, php.net</a></li>
+<li><a href="https://www.php.net/ChangeLog-8.php" rel="noopener" target="_blank">PHP 8 ChangeLog, php.net</a></li>
+<li><a href="https://www.php.net/releases/index.php" rel="noopener" target="_blank">Releases, php.net</a></li>
+<li><a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">Supported Versions, php.net</a></li>
+<li><a href="https://www.php.net/eol.php" rel="noopener" target="_blank">Unsupported Branches, php.net</a></li>
+</ul>
+<p><small>Facts checked on 21 December 2026 on the php.net pages above. php.net does not list a severity for each CVE, so this guide does not say which ones are critical. We cannot see how your host runs PHP, and none of the links are affiliate links. See <a href="https://cloud-hosting-ai.blogspot.com/p/how-we-review-hosting.html">how we review hosting</a>. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to do anything about the PHP security update on shared hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Usually you only need to check. Your host installs new PHP builds on shared hosting, so confirm your build number is 8.5.14, 8.4.29, 8.3.38 or 8.2.37 or higher on your branch, and ask support if it is not."}}, {"@type": "Question", "name": "Is PHP 8.1 getting a fix for these CVEs?", "acceptedAnswer": {"@type": "Answer", "text": "No. PHP 8.1 reached end of life on December 31, 2025, and php.net says PHP 8.1 and older no longer receive updates from the PHP project. Move to a supported branch such as 8.4."}}, {"@type": "Question", "name": "What is CVE-2026-151113?", "acceptedAnswer": {"@type": "Answer", "text": "It is a use-after-free bug in the PHP Apache module during internal redirects, fixed on December 17, 2026. It affects servers that run PHP as an Apache module (mod_php). Your host can tell you whether your account uses it."}}, {"@type": "Question", "name": "Will the PHP security update break my WordPress site?", "acceptedAnswer": {"@type": "Answer", "text": "It is unlikely, because these are bug fix builds inside the same branch. Changing the branch, for example from 8.2 to 8.4, is the step that can break plugins, so back up and test that separately."}}]}</script>
