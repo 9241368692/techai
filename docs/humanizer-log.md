@@ -37,3 +37,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-19 | posts/2026-12-11-pm-free-ai-course-government-certificate.html | done
 2026-12-19 | posts/2026-12-11-pm-how-to-get-google-reviews-for-business.html | done
 2026-12-19 | posts/2026-12-11-pm-mistral-large-4-explained.html | done
+2026-12-20 | posts/2026-12-11-pm-online-shopping-refund-rules-india.html | done
+2026-12-20 | posts/2026-12-11-pm-whatsapp-scam-alert-how-to-turn-on.html | done
+2026-12-20 | posts/2026-12-12-am-christmas-gift-under-1000-online.html | done
+2026-12-20 | posts/2026-12-12-am-google-year-in-search-2026-india-content-ideas.html | done

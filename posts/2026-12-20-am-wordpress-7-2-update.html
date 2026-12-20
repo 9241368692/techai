@@ -12,7 +12,7 @@
 <tr><td>Custom theme, custom admin styling or old plugins</td><td>Test on staging, or ask your developer</td></tr>
 <tr><td>Server still on PHP 7.3 or older</td><td>Move to a newer PHP version first</td></tr>
 </table>
-<p>The table is our view. The WordPress test team is more careful. Its <a href="https://make.wordpress.org/test/2026/12/08/wordpress-7-2-updates-testing-faq/" rel="noopener" target="_blank">7.2 testing page</a> does not recommend updating a live site right away without testing, and suggests asking your host for a staging site, which is a private copy where mistakes do no harm.</p>
+<p>The table is our view, and the WordPress test team is more careful. Its <a href="https://make.wordpress.org/test/2026/12/08/wordpress-7-2-updates-testing-faq/" rel="noopener" target="_blank">7.2 testing page</a> does not recommend updating a live site right away without testing, and suggests asking your host for a staging site, which is a private copy where mistakes do no harm.</p>
 <p>Waiting for 7.2.1 is reasonable for a busy store, but you cannot plan around a date. The core team says its timing <a href="https://make.wordpress.org/core/2026/12/03/call-for-wordpress-7-2-x-release-managers/" rel="noopener" target="_blank">depends on how serious the reported bugs are</a> and how many come in.</p>
 
 <h2>Which PHP version does WordPress 7.2 need?</h2>
@@ -26,7 +26,7 @@
 <h2>What is the new /random/ address on your site?</h2>
 <p>After the update, yoursite.com/random/ sends a visitor to one of your published posts, picked at random. The WordPress developers confirm <a href="https://make.wordpress.org/core/2026/11/05/your-content-is-going-to-get-more-random/" rel="noopener" target="_blank">the feature is on by default</a>. A short form, yoursite.com/?random, does the same thing.</p>
 <p>The <a href="https://wordpress.org/documentation/article/customize-permalinks/" rel="noopener" target="_blank">permalinks guide</a> says only posts are included, so your pages and media files are left out. Custom post types can be included when they have a public archive. That covers things like portfolio items or events, depending on your theme and plugins.</p>
-<p>Think about old posts you never deleted. You may have a thank-you post with a download link, or one you hid from search engines with an SEO plugin. The makers of the <a href="https://wordpress.org/plugins/disable-random-content/" rel="noopener" target="_blank">Disable Random Content plugin</a> and <a href="https://www.siteground.com/blog/wordpress-7-2-features-upgrade-guide" rel="noopener" target="_blank">SiteGround</a>, a web host, both say a post marked "noindex" can still be picked. Drafts are safe because they are not published. SiteGround also says password-protected posts are skipped, but we did not find that in the official guide, so test it if it matters to you.</p>
+<p>Old posts you never deleted can turn up this way, such as a thank-you post with a download link or one you hid from search engines with an SEO plugin. The makers of the <a href="https://wordpress.org/plugins/disable-random-content/" rel="noopener" target="_blank">Disable Random Content plugin</a> and <a href="https://www.siteground.com/blog/wordpress-7-2-features-upgrade-guide" rel="noopener" target="_blank">SiteGround</a>, a web host, both say a post marked "noindex" can still be picked. Drafts are safe because they are not published. SiteGround also says password-protected posts are skipped, but we did not find that in the official guide, so test it if it matters to you.</p>
 
 <h3>How to rename or turn off /random/</h3>
 <ul>
@@ -52,7 +52,7 @@
 <li>Clear your cache. Open the home page, one post, the contact form and the checkout if you have one.</li>
 <li>Visit /random/ a few times and see where it takes you.</li>
 </ol>
-<p>If the layout breaks, WordPress suggests turning off your plugins and switching them back on one at a time. When the dashboard itself will not load, follow our steps to <a href="https://host.wfhjob.in/2026/12/how-to-disable-a-wordpress-plugin-without-wp-admin-access.html">disable a plugin without wp-admin</a>. Going back to 7.1 means restoring both files and database, and WordPress says rolling back is usually not recommended. Treat it as the last option.</p>
+<p>If the layout breaks, WordPress suggests turning off your plugins and switching them back on one at a time. When the dashboard itself will not load, follow our steps to <a href="https://host.wfhjob.in/2026/12/how-to-disable-a-wordpress-plugin-without-wp-admin-access.html">disable a plugin without wp-admin</a>. Going back to 7.1 means restoring both files and database, and WordPress says rolling back is usually not recommended, so keep it as a last resort.</p>
 
 <h2>Questions people ask</h2>
 <p><b>Should I update to WordPress 7.2 now?</b><br/>Yes, if your site is simple and you have a working backup. Test on a staging copy first if you sell online, take bookings or use custom code. The WordPress test team advises against updating a live site without testing.</p>
