@@ -1,0 +1,70 @@
+<!--{"blog": "marketing", "slot": "Morning", "poster": "pending", "title": "Google Tag and Tag Manager January 2027 Change: Do You Need to Act?", "labels": ["Analytics"], "keyword": "Google tag Tag Manager January 2027", "keywords": ["Google tag and Tag Manager merge", "Google tag unsupported installation", "gtm.js with G- ID", "Google tag email what to do", "gtag config deprecated", "Google Tag Manager update 2027"], "meta": "Google tag and Tag Manager January 2027 change: a two-minute page source check shows if your site needs a fix, plus how to repair and test your tracking.", "topic_why": "From the 21 Dec keyword plan. Owners got Google's email and the upgrade is days away. Ranking pages are by agencies for agencies and miss that Google's own pages disagree on gtm.js with a G- ID.", "sources": ["https://support.google.com/tagmanager/answer/4620708?hl=en", "https://support.google.com/tagmanager/answer/17231523?hl=en", "https://developers.google.com/tag-platform/gtagjs", "https://support.google.com/google-ads/answer/12985952?hl=en", "https://support.google.com/tagmanager/answer/18411054?hl=en", "https://support.google.com/tagmanager/answer/12329709?hl=EN", "https://support.google.com/tagmanager/answer/17070049?hl=en"]}-->
+<p><img src="POSTER_URL" alt="Google tag and Tag Manager January 2027 change, page source check for small business websites" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The Google tag and Tag Manager change in January 2027 needs action only if your site has an "unsupported installation", which usually means the Tag Manager file (gtm.js) is used together with a gtag('config') line. If your pages load gtag/js in the standard way, Google says your setup stays supported and you can leave it alone.</p>
+
+<p>The Google tag is the bit of code that sends visits and sales from your site to Google Analytics and Google Ads. Google is turning every Google tag into a Tag Manager container. Its <a href="https://support.google.com/tagmanager/answer/4620708?hl=en" rel="noopener" target="_blank">November 17, 2026 release note</a> says unsupported installations "receive the upgrade in January 2027" and that their owners should fix the setup before then. It gives no exact day.</p>
+
+<h2>Do you need to act before the January 2027 Google tag change?</h2>
+<p>Open your home page in Chrome on a computer, right-click an empty area and choose "View page source". Press Ctrl+F (Command+F on a Mac) and search for <code>gtag/js</code>, then <code>gtm.js</code>, then <code>gtag(</code>. Compare what you find with this table.</p>
+<table>
+<tr><th>What is in your page source</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>gtag/js with a gtag('config') line, no gtm.js</td><td>The standard older Google tag, still supported</td><td>Nothing</td></tr>
+<tr><td>gtm.js with a GTM- ID, no gtag('config') line</td><td>Normal Tag Manager</td><td>Nothing</td></tr>
+<tr><td>gtm.js and a gtag('config') line, no gtag/js</td><td>Matches Google's "Incorrect Implementation" example</td><td>Fix it before January</td></tr>
+<tr><td>gtm.js with a G-, AW- or DC- ID</td><td>Google's pages disagree (see below)</td><td>Run the Tag Assistant test</td></tr>
+<tr><td>gtag/js, gtm.js and gtag('config') together</td><td>Probably two installations on one page</td><td>Ask whoever built it which one is in use</td></tr>
+</table>
+<p>The last row is our reading, because Google's page does not cover it. Check a product page and your thank-you page too, since conversion code is often added only there. Some cookie banners and plugins load tags later, so they may not show up in the page source at all. Tag Assistant can catch those.</p>
+
+<h2>I got Google's email. Is my tracking about to break?</h2>
+<p>Google's <a href="https://support.google.com/tagmanager/answer/17231523?hl=en" rel="noopener" target="_blank">installation help page</a> says users with the unsupported setup were sent an email. If you got one, take it seriously, but open Google Ads or Analytics by typing the address yourself instead of using a link in the message.</p>
+<p>The same page warns that Tag Manager snippets "will soon" stop recognizing or waiting for any gtag('config') command, and that affected sites "may experience unexpected changes to their tag behavior". A config line can carry settings, such as whether to count a page view. If Google ignores the line, those settings may no longer apply, so your numbers could shift even though the tag still loads.</p>
+<p>No email doesn't prove you are safe. It may have gone to an old agency or a former employee who still owns the account, so do the source check anyway.</p>
+
+<h2>Why Google's own pages seem to disagree</h2>
+<p>The help page calls it unsupported to load a G-, AW- or DC- ID through gtm.js. Yet Google's <a href="https://developers.google.com/tag-platform/gtagjs" rel="noopener" target="_blank">developer page</a>, updated November 6, 2026, now gives a default snippet that uses gtm.js and tells you to paste in your Google tag ID. The new snippet has no gtag('config') line, and the <a href="https://support.google.com/google-ads/answer/12985952?hl=en" rel="noopener" target="_blank">Google Ads install page</a> says that command "isn't supported with gtm.js snippets".</p>
+<p>The help page and the Google Ads page agree that gtm.js should not be combined with gtag('config'). If you have a G- or AW- ID in gtm.js with no config line, we could not find a clear yes or no from Google. Test it, and ask Google Ads support if you spend real money on ads.</p>
+
+<h2>How to fix an unsupported Google tag installation</h2>
+<p>Save a copy of your current code first. If you edit theme files, take a full <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">website backup</a> too. These are Google's steps in plain words:</p>
+<ol>
+<li>Copy your tag ID. In Google Ads, go to Tools, Data manager, Google tag, Manage. In Analytics, go to Admin, Data streams, Configure tag settings.</li>
+<li>Put that ID into the "Correct Implementation" snippet on the <a href="https://support.google.com/tagmanager/answer/17231523?hl=en" rel="noopener" target="_blank">help page</a>. It loads gtag/js and keeps the config line.</li>
+<li>Remove the gtm.js snippet and the config lines that went with it.</li>
+<li>Paste the new snippet right after the opening &lt;head&gt; tag on every page.</li>
+</ol>
+<p>Stop before step 3 if you use Tag Manager for anything else, such as a chat box or a Meta pixel. Removing gtm.js would switch those off. In that case Google says to keep the Tag Manager snippet with its GTM- ID and set up the Google tag inside Tag Manager.</p>
+<p>If a plugin or website builder added the tag, change the ID in its settings. Pasting a second snippet by hand can leave you with two tags, and Google advises against more than one Google tag on a page.</p>
+
+<h2>Test your tag in five minutes</h2>
+<ol>
+<li>Go to tagassistant.google.com, click "Add domain", enter your website address and click Connect.</li>
+<li>Under "Google tags found", look for your ID with a green or blue status icon.</li>
+<li>Place a test order or send your own contact form, and confirm it is recorded.</li>
+<li>Write down last week's visits and conversions from Analytics and Google Ads. Check again each week through January.</li>
+</ol>
+<p>December and early January are odd weeks for most businesses, so a drop may only be the holidays. Our <a href="https://grow.wfhjob.in/2026/12/ga4-year-over-year-comparison-a-simple-guide-for-owners.html">GA4 year over year comparison guide</a> shows how to check against the same weeks last year.</p>
+
+<h2>Do not delete the config line just to tidy up</h2>
+<p>Google now calls gtag('config') deprecated, so you may be told to remove it. On a working gtag/js site, that can stop your tracking. Google's <a href="https://support.google.com/tagmanager/answer/18411054?hl=en" rel="noopener" target="_blank">legacy settings page</a> explains that upgraded containers wait for this line by default. If you take it out while that setting is on, the tags do not fire. Google doesn't require the change, so leave it unless a developer is moving the settings into Tag Manager properly.</p>
+<p>If you also run Google Ads, two more dates are close: <a href="https://grow.wfhjob.in/2026/12/dynamic-search-ads-ending-what-to-do-before-february-2027.html">Dynamic Search Ads are ending</a> and <a href="https://grow.wfhjob.in/2026/12/google-call-only-ads-ending-in-february-2027-what-to-do-now.html">call-only ads stop in February 2027</a>. You can also read <a href="https://digitalmarketing-techai.blogspot.com/p/how-we-review-tools.html">how we check marketing tools</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is Google tag the same as Google Tag Manager now?</b><br/>Nearly. Google says each Google tag becomes a Tag Manager container, so sites with only a Google tag get its editing, debugging and version history tools. A container loaded with a G- or AW- ID can still run only Google tags, while a GTM- ID allows other companies' tags too.</p>
+<p><b>Do I need to replace my old gtag.js code?</b><br/>No, if it is the standard snippet that loads gtag/js. Google Ads Help says you do not need to retag your website with the new snippet if you already have the previous one.</p>
+<p><b>What day in January 2027 does the change happen?</b><br/>Google has not given a day. The November 17, 2026 release note says only that unsupported installations receive the upgrade in January 2027, so aim to finish any fix before the end of December.</p>
+<p><b>Will I lose my old Analytics data?</b><br/>Google's pages do not mention any change to past reports. The risk is to new data: visits or conversions may be counted differently if your installation is unsupported and you leave it as it is.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://support.google.com/tagmanager/answer/4620708?hl=en" rel="noopener" target="_blank">Release notes, October 8 and November 17, 2026, Tag Manager Help</a></li>
+<li><a href="https://support.google.com/tagmanager/answer/17231523?hl=en" rel="noopener" target="_blank">Set up your Google tag installation correctly for gtag.js, Tag Manager Help</a></li>
+<li><a href="https://developers.google.com/tag-platform/gtagjs" rel="noopener" target="_blank">Set up the Google tag with gtag.js, Google for Developers</a></li>
+<li><a href="https://support.google.com/google-ads/answer/12985952?hl=en" rel="noopener" target="_blank">Install your Google tag manually, Google Ads Help</a></li>
+<li><a href="https://support.google.com/tagmanager/answer/18411054?hl=en" rel="noopener" target="_blank">Manage legacy gtag('config') behavior, Tag Manager Help</a></li>
+<li><a href="https://support.google.com/tagmanager/answer/12329709?hl=EN" rel="noopener" target="_blank">Google tag management, Tag Manager Help</a></li>
+<li><a href="https://support.google.com/tagmanager/answer/17070049?hl=en" rel="noopener" target="_blank">Manage tagging behavior using the container ID, Tag Manager Help</a></li>
+</ul>
+<p><small>Facts checked on 21 December 2026 on the Google pages above. The steps for reading your page source and the advice on two installations are ours. Google may update these pages before the upgrade, so look at the release notes again in January. Disclosure: this guide was prepared with the help of an AI model and checked against these sources. No affiliate links.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Google tag the same as Google Tag Manager now?", "acceptedAnswer": {"@type": "Answer", "text": "Nearly. Google says each Google tag becomes a Tag Manager container, so sites with only a Google tag get its editing, debugging and version history tools. A container loaded with a G- or AW- ID can still run only Google tags, while a GTM- ID allows other companies' tags too."}}, {"@type": "Question", "name": "Do I need to replace my old gtag.js code?", "acceptedAnswer": {"@type": "Answer", "text": "No, if it is the standard snippet that loads gtag/js. Google Ads Help says you do not need to retag your website with the new snippet if you already have the previous one."}}, {"@type": "Question", "name": "What day in January 2027 does the change happen?", "acceptedAnswer": {"@type": "Answer", "text": "Google has not given a day. The November 17, 2026 release note says only that unsupported installations receive the upgrade in January 2027, so aim to finish any fix before the end of December."}}, {"@type": "Question", "name": "Will I lose my old Analytics data?", "acceptedAnswer": {"@type": "Answer", "text": "Google's pages do not mention any change to past reports. The risk is to new data: visits or conversions may be counted differently if your installation is unsupported and you leave it as it is."}}]}</script>
