@@ -1,0 +1,70 @@
+<!--{"blog":"techai","title":"Muse Glimmer 1.5 Hardware Requirements: Can Your PC Run It?","labels":["New Releases","Meta Muse"],"slot":"Morning","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/can-your-pc-run-muse-glimmer-1-5-poster.jpg","keyword":"Muse Glimmer 1.5 hardware requirements","keywords":["can my PC run Muse Glimmer 1.5","Muse Glimmer 1.5 license","is Muse Glimmer 1.5 free","Muse Glimmer 1.5 download","Muse Glimmer 1.5 RTX 4090","Muse Glimmer 1.5 on Mac"],"meta":"Muse Glimmer 1.5 hardware requirements: Meta's list of GPUs and Macs that fit the 30B model in 4-bit, the Apache 2.0 license, cost and how to run it.","topic_why":"Meta released Muse Glimmer 1.5, a free 30B open model, on 18 December 2026; most early coverage is technical, so a plain guide answering 'can my computer run it' by hardware type fills a clear search gap and links our Muse Ember and Muse Image posts.","sources":["https://research.meta.ai/blog/muse-glimmer-1-5","https://huggingface.co/collections/meta-models/muse-glimmer-15","https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/can-your-pc-run-muse-glimmer-1-5-poster.jpg" alt="Muse Glimmer 1.5 hardware requirements: which computers can run it" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Muse Glimmer 1.5 hardware requirements are modest for a 30-billion-parameter model. In 4-bit form, Meta lists a 24 GB graphics card (such as the RTX 4090) or a 32 GB Mac or PC card as enough. The weights are free to download under Apache 2.0, and Meta's pages show no price.</p>
+
+<h2>Muse Glimmer 1.5 quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Meta</td></tr>
+<tr><th>Released</th><td>December 18, 2026</td></tr>
+<tr><th>Size</th><td>About 30 billion parameters, dense (Meta's model card gives about 29.6B including the vision part)</td></tr>
+<tr><th>Inputs and output</th><td>Takes text, images and video. Gives text only. No audio.</td></tr>
+<tr><th>Context length</th><td>1 million tokens or more, per the model card</td></tr>
+<tr><th>License</th><td>Apache 2.0, plus a separate usage policy</td></tr>
+<tr><th>Main model ID</th><td>meta-models/Muse-Glimmer-1.5-30B on Hugging Face</td></tr>
+<tr><th>Official page</th><td><a href="https://research.meta.ai/blog/muse-glimmer-1-5" rel="noopener" target="_blank">Meta's Muse Glimmer 1.5 announcement</a></td></tr>
+</table>
+<p>Meta's post centers on running it on your own hardware. "Dense" means every parameter is used for every word, so memory use stays predictable.</p>
+
+<h2>Can my PC run Muse Glimmer 1.5?</h2>
+<p>Meta's post lists the computers where the 4-bit version fits fully in memory. Here is that list in plain terms.</p>
+<table>
+<tr><th>Your computer</th><th>Does it fit?</th></tr>
+<tr><td>Graphics card with 24 GB (RTX 4090, Radeon RX 7900 XTX, Intel Arc Pro B60)</td><td>Yes, in 4-bit. Meta says 24 GB cards fit a 512K-token context, or 1M with the vision part moved to the CPU.</td></tr>
+<tr><td>Graphics card with 32 GB (RTX 5090, Radeon AI PRO R9700, Intel Arc Pro B70)</td><td>Yes. Meta lists these for the 4-bit model.</td></tr>
+<tr><td>Mac with an M4 or M5 chip and 32 GB</td><td>Yes. Meta lists it among the 32 GB machines.</td></tr>
+<tr><td>Data center cards (H100 80 GB, RTX PRO 6000 96 GB, B300 288 GB)</td><td>Yes, with room to spare.</td></tr>
+<tr><td>Anything smaller than 24 GB</td><td>Not listed. We found no Meta figure for it, so we cannot say it works.</td></tr>
+</table>
+<p>The memory math in Meta's post: the 4-bit versions need about 22.1 GiB (INT4) or 21.8 GiB (NVFP4) for the weights plus a full 1M-token cache. Meta says to add roughly 2.5 to 3.5 GiB for runtime buffers. That is why a 24 GB card is tight at the longest context. A shorter context needs less.</p>
+<p>Which version to pick depends on your hardware. INT4 targets Apple chips, older NVIDIA cards, AMD and Intel cards, and CPUs. NVFP4 targets NVIDIA's newer Blackwell cards, such as the RTX 50 series. Meta reports that 4-bit loses about 2.0% (INT4) or 1.3% (NVFP4) in quality against full precision.</p>
+<p>Speed examples from Meta, measured at one request at a time with a 128-token prompt: an Apple M5 Max running INT4 produced about 55.6 tokens per second, and an RTX 5090 running NVFP4 about 258.6. Your numbers will differ.</p>
+
+<h2>Is Muse Glimmer 1.5 free, and what does the license allow?</h2>
+<p>Meta releases the model under Apache 2.0, and the model card says it is intended for commercial and research use. Apache 2.0 is a common open license that allows business use. The card also points to a separate Muse Glimmer 1.5 usage policy, which we did not read, so check it before you build a product. The card adds that the model is not meant for people under 18 and must not be used in ways that break the law, including trade rules.</p>
+<p>None of the three Meta pages we read gives an API price. The Hugging Face page links to a listing on OpenRouter, which is a third-party service, and we did not read it. Running the model on your own computer costs only your own hardware and power.</p>
+
+<h2>How to download and run Muse Glimmer 1.5</h2>
+<ol>
+<li>Check your memory against the table above.</li>
+<li>Meta's own tool is <b>muse-inference</b>. Its commands, as given in Meta's post, are: <code>uv pip install muse-inference</code>, then <code>muse-inference pull glimmer_1_5</code>, then <code>muse-inference serve</code>. The last one starts a local server.</li>
+<li>Prefer a familiar app? The Hugging Face page lists GGUF files for llama.cpp, Ollama, LM Studio and Jan, plus Docker Model Runner, vLLM and SGLang.</li>
+<li>The model card suggests temperature 1.0, top-p 0.95 and top-k 64. Reasoning effort can be low, medium, high or xhigh, and xhigh is the default.</li>
+</ol>
+<p>The model card says support in some upstream tools is still arriving and links a temporary getting-started guide. If a tool fails to load the model, use muse-inference first.</p>
+
+<h2>What is Muse Glimmer 1.5 good at?</h2>
+<p>Meta's evaluation table, which we did not test ourselves, shows 34 on the Artificial Analysis Intelligence Index v5.0.2, against 25 for Alibaba's Qwen4-35B-A3B and 20 for Qwen 3.8-27B in the same table. On DeepSWE v1.1, a coding test, it scores 74.1. These are Meta's own reported results, run by Meta, so treat them as a starting point and test your own tasks.</p>
+<p>Known limits from the model card: no audio, text-only output, and a knowledge cutoff of February 28, 2026.</p>
+
+<h2>Who should try it?</h2>
+<table>
+<tr><th>If you...</th><th>Then</th></tr>
+<tr><td>Own a 24 GB or 32 GB graphics card or a 32 GB Mac</td><td>Try the 4-bit version. It is free and runs without sending your files to a cloud service.</td></tr>
+<tr><td>Have a laptop with 8 or 16 GB</td><td>Meta lists nothing for you, so do not expect this model to fit. For another free open model to compare, see our <a href="https://techailatest.blogspot.com/2026/12/qwen4-35b-a3b-explained-december-2026.html">Qwen4-35B-A3B guide</a>.</td></tr>
+<tr><td>Want Meta's hosted tools instead</td><td>See our <a href="https://techailatest.blogspot.com/2026/12/meta-muse-ember-11-price-and-free-trial.html">Muse Ember 1.1 price guide</a> and the <a href="https://tech.wfhjob.in/2026/12/muse-image-2-price-what-100-images-cost-dec-2026.html">Muse Image 2 price guide</a>.</td></tr>
+</table>
+
+<h2>Questions people ask</h2>
+<p><b>What are the Muse Glimmer 1.5 hardware requirements?</b><br/>For the 4-bit model, Meta lists 24 GB graphics cards such as the RTX 4090 and 32 GB machines such as the RTX 5090 or an M4 or M5 Mac. Weights and a full 1M-token cache need about 22 GiB, plus 2.5 to 3.5 GiB of runtime buffers.</p>
+<p><b>Is Muse Glimmer 1.5 free?</b><br/>The weights are free to download under Apache 2.0. Meta's pages we read show no price. Check the separate usage policy before commercial use.</p>
+<p><b>Can I run Muse Glimmer 1.5 on a Mac?</b><br/>Meta lists Macs with an M4 or M5 chip and 32 GB. Its example speed on an M5 Max is about 55.6 tokens per second with the INT4 version.</p>
+<p><b>Where do I download Muse Glimmer 1.5?</b><br/>From Meta's Hugging Face collection, or with Meta's muse-inference tool. Quantized and GGUF versions are listed there too.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" rel="noopener" target="_blank">Muse Glimmer 1.5, Meta Research</a></li>
+<li><a href="https://huggingface.co/collections/meta-models/muse-glimmer-15" rel="noopener" target="_blank">Muse Glimmer 1.5 collection, Meta on Hugging Face</a></li>
+<li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener" target="_blank">Muse-Glimmer-1.5-30B model card, Meta on Hugging Face</a></li>
+</ul>
+<p><small>Facts checked on 20 December 2026. We read Meta's announcement, the Hugging Face collection and the model card; the pages we received were copies saved on 18 and 19 December. We did not read the usage policy, the developer docs or the download page. All performance and benchmark figures are Meta's own and untested by us. Specs and plans change often, so confirm on the official pages before you download.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the Muse Glimmer 1.5 hardware requirements?","acceptedAnswer":{"@type":"Answer","text":"For the 4-bit model, Meta lists 24 GB graphics cards such as the RTX 4090 and 32 GB machines such as the RTX 5090 or an M4 or M5 Mac. Weights and a full 1M-token cache need about 22 GiB, plus 2.5 to 3.5 GiB of runtime buffers."}},{"@type":"Question","name":"Is Muse Glimmer 1.5 free?","acceptedAnswer":{"@type":"Answer","text":"The weights are free to download under Apache 2.0. Meta's pages we read show no price. Check the separate usage policy before commercial use."}},{"@type":"Question","name":"Can I run Muse Glimmer 1.5 on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Meta lists Macs with an M4 or M5 chip and 32 GB. Its example speed on an M5 Max is about 55.6 tokens per second with the INT4 version."}},{"@type":"Question","name":"Where do I download Muse Glimmer 1.5?","acceptedAnswer":{"@type":"Answer","text":"From Meta's Hugging Face collection, or with Meta's muse-inference tool. Quantized and GGUF versions are listed there too."}}]}</script>
