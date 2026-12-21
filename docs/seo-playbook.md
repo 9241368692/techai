@@ -6,6 +6,21 @@ Deeper reading when needed: `docs/skills/ai-seo/SKILL.md` (AEO/GEO), `docs/skill
 
 > Two tracks (India vs Global): see docs/seo-split-and-blogger-plan.md. The `"audience"` field in blogger/network.json decides which one applies.
 
+
+## 0. What our own data says (Search Console + GA, 13–20 Dec 2026) — follow this first
+- New domain (wfhjob.in, live since 13 Dec): Google trusts it very little yet. Broad, competitive keywords ("best VPN", "web hosting", "work from home jobs") get **zero** impressions for months. Only narrow questions get shown.
+- What already got impressions at position 4–9: **"<name> real or fake"**, "is this legit", "<name> official website", "<name> work from home", "fake data entry jobs", "online task job whatsapp", "video interview fraud". Verification intent works for us. Global blogs: specific, new events (a named settlement, a named scam, a named price change) beat evergreen topics.
+- 12 of 137 visits came from ChatGPT, more than from Google (10). Answer-first paragraphs, named sources and FAQ blocks are working; keep them in every post.
+
+### Keyword rules until the domain is 3 months old (replace "pick a topic" with these)
+1. **Long-tail only:** the primary keyword has 4+ words and names something specific (a company, scheme, app, scam, price, date). No head terms.
+2. **SERP test (open Google in an incognito window or a web search, top 10):** choose the topic only if at least ONE of these is true: a forum (Reddit, Quora, Team-BHP, community threads) is in the top 5; the top results are older than 6 months for a topic that changed; no result answers the exact question in its first paragraph. If the top 5 are all big brands or government pages that fully answer it, pick another topic.
+3. **Intent first:** prefer "real or fake / legit / scam", "how to check", "last date / status / eligibility", "what to do if", "X vs Y for <specific use>", "price in <month year>".
+4. **Clusters, not random posts:** each blog keeps 2–3 clusters (one hub article + 5–10 posts that link to it and to each other). WFH Jobs cluster 1: "Is <company> work from home real?" (Amazon, Flipkart, Meesho, TCS, Concentrix, Teleperformance, Appen, TELUS, ...). Every new post links to its hub and to 2 posts of the same cluster with descriptive anchors.
+5. **Freshness wins on a new site:** one post per day per blog may be news-led (a scam, scheme or price that changed in the last 7 days), the other evergreen-long-tail.
+6. **Title = the exact question people type** (keep 40–70 characters), the answer in the first 50 words, the year only if the content is time-bound.
+7. Never target the same keyword twice; never edit a published post's title, URL or images.
+
 ## 1. Keyword research (before writing)
 1. Read today's file in `docs/keyword-plan/` (written each night by the SEO agent) and prefer a topic listed there for your blog, if it is still unused.
 2. Otherwise: web-search the topic like the blog's reader would. Check `"audience"` in `blogger/network.json`: "india" blogs search like an Indian reader (English plus Hinglish words such as "kaise", "free", "online", "apply", "fees", "2026"); "global" blogs search like a US reader (US English only, no Hinglish, topics with high advertiser value for the US, UK, Canada and Australia). Note: the exact phrases in the top results' titles, "People also ask" style questions, related searches.

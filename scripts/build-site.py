@@ -57,6 +57,8 @@ HIRING_CSS = (".hire{padding:1.6rem 0;background:color-mix(in srgb,var(--co) 9%,
               ".hire .acts{display:flex;flex-wrap:wrap;gap:.7rem}.hire .grid{margin-top:1.2rem}"
               ".cta-box{margin:2rem 0;padding:1.2rem 1.3rem;border:1px solid color-mix(in srgb,var(--co) 40%,transparent);border-radius:.8rem;background:color-mix(in srgb,var(--co) 8%,transparent)}"
               ".cta-box h2{margin-top:0}.cta-box small{display:block;margin-top:.8rem;opacity:.85}.note{padding:.8rem 1rem;border-left:4px solid var(--co);background:color-mix(in srgb,var(--co) 8%,transparent)}")
+# IndexNow (Bing, Yandex...; Bing feeds ChatGPT search). The key is public by design: it is served at /<key>.txt.
+INDEXNOW_KEY = 'e1b0bb8b743455629432642a4c41d5b2'
 KARMYUG_APPLY = 'https://work.karmyug.in/'
 HIRING_LABEL = 'Karmyug AI Hiring'
 
@@ -89,6 +91,20 @@ def read_doc(path):
 def slugify(t):
     s = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
     return s[:60].rstrip('-') or 'post'
+
+
+SLUG_V2_FROM = dt.date(2026, 12, 22)
+
+
+def post_slug(title, day):
+    # posts from 22 Dec 2026 on: cut at a word boundary (max 80 chars) instead of mid-word at 60.
+    # Older posts keep the old rule so their live URLs never change.
+    if day < SLUG_V2_FROM:
+        return slugify(title)
+    s = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+    if len(s) > 80:
+        s = s[:81].rsplit('-', 1)[0]
+    return s or 'post'
 
 
 def label_slug(label):
@@ -133,7 +149,7 @@ def collect(key):
             ppath = live['path']
         else:
             pub = dt.datetime(int(d.group(1)), int(d.group(2)), int(d.group(3)), 9, 0, tzinfo=IST) if d else dt.datetime.now(IST)
-            ppath = '/%04d/%02d/%s.html' % (pub.year, pub.month, slugify(head['title']))
+            ppath = '/%04d/%02d/%s.html' % (pub.year, pub.month, post_slug(head['title'], pub.date()))
         one = re.search(r'<p>\s*<(?:b|strong)>\s*In one line:?\s*</(?:b|strong)>(.*?)</p>', body, re.S | re.I)
         desc = head.get('meta') or (text(one.group(1)) if one else text(body)[:160])
         img = re.search(r'<img[^>]*src="([^"]+)"', body)
@@ -141,7 +157,8 @@ def collect(key):
             body = body.replace(ob['url'].rstrip('/'), site_url(ob).rstrip('/'))
         body = body.replace('KARMYUG_APPLY_URL', karmyug_link('post'))
         posts.append(dict(title=head['title'], body=body, path=ppath, pub=pub, labels=head.get('labels') or [],
-                          desc=desc[:200], img=img.group(1) if img and 'POSTER_URL' not in img.group(1) else '', keywords=head.get('keywords') or []))
+                          desc=desc[:200], img=img.group(1) if img and 'POSTER_URL' not in img.group(1) else '', keywords=head.get('keywords') or [],
+                          src=os.path.relpath(path, ROOT)))
     posts.sort(key=lambda p: p['pub'], reverse=True)
     pages = []
     pdir = os.path.join(ROOT, 'posts/pages')
@@ -201,7 +218,7 @@ def fix_links(chunk, key, labels, pages):
     return chunk
 
 
-def page_html(key, parts, title, desc, path, main, kind='website', img='', extra_head=''):
+def page_html(key, parts, title, desc, path, main, kind='website', img='', extra_head='', times=None):
     b = BLOGS[key]
     url = site_url(b).rstrip('/') + path
     og_img = img or ''
@@ -211,6 +228,8 @@ def page_html(key, parts, title, desc, path, main, kind='website', img='', extra
          "<link rel='canonical' href='%s'>" % esc(url),
          "<meta property='og:type' content='%s'><meta property='og:title' content='%s'><meta property='og:description' content='%s'><meta property='og:url' content='%s'><meta property='og:site_name' content='%s'>" % (kind, esc(title), esc(desc), esc(url), esc(b['name'])),
          ("<meta property='og:image' content='%s'><meta name='twitter:card' content='summary_large_image'>" % esc(og_img)) if og_img else "<meta name='twitter:card' content='summary'>",
+         "<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1'><meta property='og:locale' content='%s'>" % ('en_IN' if b.get('audience') == 'india' else 'en_US'),
+         ("<meta property='article:published_time' content='%s'><meta property='article:modified_time' content='%s'>" % times) if times else '',
          "<link rel='alternate' type='application/rss+xml' title='%s' href='/feed.xml'>" % esc(b['name']),
          "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='%s' rel='stylesheet'>" % esc(parts['fonts']) if parts['fonts'] else '',
          GOOGLE_TAG,
@@ -233,6 +252,43 @@ GOOGLE_TAG = ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=%
               "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"work.karmyug.in\"]');"
               "if(a){var m=/utm_content=([^&]+)/.exec(a.href);gtag('event','karmyug_apply_click',{placement:m?m[1]:'link',page_path:location.pathname,transport_type:'beacon'});}},true);"
               "</script>") % (GA_ID, GA_ID)
+
+
+def extract_faq(body):
+    # Q&A under a 'questions' / 'FAQ' heading: <p><b>Question?</b> answer</p> or <h3>Question?</h3><p>answer</p>
+    m = re.search(r"<h2[^>]*>[^<]*(?:question|faq)[^<]*</h2>(.*?)(?=<h2|$)", body, re.S | re.I)
+    if not m:
+        return []
+    sec, qa = m.group(1), []
+    for q, a in re.findall(r"<p>\s*<(?:b|strong)>([^<]{8,200}\?)\s*</(?:b|strong)>(.*?)</p>", sec, re.S):
+        qa.append((text(q), text(a)))
+    for q, a in re.findall(r"<h3[^>]*>([^<]{8,200}\?)</h3>\s*<p>(.*?)</p>", sec, re.S):
+        qa.append((text(q), text(a)))
+    return [(q, a) for q, a in qa if len(a) > 15][:10]
+
+
+_GIT_TIMES = None
+
+
+def git_modified(relpath):
+    # last commit time of each post file (one git call for the whole repo)
+    global _GIT_TIMES
+    if _GIT_TIMES is None:
+        _GIT_TIMES = {}
+        try:
+            import subprocess
+            out = subprocess.run(['git', '-C', ROOT, 'log', '--format=@%cI', '--name-only', '--', 'posts'],
+                                 capture_output=True, text=True, timeout=60).stdout
+            cur = None
+            for line in out.splitlines():
+                if line.startswith('@'):
+                    cur = line[1:]
+                elif line.strip() and cur and line not in _GIT_TIMES:
+                    _GIT_TIMES[line] = cur
+        except Exception:
+            pass
+    t = _GIT_TIMES.get(relpath)
+    return dt.datetime.fromisoformat(t) if t else None
 
 
 def short(t, n):
@@ -310,8 +366,22 @@ def build(key, out):
                    "<small>Disclosure: Karmyug AI is owned by the publisher of this site. <a href='/p/work-with-karmyug-ai.html'>How to apply and stay safe</a>.</small></aside>" % karmyug_link('post-cta'))
         main = ("<main class='wrap'><article class='post'>%s<h1>%s</h1><p class='meta'>By %s · <time class='ago' datetime='%s'>%s</time></p><div class='post-body'>%s</div>%s%s</article></main>"
                 % (crumbs, esc(p['title']), esc(b['name']), p['pub'].isoformat(), p['pub'].strftime('%d %B %Y'), p['body'], cta, related))
+        mod = git_modified(p['src'])
+        mod = mod if mod and mod > p['pub'] + dt.timedelta(hours=2) else p['pub']
+        ld['dateModified'] = mod.isoformat()
+        ld['inLanguage'] = 'en-IN' if b.get('audience') == 'india' else 'en-US'
+        ld['isPartOf'] = {"@type": "WebSite", "name": b['name'], "url": site_url(b)}
+        lds = [ld, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": b['name'], "item": site_url(b)}]
+            + ([{"@type": "ListItem", "position": 2, "name": lab, "item": site_url(b).rstrip('/') + label_path(lab)}] if lab else [])
+            + [{"@type": "ListItem", "position": 3 if lab else 2, "name": p['title'], "item": site_url(b).rstrip('/') + p['path']}]}]
+        faq = extract_faq(p['body'])
+        if len(faq) >= 2 and 'FAQPage' not in p['body']:
+            lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+        ldtxt = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False).replace('</', '<\\/') for x in lds)
         write(p['path'], page_html(key, parts, p['title'] + ' | ' + b['name'], p['desc'], p['path'], main, 'article', p['img'],
-                                   '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False)))
+                                   ldtxt, times=(p['pub'].isoformat(), mod.isoformat())))
     # pages
     for pg in pages:
         if key == 'jobs' and pg['path'] == '/p/work-with-karmyug-ai.html':
@@ -360,6 +430,14 @@ def build(key, out):
         sm.append('<url><loc>%s</loc>%s</url>' % (esc(base + quote(u, safe="/%")), ('<lastmod>%s</lastmod>' % t.date().isoformat()) if t else ''))
     sm.append('</urlset>')
     write('/sitemap.xml', '\n'.join(sm))
+    # llms.txt: plain map of the site for AI assistants (GEO)
+    ll = ['# %s' % b['name'], '', '> %s' % b['topic'], '',
+          'Audience: %s. Every article names its official sources and is checked before publishing. No paid placements.' % ('India' if b.get('audience') == 'india' else 'United States, United Kingdom, Canada and Australia'),
+          '', '## Articles', '']
+    ll += ['- [%s](%s%s): %s' % (p['title'], base, p['path'], p['desc']) for p in posts[:100]]
+    ll += ['', '## About', ''] + ['- [%s](%s%s)' % (pg['title'], base, pg['path']) for pg in pages]
+    write('/llms.txt', '\n'.join(ll) + '\n')
+    write('/%s.txt' % INDEXNOW_KEY, INDEXNOW_KEY)
     write('/robots.txt', 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % base)
     items = ''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><description>%s</description></item>'
                     % (esc(p['title']), esc(base + p['path']), esc(base + p['path']), format_datetime(p['pub']), esc(p['desc'])) for p in posts[:30])

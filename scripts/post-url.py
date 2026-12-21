@@ -14,4 +14,6 @@ txt = open(f, encoding='utf-8').read()
 h = json.loads(re.match(r'<!--(.*?)-->', txt, re.S).group(1))
 d = re.match(r'(\d{4})-(\d{2})-', os.path.basename(f))
 b = ns['BLOGS'][h['blog']]
-print(ns['site_url'](b).rstrip('/') + '/%s/%s/%s.html' % (d.group(1), d.group(2), ns['slugify'](h['title'])))
+import datetime as _dt
+day = _dt.date(int(d.group(1)), int(d.group(2)), int(re.match(r'\d{4}-\d{2}-(\d{2})', os.path.basename(f)).group(1)))
+print(ns['site_url'](b).rstrip('/') + '/%s/%s/%s.html' % (d.group(1), d.group(2), ns['post_slug'](h['title'], day)))
