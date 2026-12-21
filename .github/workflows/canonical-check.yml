@@ -8,7 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - shell: bash {0}
+        run: |
           UA='Mozilla/5.0 (compatible; site-audit)'
           for b in cloud-hosting-ai cybersecuritykios digitalmarketing-techai techailatest workfromhomejobsai e-commerce-techai education-skills-techai; do
             echo "== $b"
