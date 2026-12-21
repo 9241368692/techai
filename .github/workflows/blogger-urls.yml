@@ -1,0 +1,21 @@
+name: List all Blogger post and page URLs (read-only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for b in techailatest workfromhomejobsai e-commerce-techai education-skills-techai digitalmarketing-techai cybersecuritykios cloud-hosting-ai; do
+            for f in posts pages; do
+              curl -s -m 30 -A 'Mozilla/5.0' "https://$b.blogspot.com/feeds/$f/default?alt=json&max-results=500" | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)
+          for e in d['feed'].get('entry',[]):
+              for l in e['link']:
+                  if l['rel']=='alternate': print('URL', l['href'])"
+            done
+          done
