@@ -6,16 +6,25 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - run: |
+          UA='Mozilla/5.0 (compatible; site-audit)'
           for h in www tech shop learn grow safe host; do
-            u=https://$h.wfhjob.in/
-            body=$(curl -s -m 20 -A 'Mozilla/5.0' $u)
-            hdr=$(curl -sI -m 20 -A 'Mozilla/5.0' $u | tr -d '\r' | grep -i -E '^(HTTP|x-robots-tag|content-type)' | tr '\n' ' ')
-            echo "$h | $hdr | ga=$(echo "$body" | grep -c 'G-XD6TLW669Q') | noindex=$(echo "$body" | grep -ci 'noindex') | canonical=$(echo "$body" | grep -o "rel='canonical' href='[^']*'" | head -1) | sitemapURLs=$(curl -s -m 20 $u/sitemap.xml | grep -o '<loc>' | wc -l) | robots=$(curl -s -m 20 ${u}robots.txt | tr '\n' ' ')"
+            u=https://$h.wfhjob.in
+            r=$(curl -s -o /tmp/b -m 20 -A "$UA" -w '%{http_code} %{time_total}' $u/)
+            ssl=$(echo | openssl s_client -servername $h.wfhjob.in -connect $h.wfhjob.in:443 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            sm=$(curl -s -m 20 -A "$UA" $u/sitemap.xml)
+            urls=$(echo "$sm" | grep -o '<loc>[^<]*</loc>' | sed 's#<loc>##;s#</loc>##')
+            n=0; bad=0; for x in $urls; do n=$((n+1)); c=$(curl -s -o /dev/null -m 20 -A "$UA" -w '%{http_code}' "$x"); [ "$c" != 200 ] && { echo "  BAD $c $x"; bad=$((bad+1)); }; done
+            last=$(echo "$sm" | grep -o '<lastmod>[^<]*' | sed 's#<lastmod>##' | sort | tail -1)
+            ads=$(curl -s -m 20 -A "$UA" $u/ads.txt | head -1)
+            echo "SITE $h | home=$r | ssl_until=$ssl | ga=$(grep -c G-XD6TLW669Q /tmp/b) | adsense=$(grep -c 'pub-3778370382137286' /tmp/b) | noindex=$(grep -ci 'name=.robots. content=.noindex' /tmp/b) | urls=$n bad=$bad | newest=$last | ads.txt=$ads | ai_block=$(curl -s -m 20 $u/robots.txt | grep -c 'ChatGPT-User')"
           done
-          echo "--- old blogspot hosts still serving? ---"
+          echo "APEX $(curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}' http://wfhjob.in/)"
           for b in techailatest workfromhomejobsai e-commerce-techai education-skills-techai digitalmarketing-techai cybersecuritykios cloud-hosting-ai; do
-            echo "$b: $(curl -s -o /dev/null -m 20 -A 'Mozilla/5.0' -w '%{http_code} %{redirect_url}' https://$b.blogspot.com/) ga-new=$(curl -s -m 20 -A 'Mozilla/5.0' https://$b.blogspot.com/ | grep -c 'G-XD6TLW669Q') canon-new=$(curl -s -m 20 -A 'Mozilla/5.0' https://$b.blogspot.com/ | grep -c 'wfhjob.in')"
+            echo "BLOGGER $b $(curl -s -o /dev/null -m 20 -A "$UA" -w '%{http_code}' https://$b.blogspot.com/)"
+          done
+          for d in karmyug.in www.karmyug.in work.karmyug.in manage.karmyug.in agent.karmyug.in; do
+            echo "KARMYUG $d $(curl -s -o /dev/null -m 20 -A "$UA" -w '%{http_code} %{time_total}s' https://$d/) ssl_until=$(echo | openssl s_client -servername $d -connect $d:443 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2) server=$(curl -sI -m 20 https://$d/ | tr -d '\r' | grep -i -E '^(server|platform):' | tr '\n' ' ')"
           done
