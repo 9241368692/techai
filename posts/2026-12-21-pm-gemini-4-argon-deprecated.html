@@ -1,0 +1,82 @@
+<!--{"blog": "techai", "title": "Gemini 4 Argon Deprecated: Will Your API Bill Change?", "labels": ["Free & Pricing", "Google"], "slot": "Evening", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gemini-4-argon-deprecated-poster.jpg", "keyword": "Gemini 4 Argon deprecated", "keywords": ["Gemini 4 Argon vs Carbon", "Gemini 4 Carbon price", "Gemini 4 Argon replacement", "gemini-4-argon API", "Gemini 4 Carbon max_output_tokens"], "meta": "Gemini 4 Argon deprecated: since December 15, 2026, API calls go to Gemini 4 Carbon at $4 in and $20 out. See who is affected and what to change.", "topic_why": "Google began routing Gemini 4 Argon API calls to Carbon on 15 December 2026; most pages are written for developers, so a plain guide on who is affected and what happens to the bill fills a gap and links our Neon and Helium price posts.", "sources": ["https://aistudio.google.com/docs/whats-new-gemini-4-argon", "https://aistudio.google.com/docs/whats-new-gemini-4-carbon", "https://aistudio.google.com/docs/models/gemini-4-carbon", "https://aistudio.google.com/docs/pricing?hl=en", "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide?e=0"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gemini-4-argon-deprecated-poster.jpg" alt="Gemini 4 Argon deprecated: API calls now go to Gemini 4 Carbon at $4 input and $20 output per million tokens" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> With Gemini 4 Argon deprecated, API calls from existing projects have gone to Gemini 4 Carbon since December 15, 2026. The price per token is the same, $4 input and $20 output per 1 million tokens, but Carbon thinks longer, so your bill can still go up.</p>
+
+<h2>Gemini 4 Argon deprecated: quick facts</h2>
+<table>
+<tr><th>What changed</th><td>Requests to <code>gemini-4-argon</code> are answered by <code>gemini-4-carbon</code></td></tr>
+<tr><th>Start date</th><td>December 15, 2026</td></tr>
+<tr><th>Existing projects</th><td>Routed automatically and billed at Carbon rates</td></tr>
+<tr><th>New projects</th><td>Cannot call Argon at all</td></tr>
+<tr><th>Google AI Studio</th><td>Argon can no longer be selected</td></tr>
+<tr><th>Carbon price per 1M tokens</th><td>$4.00 input, $20.00 output (thinking tokens count as output)</td></tr>
+<tr><th>Free API tier</th><td>None for Carbon</td></tr>
+<tr><th>Official pages</th><td><a href="https://aistudio.google.com/docs/whats-new-gemini-4-argon" rel="noopener" target="_blank">Google's Argon page</a> · <a href="https://aistudio.google.com/docs/whats-new-gemini-4-carbon" rel="noopener" target="_blank">What's new in Gemini Carbon</a></td></tr>
+</table>
+
+<h2>Am I affected?</h2>
+<p>You are affected if you, or a tool you pay for with your own Gemini API key, send requests to <code>gemini-4-argon</code>. Look for that name in your code, your automation tool's model setting and any config files. Google's guide also mentions <code>agent_config</code> overrides in Managed Agents, which are easy to forget.</p>
+<p>Nothing should have stopped working on the day, because Google redirects the old name. That also makes the change easy to miss: a slower reply or a larger bill may be the first sign.</p>
+<p>The pages we read cover the API and Google AI Studio. They do not say what happens in the Gemini app, so we make no claim about it here.</p>
+
+<h2>Will your bill go up?</h2>
+<p>It can. Google says Argon and Carbon share the same per-token pricing. It also says Carbon spends more thinking tokens per turn to check its work, which raises token use and waiting time. Thinking tokens are billed at the output rate, the expensive side of the bill.</p>
+<p>Google gives no figure for how many more tokens Carbon uses. The sums below are our own example: 1,000 requests with 3 million input tokens in total, and a made-up 50% rise in output to show the effect.</p>
+<table>
+<tr><th>Case</th><th>Calculation</th><th>Cost</th></tr>
+<tr><td>Carbon, 2M output tokens</td><td>3 x $4 + 2 x $20</td><td>$52</td></tr>
+<tr><td>Carbon, 3M output tokens</td><td>3 x $4 + 3 x $20</td><td>$72</td></tr>
+<tr><td>Neon, 2M output tokens</td><td>3 x $3 + 2 x $15</td><td>$39</td></tr>
+<tr><td>Helium, 2M output tokens</td><td>3 x $1.50 + 2 x $7.50</td><td>$19.50</td></tr>
+</table>
+<p>Check your own usage page and compare the week before December 15 with the week after. Older bills need care too: Google's <a href="https://aistudio.google.com/learn/gemini-4-carbon-developer-guide?e=0" rel="noopener" target="_blank">Carbon developer guide</a> lists an intro price of $2 input and $10 output through November 30, so a jump between November and December may come from that offer ending.</p>
+
+<h2>Gemini 4 Argon vs Carbon: what is different?</h2>
+<table>
+<tr><th></th><th>Argon</th><th>Carbon</th></tr>
+<tr><td>Price per token</td><td>Same as Carbon</td><td>$4 input, $20 output per 1M</td></tr>
+<tr><td>Context window</td><td>1,048,576 tokens</td><td>1,048,576 tokens</td></tr>
+<tr><td>Default thinking level</td><td>Medium</td><td>Medium</td></tr>
+<tr><td>Thinking per turn</td><td>Fewer tokens, faster replies</td><td>More tokens, slower replies</td></tr>
+<tr><td>Status</td><td>Deprecated</td><td>Stable</td></tr>
+</table>
+<p>Both have the same built-in tools, and Google says the move needs no change to the shape of your requests. Carbon takes text, images, video, audio and PDF files, and it replies in text only.</p>
+
+<h2>What should you change now?</h2>
+<ol>
+<li>Replace <code>gemini-4-argon</code> with <code>gemini-4-carbon</code> everywhere, so your logs show the model you are paying for.</li>
+<li>Raise <code>max_output_tokens</code> to at least 32,768. Google gives this advice for apps with a limit under 32K.</li>
+<li>Allow more time. Google says hard prompts can take several minutes and suggests a client timeout of at least 15 minutes, or running the job in the background with <code>background=True</code>.</li>
+<li>Try <code>thinking_level</code> set to <code>low</code> for simple jobs. Google suggests it for quicker replies.</li>
+<li>Run 20 to 50 of your real prompts and compare quality, time and cost before you settle on a model.</li>
+</ol>
+<p>If work can wait, Batch and Flex requests on Carbon cost half: $2 input and $10 output per 1 million tokens.</p>
+
+<h2>Which Gemini 4 Argon replacement should you pick?</h2>
+<table>
+<tr><th>If you...</th><th>Then</th></tr>
+<tr><td>Need the strongest reasoning and can wait</td><td>Stay on Carbon.</td></tr>
+<tr><td>Liked Argon for its speed</td><td>Test Neon, which Google suggests for faster replies. It costs $3 input and $15 output. See our <a href="https://tech.wfhjob.in/2026/12/gemini-4-neon-price-and-access-explained-december-2026.html">Gemini 4 Neon price guide</a>.</td></tr>
+<tr><td>Run many small tasks or need a free tier</td><td>Test Helium at $1.50 input and $7.50 output. See our <a href="https://tech.wfhjob.in/2026/12/gemini-helium-price-is-it-free-and-do-you-already-have-it.html">Gemini Helium price guide</a>.</td></tr>
+<tr><td>Also use OpenAI's older models</td><td>Check our <a href="https://tech.wfhjob.in/2026/12/gpt-5-api-shutdown-what-to-use-instead-dec-2026.html">GPT-5 API shutdown guide</a> for those dates.</td></tr>
+</table>
+
+<h2>One more price change on January 12, 2027</h2>
+<p>Google's <a href="https://aistudio.google.com/docs/pricing?hl=en" rel="noopener" target="_blank">Gemini API pricing page</a> says that from January 12, 2027, cache writes on all Gemini 4 models will cost 1.25 times the base input rate. On Carbon's standard tier that works out to $5 per 1 million tokens written. Caching stores repeated text so you pay less when you send it again, and cached input on Carbon costs $0.20 today. The page says you can opt out of cache writes ahead of time. We could not open the separate caching page with the steps, so read it before January if you send long, repeated prompts.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is Gemini 4 Argon deprecated?</b><br/>Yes. Google marks it as deprecated and has removed it from Google AI Studio's model picker. Since December 15, 2026, API requests from existing projects go to Gemini 4 Carbon, and new projects cannot call Argon.</p>
+<p><b>What replaces Gemini 4 Argon?</b><br/>Google's main replacement is Gemini 4 Carbon, model name gemini-4-carbon. For faster replies, Google points to Gemini 4 Neon, which costs $3 input and $15 output per 1 million tokens.</p>
+<p><b>Is Gemini 4 Carbon more expensive than Argon?</b><br/>Google says the two share the same per-token pricing, and Carbon costs $4 input and $20 output per 1 million tokens. Carbon uses more thinking tokens per turn, and those are billed as output, so the same job can cost more.</p>
+<p><b>Can I keep using Gemini 4 Argon?</b><br/>We found no opt-out on the Google pages we read. An old project can still send the Argon name, but Carbon answers the request and Carbon rates apply.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://aistudio.google.com/docs/whats-new-gemini-4-argon" rel="noopener" target="_blank">What's new in Gemini 4 Argon, Google</a> (deprecation notice)</li>
+<li><a href="https://aistudio.google.com/docs/whats-new-gemini-4-carbon" rel="noopener" target="_blank">What's new in Gemini Carbon, Google</a> (migration steps)</li>
+<li><a href="https://aistudio.google.com/docs/models/gemini-4-carbon" rel="noopener" target="_blank">Gemini Carbon model page, Google</a></li>
+<li><a href="https://aistudio.google.com/docs/pricing?hl=en" rel="noopener" target="_blank">Gemini Developer API pricing, Google</a></li>
+<li><a href="https://aistudio.google.com/learn/gemini-4-carbon-developer-guide?e=0" rel="noopener" target="_blank">Gemini 4 Carbon developer guide, Google</a></li>
+</ul>
+<p><small>Facts checked on 21 December 2026 on the Google pages listed above. The Carbon model page was a stored copy. We could not read Google's deprecations list, the December release notes or the caching page. We did not test the models. Prices and limits change often, so confirm on the official pages before you change a live app.</small></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Gemini 4 Argon deprecated?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google marks it as deprecated and has removed it from Google AI Studio's model picker. Since December 15, 2026, API requests from existing projects go to Gemini 4 Carbon, and new projects cannot call Argon."}}, {"@type": "Question", "name": "What replaces Gemini 4 Argon?", "acceptedAnswer": {"@type": "Answer", "text": "Google's main replacement is Gemini 4 Carbon, model name gemini-4-carbon. For faster replies, Google points to Gemini 4 Neon, which costs $3 input and $15 output per 1 million tokens."}}, {"@type": "Question", "name": "Is Gemini 4 Carbon more expensive than Argon?", "acceptedAnswer": {"@type": "Answer", "text": "Google says the two share the same per-token pricing, and Carbon costs $4 input and $20 output per 1 million tokens. Carbon uses more thinking tokens per turn, and those are billed as output, so the same job can cost more."}}, {"@type": "Question", "name": "Can I keep using Gemini 4 Argon?", "acceptedAnswer": {"@type": "Answer", "text": "We found no opt-out on the Google pages we read. An old project can still send the Argon name, but Carbon answers the request and Carbon rates apply."}}]}</script>
