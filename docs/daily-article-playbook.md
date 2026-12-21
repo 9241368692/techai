@@ -5,6 +5,14 @@ Two scheduled runs share this playbook:
 * **NIGHT run (23:12 IST)** researches and writes tomorrow's article as a DRAFT in `posts/drafts/`. It never publishes.
 * **MORNING run (09:00 IST)** re-checks the draft and publishes it (move to `posts/`, push). One article per day, never more.
 
+
+## FOCUS RULE (owner, 21 Dec 2026, until 21 Jan 2027) — check before anything else
+Search Console shows the new domain gets impressions only for Indian, narrow-question topics so far. For one month the effort moves to the India blogs:
+* **Global blogs (techai, marketing, cyber, cloud): ONE article a day, the Morning slot only.** NIGHT runs of these blogs write only the `am` draft. An **Evening** run of a global blog (or TechAI's 16:00 run and any extra TechAI slot) writes nothing, publishes nothing, and ends with the message "Evening skipped (focus rule until 21 Jan 2027)". The Morning article must be a narrow, new-event or exact-question topic (seo-playbook section 0); no evergreen head topics.
+* **India blogs (jobs, ecommerce, education): both slots as usual**, every topic chosen by seo-playbook section 0 (long-tail, verification intent, clusters).
+* **WFH Jobs cluster (both slots until the list is done):** "Is <company> work from home real or fake?" for companies Indians actually search (Amazon, Flipkart, Meesho, TCS, Infosys BPM, Concentrix, Teleperformance, Tech Mahindra, Appen, TELUS International, Swiggy, Zomato, Paytm, Byju's/tutoring apps). Each post: the company's official careers page (opened this run), how its real hiring works, the fake offers seen in its name with an official warning if one exists, 6 checks, and links to the other cluster posts and to the hub `fake-work-from-home-jobs-in-india-7.html`. Skip a company if you cannot find its official careers page.
+* **Higher-value India topics (better ad rates, still no advice and no income promises):** PF/EPFO for freelancers and part-timers, ITR and tax for freelancers and gig workers, foreign payments and GST for freelancers, education loans and scholarships (official schemes only), online selling fees and GST for sellers. Prefer these when the SEO agent's plan offers one.
+
 ## Hard rules
 1. Facts only from the maker's official pages (docs, pricing, blog, model card) opened in THIS run. No rumours, leaks, "reportedly", benchmark claims you did not see on an official page, or numbers from memory. Third-party sites may only help you find what is new; every figure in the article must be confirmed on an official page.
 2. Every price, limit, date, model ID and plan needs the official source link and "Facts checked on <date>" in the article. Prices: say what currency the page shows; do not convert.

@@ -15,6 +15,14 @@ TechAI has its own playbook (`docs/daily-article-playbook.md`), but uses the She
 
 Each run handles ONLY its own blog key and makes exactly ONE article. Slot = Morning if the run starts before 15:30 IST, else Evening. The Evening article must be on a different topic from the Morning one (check both `posts/` and `posts/drafts/`).
 
+
+## FOCUS RULE (owner, 21 Dec 2026, until 21 Jan 2027) — check before anything else
+Search Console shows the new domain gets impressions only for Indian, narrow-question topics so far. For one month the effort moves to the India blogs:
+* **Global blogs (techai, marketing, cyber, cloud): ONE article a day, the Morning slot only.** NIGHT runs of these blogs write only the `am` draft. An **Evening** run of a global blog (or TechAI's 16:00 run and any extra TechAI slot) writes nothing, publishes nothing, and ends with the message "Evening skipped (focus rule until 21 Jan 2027)". The Morning article must be a narrow, new-event or exact-question topic (seo-playbook section 0); no evergreen head topics.
+* **India blogs (jobs, ecommerce, education): both slots as usual**, every topic chosen by seo-playbook section 0 (long-tail, verification intent, clusters).
+* **WFH Jobs cluster (both slots until the list is done):** "Is <company> work from home real or fake?" for companies Indians actually search (Amazon, Flipkart, Meesho, TCS, Infosys BPM, Concentrix, Teleperformance, Tech Mahindra, Appen, TELUS International, Swiggy, Zomato, Paytm, Byju's/tutoring apps). Each post: the company's official careers page (opened this run), how its real hiring works, the fake offers seen in its name with an official warning if one exists, 6 checks, and links to the other cluster posts and to the hub `fake-work-from-home-jobs-in-india-7.html`. Skip a company if you cannot find its official careers page.
+* **Higher-value India topics (better ad rates, still no advice and no income promises):** PF/EPFO for freelancers and part-timers, ITR and tax for freelancers and gig workers, foreign payments and GST for freelancers, education loans and scholarships (official schemes only), online selling fees and GST for sellers. Prefer these when the SEO agent's plan offers one.
+
 ## Rule 0: Blogger API pause (check first, every run)
 Google restricted Blogger API post access on 9 Dec 2026 and an appeal is pending. Read `blogger/network.json`:
 * If your blog key is NOT in `"active"`: write and verify the article as usual, but keep it in `posts/drafts/<today>-<slug>.html` (do not move it to `posts/`). Commit and push the draft. Report "API paused, draft ready" in the final message. Never edit `network.json` yourself.
