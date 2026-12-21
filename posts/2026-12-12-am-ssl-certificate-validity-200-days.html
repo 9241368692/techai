@@ -2,11 +2,11 @@
 <p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/ssl-certificate-validity-200-days-poster.jpg" alt="SSL certificate validity 200 days: four candles showing SSL limits shrinking from 398 to 200, 100 and 47 days" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
 <p><b>In one line:</b> SSL certificate validity is capped at 200 days for any public certificate issued from 15 March 2026, under a CA/Browser Forum rule. The cap falls to 100 days in March 2027 and 47 days in March 2029, so a small site should switch on automatic renewal now instead of renewing by hand once a year.</p>
 
-<p>If your paid SSL certificate seems to "expire early" this year, a new industry rule is the reason. The browsers and the companies that issue certificates agreed on a new schedule in April 2025, and the first cut started in March 2026. Below are the dates in plain words and the steps a blog or small business site should take. Every date comes from the CA/Browser Forum's ballot or Let's Encrypt's own pages, and there are no affiliate links.</p>
+<p>If your paid SSL certificate seems to "expire early" this year, a new industry rule is the reason. The browsers and the companies that issue certificates agreed on a new schedule in April 2025, and the first cut started in March 2026.</p>
 
 <h2>What changed: SSL certificate validity is now 200 days</h2>
 <p>The CA/Browser Forum is the group of certificate authorities (the companies that issue SSL/TLS certificates) and browser makers that writes the rules every public certificate must follow. Its ballot SC-081v3 sets a step-by-step schedule. The vote closed on 11 April 2025: 25 certificate issuers voted yes, none voted no and 5 abstained, and the four browser makers that voted (Apple, Google, Microsoft and Mozilla) all voted yes.</p>
-<p>Here is the schedule for the longest a certificate may last, from the ballot text:</p>
+<p>The ballot text sets these limits:</p>
 <table>
 <tr><th>Certificate issued</th><th>Maximum validity</th><th>Domain check can be reused for</th></tr>
 <tr><td>Before 15 March 2026</td><td>398 days</td><td>398 days</td></tr>
@@ -17,7 +17,7 @@
 <p>Before a certificate is issued, the issuer checks that you control the domain. Today that check can be reused for 200 days. From March 2029 it can be reused for only 10 days, so the domain has to be checked again almost every time.</p>
 
 <h2>Why is my SSL certificate expiring sooner than before?</h2>
-<p>Because a certificate issued after 15 March 2026 cannot be valid for more than 200 days, even if you paid for "one year". Many sellers still sell SSL as a yearly plan. What you buy is the plan, but the certificate inside it has to be reissued and installed again before the year ends. Ask your SSL seller or host how they handle the reissue and whether they do it for you.</p>
+<p>Because a certificate issued after 15 March 2026 cannot be valid for more than 200 days, even if you paid for "one year". Many sellers still sell SSL as a yearly plan, but the certificate inside it has to be reissued and installed again before the year ends. Ask your SSL seller or host how they handle the reissue and whether they do it for you.</p>
 <p>From March 2027 a certificate lasts at most 100 days, so a yearly plan will need about four installs. Doing that by hand is easy to forget, and a missed renewal shows visitors a full-page browser warning instead of your site.</p>
 
 <h2>What about free Let's Encrypt certificates?</h2>
@@ -27,22 +27,22 @@
 <li><b>10 February 2027:</b> the default "classic" profile moves to 64-day certificates, and a domain check can be reused for 10 days.</li>
 <li><b>16 February 2028:</b> the classic profile moves to 45-day certificates, with domain-check reuse of only 7 hours.</li>
 </ul>
-<p>Let's Encrypt says most users with automatic renewal will not need to change anything, but they should check that their setup works with shorter certificates. It warns that renewing at a fixed 60-day interval "will no longer be sufficient", and it does not recommend renewing by hand.</p>
+<p>Let's Encrypt says most users with automatic renewal will not need to change anything, but they should check that their setup works with shorter certificates. Our guide to <a href="https://host.wfhjob.in/2026/12/let-s-encrypt-64-day-certificates-will-your-ssl-still-renew.html">Let's Encrypt 64-day certificates</a> shows how to check yours. Let's Encrypt warns that renewing at a fixed 60-day interval "will no longer be sufficient", and it does not recommend renewing by hand.</p>
 
 <h2>How to set SSL auto renew on a small site</h2>
 <ol>
-<li><b>Find out who issues your certificate.</b> Open your site in a browser, click the padlock or site-info icon and view the certificate. Note the issuer and the expiry date.</li>
-<li><b>If your host gives free SSL,</b> check in the hosting control panel that automatic SSL is switched on for every domain and subdomain you use. Most panels show the next renewal date.</li>
-<li><b>If you run your own VPS,</b> use an ACME client (the small program that requests and renews certificates). Let's Encrypt advises using one that supports ACME Renewal Information (ARI), so the server tells it when to renew. If yours does not, schedule it to renew about two thirds of the way through the certificate's life, and run it often enough for 45-day certificates.</li>
-<li><b>If you bought a paid certificate,</b> ask the seller whether it supports ACME or another automatic reissue. If you must install it by hand, put every reissue date in your calendar.</li>
-<li><b>Set up an alert.</b> Let's Encrypt recommends monitoring so you hear about a failed renewal before your visitors do. A simple uptime or certificate-expiry check that emails you works.</li>
-<li><b>Keep DNS settings stable.</b> Automatic renewal usually checks your domain through DNS or a file on your site. If you move hosts or change name servers, check that renewal still works afterwards.</li>
+<li>Find out who issues your certificate. Open your site in a browser, click the padlock or site-info icon and view the certificate. Note the issuer and the expiry date.</li>
+<li>If your host gives free SSL, check in the hosting control panel that automatic SSL is switched on for every domain and subdomain you use. Most panels show the next renewal date.</li>
+<li>If you run your own VPS, use an ACME client (the small program that requests and renews certificates). Let's Encrypt advises using one that supports ACME Renewal Information (ARI), so the server tells it when to renew. If yours does not, schedule it to renew about two thirds of the way through the certificate's life, and run it often enough for 45-day certificates.</li>
+<li>If you bought a paid certificate, ask the seller whether it supports ACME or another automatic reissue. If you must install it by hand, put every reissue date in your calendar.</li>
+<li>Set up an alert. Let's Encrypt recommends monitoring so you hear about a failed renewal before your visitors do. A simple uptime or certificate-expiry check that emails you works.</li>
+<li>Keep DNS settings stable. Automatic renewal usually checks your domain through DNS or a file on your site. If you move hosts or change name servers, check that renewal still works afterwards.</li>
 </ol>
 
 <h2>Common mistakes with short SSL certificates</h2>
 <ul>
 <li>Forgetting a subdomain such as shop. or mail., which then expires on its own date.</li>
-<li>Letting the domain itself lapse. An expired domain stops renewal too; our guide on <a href="https://cloud-hosting-ai.blogspot.com/search/label/Domains%20%26%20DNS">what to do when a domain expires</a> explains the grace periods.</li>
+<li>Letting the domain itself lapse. An expired domain stops renewal too; our guide on <a href="https://cloud-hosting-ai.blogspot.com/2026/12/domain-expired-what-to-do-and-how-long.html">what to do when a domain expires</a> explains the grace periods.</li>
 <li>Renewal emails going to an old inbox that nobody reads.</li>
 <li>Assuming a yearly SSL plan means one install a year, when the 200-day cap needs at least two.</li>
 </ul>

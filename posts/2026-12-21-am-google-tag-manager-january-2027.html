@@ -19,7 +19,7 @@
 <h2>I got Google's email. Is my tracking about to break?</h2>
 <p>Google's <a href="https://support.google.com/tagmanager/answer/17231523?hl=en" rel="noopener" target="_blank">installation help page</a> says users with the unsupported setup were sent an email. If you got one, take it seriously, but open Google Ads or Analytics by typing the address yourself instead of using a link in the message.</p>
 <p>The same page warns that Tag Manager snippets "will soon" stop recognizing or waiting for any gtag('config') command, and that affected sites "may experience unexpected changes to their tag behavior". A config line can carry settings, such as whether to count a page view. If Google ignores the line, those settings may no longer apply, so your numbers could shift even though the tag still loads.</p>
-<p>No email doesn't prove you are safe. It may have gone to an old agency or a former employee who still owns the account, so do the source check anyway.</p>
+<p>If you got no email, do the source check anyway. The message may have gone to an old agency or a former employee who still owns the account.</p>
 
 <h2>Why Google's own pages seem to disagree</h2>
 <p>The help page calls it unsupported to load a G-, AW- or DC- ID through gtm.js. Yet Google's <a href="https://developers.google.com/tag-platform/gtagjs" rel="noopener" target="_blank">developer page</a>, updated November 6, 2026, now gives a default snippet that uses gtm.js and tells you to paste in your Google tag ID. The new snippet has no gtag('config') line, and the <a href="https://support.google.com/google-ads/answer/12985952?hl=en" rel="noopener" target="_blank">Google Ads install page</a> says that command "isn't supported with gtm.js snippets".</p>
@@ -43,7 +43,7 @@
 <li>Place a test order or send your own contact form, and confirm it is recorded.</li>
 <li>Write down last week's visits and conversions from Analytics and Google Ads. Check again each week through January.</li>
 </ol>
-<p>December and early January are odd weeks for most businesses, so a drop may only be the holidays. Our <a href="https://grow.wfhjob.in/2026/12/ga4-year-over-year-comparison-a-simple-guide-for-owners.html">GA4 year over year comparison guide</a> shows how to check against the same weeks last year.</p>
+<p>Holiday weeks are unusual for most businesses, so a drop in late December may have nothing to do with your tag. Our <a href="https://grow.wfhjob.in/2026/12/ga4-year-over-year-comparison-a-simple-guide-for-owners.html">GA4 year over year comparison guide</a> shows how to check against the same weeks last year.</p>
 
 <h2>Do not delete the config line just to tidy up</h2>
 <p>Google now calls gtag('config') deprecated, so you may be told to remove it. On a working gtag/js site, that can stop your tracking. Google's <a href="https://support.google.com/tagmanager/answer/18411054?hl=en" rel="noopener" target="_blank">legacy settings page</a> explains that upgraded containers wait for this line by default. If you take it out while that setting is on, the tags do not fire. Google doesn't require the change, so leave it unless a developer is moving the settings into Tag Manager properly.</p>

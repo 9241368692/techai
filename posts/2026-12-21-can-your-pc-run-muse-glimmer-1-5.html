@@ -16,7 +16,7 @@
 <p>Meta's post centers on running it on your own hardware. "Dense" means every parameter is used for every word, so memory use stays predictable.</p>
 
 <h2>Can my PC run Muse Glimmer 1.5?</h2>
-<p>Meta's post lists the computers where the 4-bit version fits fully in memory. Here is that list in plain terms.</p>
+<p>Meta's post lists the computers where the 4-bit version fits fully in memory.</p>
 <table>
 <tr><th>Your computer</th><th>Does it fit?</th></tr>
 <tr><td>Graphics card with 24 GB (RTX 4090, Radeon RX 7900 XTX, Intel Arc Pro B60)</td><td>Yes, in 4-bit. Meta says 24 GB cards fit a 512K-token context, or 1M with the vision part moved to the CPU.</td></tr>
@@ -25,7 +25,7 @@
 <tr><td>Data center cards (H100 80 GB, RTX PRO 6000 96 GB, B300 288 GB)</td><td>Yes, with room to spare.</td></tr>
 <tr><td>Anything smaller than 24 GB</td><td>Not listed. We found no Meta figure for it, so we cannot say it works.</td></tr>
 </table>
-<p>The memory math in Meta's post: the 4-bit versions need about 22.1 GiB (INT4) or 21.8 GiB (NVFP4) for the weights plus a full 1M-token cache. Meta says to add roughly 2.5 to 3.5 GiB for runtime buffers. That is why a 24 GB card is tight at the longest context. A shorter context needs less.</p>
+<p>Meta's post says the 4-bit versions need about 22.1 GiB (INT4) or 21.8 GiB (NVFP4) for the weights plus a full 1M-token cache. Meta says to add roughly 2.5 to 3.5 GiB for runtime buffers. That is why a 24 GB card is tight at the longest context. A shorter context needs less.</p>
 <p>Which version to pick depends on your hardware. INT4 targets Apple chips, older NVIDIA cards, AMD and Intel cards, and CPUs. NVFP4 targets NVIDIA's newer Blackwell cards, such as the RTX 50 series. Meta reports that 4-bit loses about 2.0% (INT4) or 1.3% (NVFP4) in quality against full precision.</p>
 <p>Speed examples from Meta, measured at one request at a time with a 128-token prompt: an Apple M5 Max generated about 55.6 tokens per second, and an RTX 5090 running NVFP4 about 258.6. Both figures use Meta's speed-up helper (speculative decoding with a small drafter model). Your numbers will differ.</p>
 
@@ -37,7 +37,7 @@
 <ol>
 <li>Check your memory against the table above.</li>
 <li>Meta's own tool is <b>muse-inference</b>. Its commands, as given in Meta's post, are: <code>uv pip install muse-inference</code>, then <code>muse-inference pull glimmer_1_5</code>, then <code>muse-inference serve</code>. The last one starts a local server.</li>
-<li>Prefer a familiar app? The Hugging Face page points to quantized versions for llama.cpp, Ollama, LM Studio and Jan, and gives commands for Docker Model Runner, vLLM and SGLang. Meta's <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" rel="noopener" target="_blank">getting-started guide</a> recommends the GGUF files for llama.cpp.</li>
+<li>If you already use another app, the Hugging Face page points to quantized versions for llama.cpp, Ollama, LM Studio and Jan, and gives commands for Docker Model Runner, vLLM and SGLang. Meta's <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" rel="noopener" target="_blank">getting-started guide</a> recommends the GGUF files for llama.cpp.</li>
 <li>The model card suggests temperature 1.0, top-p 0.95 and top-k 64. Reasoning effort can be low, medium, high or xhigh, and xhigh is the default.</li>
 </ol>
 <p>The same guide says support in upstream tools is still arriving, so do not expect the best speed yet. If a tool fails to load the model, use muse-inference first.</p>

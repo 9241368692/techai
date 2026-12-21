@@ -26,7 +26,7 @@
 <li><b>Shell escaping:</b> two fixes, one of them a bypass with legacy character sets that can lead to command injection.</li>
 <li><b>The rest:</b> OPcache and JIT (two), SOAP (two), and one each for sessions, dates, PDO Firebird and leftover temporary files.</li>
 </ul>
-<p>Many of these depend on how the server is set up, such as which module runs PHP or which character set the database uses. Your host knows that. You usually do not, so let them answer whether you were exposed.</p>
+<p>Many of these depend on how the server is set up, such as which module runs PHP or which character set the database uses. Your host can see that setup, so ask them whether you were exposed.</p>
 
 <h2>Does my host update PHP for me?</h2>
 <p>On shared, reseller and managed WordPress hosting, yes in most cases. You pick a PHP branch such as 8.4 in your control panel, and the host keeps that branch on its newest build. The timing differs by host, so check instead of assuming.</p>
@@ -42,7 +42,7 @@
 </ol>
 
 <h2>What to ask your host's support team</h2>
-<p>Keep the message short and specific. Something like this works:</p>
+<p>You can send this:</p>
 <p><i>"PHP released security updates on December 17, 2026 (8.5.14, 8.4.29, 8.3.38, 8.2.37). Is the PHP version on my account already patched? If not, when will it be? Does my site run PHP through Apache mod_php or PHP-FPM?"</i></p>
 <p>Ask for the answer in writing. If the host says it will not patch, or gives no date, treat that as a warning sign for your next renewal.</p>
 
@@ -52,7 +52,7 @@
 <tr><td>Shared hosting on PHP 8.3, 8.4 or 8.5</td><td>Check the build number after a few days. Ask support if it has not moved.</td></tr>
 <tr><td>PHP 8.2</td><td>This is likely one of its last fixes. Security support ends December 31, 2026, so plan the move to 8.4 now.</td></tr>
 <tr><td>PHP 8.1 or older</td><td>No fix from the PHP project. Upgrade the branch as soon as your plugins allow.</td></tr>
-<tr><td>Your own VPS or cloud server</td><td>Install the update yourself and restart PHP. Nobody else will.</td></tr>
+<tr><td>Your own VPS or cloud server</td><td>Install the update yourself and restart PHP.</td></tr>
 <tr><td>Considering PHP 8.6 because it is newest</td><td>Read our <a href="https://host.wfhjob.in/2026/12/php-8-6-wordpress-guide-should-you-upgrade-now-or-wait.html">PHP 8.6 WordPress guide</a> first. Plugins may not be ready.</td></tr>
 </table>
 <p>Before any branch change, take a full backup of files and database. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">backup checklist</a> covers cPanel and WordPress. A security update within the same branch, such as 8.4.28 to 8.4.29, rarely breaks a site, but a backup costs little.</p>

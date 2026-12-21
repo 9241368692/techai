@@ -41,3 +41,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-20 | posts/2026-12-11-pm-whatsapp-scam-alert-how-to-turn-on.html | done
 2026-12-20 | posts/2026-12-12-am-christmas-gift-under-1000-online.html | done
 2026-12-20 | posts/2026-12-12-am-google-year-in-search-2026-india-content-ideas.html | done
+2026-12-21 | posts/2026-12-12-am-skill-india-digital-hub-registration.html | done
+2026-12-21 | posts/2026-12-12-am-ssl-certificate-validity-200-days.html | done
+2026-12-21 | posts/2026-12-12-nano-banana-3-explained-free-price.html | done
+2026-12-21 | posts/2026-12-12-pm-dpdp-rules-for-small-website.html | done
