@@ -1,0 +1,25 @@
+name: Blogger canonical check (read-only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          UA='Mozilla/5.0 (compatible; site-audit)'
+          for b in cloud-hosting-ai cybersecuritykios digitalmarketing-techai techailatest workfromhomejobsai e-commerce-techai education-skills-techai; do
+            echo "== $b"
+            grep "//$b.blogspot.com/" blogger/blogger-live-urls.txt | head -3 | while read u; do
+              html=$(curl -sL -m 25 -A "$UA" "$u")
+              can=$(echo "$html" | grep -o "<link[^>]*rel=['\"]canonical['\"][^>]*>" | head -2 | tr '\n' ' ')
+              ga=$(echo "$html" | grep -c 'G-XD6TLW669Q')
+              echo "  $u"; echo "    canon: $can | ga=$ga"
+            done
+            echo "  HOME: $(curl -sL -m 25 -A "$UA" https://$b.blogspot.com/ | grep -o "<link[^>]*rel=['\"]canonical['\"][^>]*>" | head -1)"
+          done
+          for ua in PerplexityBot/1.0 GPTBot/1.2 ChatGPT-User/1.0; do
+            echo "UA $ua www $(curl -s -o /dev/null -m 20 -A "Mozilla/5.0 (compatible; $ua)" -w '%{http_code}' https://www.wfhjob.in/)"
+          done
