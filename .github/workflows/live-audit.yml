@@ -21,6 +21,10 @@ jobs:
             ads=$(curl -s -m 20 -A "$UA" $u/ads.txt | head -1)
             echo "SITE $h | home=$r | ssl_until=$ssl | ga=$(grep -c G-XD6TLW669Q /tmp/b) | adsense=$(grep -c 'pub-3778370382137286' /tmp/b) | noindex=$(grep -ci 'name=.robots. content=.noindex' /tmp/b) | urls=$n bad=$bad | newest=$last | ads.txt=$ads | ai_block=$(curl -s -m 20 $u/robots.txt | grep -c 'ChatGPT-User')"
           done
+          for ua in "ChatGPT-User/1.0" "OAI-SearchBot/1.0" "PerplexityBot/1.0" "Perplexity-User/1.0" "Claude-User/1.0" "Google-Agent" "GPTBot/1.2"; do
+            echo "UA $ua -> www $(curl -s -o /dev/null -m 20 -A "Mozilla/5.0 (compatible; $ua)" -w '%{http_code}' https://www.wfhjob.in/) safe $(curl -s -o /dev/null -m 20 -A "Mozilla/5.0 (compatible; $ua)" -w '%{http_code}' https://safe.wfhjob.in/)"
+          done
+          curl -s -m 20 https://www.wfhjob.in/robots.txt | sed 's/^/ROBOTS /'
           echo "APEX $(curl -s -o /dev/null -m 20 -w '%{http_code} -> %{redirect_url}' http://wfhjob.in/)"
           for b in techailatest workfromhomejobsai e-commerce-techai education-skills-techai digitalmarketing-techai cybersecuritykios cloud-hosting-ai; do
             echo "BLOGGER $b $(curl -s -o /dev/null -m 20 -A "$UA" -w '%{http_code}' https://$b.blogspot.com/)"
