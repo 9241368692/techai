@@ -152,7 +152,7 @@ def collect(key):
         for ob in BLOGS.values():
             body = body.replace(ob['url'].rstrip('/'), site_url(ob).rstrip('/'))
         body = body.replace('KARMYUG_APPLY_URL', karmyug_link('page'))
-        pages.append(dict(title=head.get('title') or f, body=body, path='/p/' + f[len(key) + 1:]))
+        pages.append(dict(title=head.get('title') or f, body=body, path='/p/' + f[len(key) + 1:], meta=head.get('meta') or '', faq=head.get('faq') or [], seo_title=head.get('seo_title') or ''))
     return posts, pages
 
 
@@ -223,8 +223,16 @@ def page_html(key, parts, title, desc, path, main, kind='website', img='', extra
 # Google Analytics 4 (property wfhjob.in, one measurement ID for all 7 subdomains).
 GA_ID = 'G-XD6TLW669Q'
 GOOGLE_TAG = ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>"
-              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-              "gtag('js',new Date());gtag('config','%s');</script>") % (GA_ID, GA_ID)
+              "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());"
+              # owner's own visits: open any page once with ?me=1 (cookie for all *.wfhjob.in, 2 years); ?me=0 removes it.
+              # GA4 drops them when the 'Internal Traffic' data filter is set to Active.
+              "(function(){try{var q=location.search;if(/[?&]me=1/.test(q))document.cookie='wfh_me=1;domain=.wfhjob.in;path=/;max-age=63072000;SameSite=Lax';"
+              "if(/[?&]me=0/.test(q))document.cookie='wfh_me=;domain=.wfhjob.in;path=/;max-age=0';}catch(e){}})();"
+              "gtag('config','%s',/(^|; )wfh_me=1/.test(document.cookie)?{traffic_type:'internal'}:{});"
+              # key event: any click to work.karmyug.in (Apply buttons), with where it was clicked
+              "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"work.karmyug.in\"]');"
+              "if(a){var m=/utm_content=([^&]+)/.exec(a.href);gtag('event','karmyug_apply_click',{placement:m?m[1]:'link',page_path:location.pathname,transport_type:'beacon'});}},true);"
+              "</script>") % (GA_ID, GA_ID)
 
 
 def short(t, n):
@@ -318,10 +326,14 @@ def build(key, out):
             body = re.sub(r'<p><a class="btn"[^>]*>.*?</a></p>\n?', '', body, count=1, flags=re.S)
             main = hero + "<main class='wrap'><article class='post kh-post'><p class='crumbs'><a href='/'>%s</a></p><div class='post-body'>%s</div><p><a class='btn' href='%s' rel='noopener'>Apply on Karmyug AI</a></p></article></main>" % (esc(b['name']), body, karmyug_link('page-bottom'))
             pk = dict(parts); pk['style'] = parts['style'] + KH_CSS
-            write(pg['path'], page_html(key, pk, pg['title'] + ' | ' + b['name'], text(pg['body'])[:160], pg['path'], main))
+            faq_ld = ''
+            if pg['faq']:
+                faq_ld = "<script type='application/ld+json'>%s</script>" % json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+                    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pg['faq']]}, ensure_ascii=False).replace('</', '<\\/')
+            write(pg['path'], page_html(key, pk, pg['seo_title'] or (pg['title'] + ' | ' + b['name']), pg['meta'] or text(pg['body'])[:160], pg['path'], main, extra_head=faq_ld))
             continue
         main = "<main class='wrap'><article class='post'><p class='crumbs'><a href='/'>%s</a></p><h1>%s</h1><div class='post-body'>%s</div></article></main>" % (esc(b['name']), esc(pg['title']), pg['body'])
-        write(pg['path'], page_html(key, parts, pg['title'] + ' | ' + b['name'], text(pg['body'])[:160], pg['path'], main))
+        write(pg['path'], page_html(key, parts, pg['seo_title'] or (pg['title'] + ' | ' + b['name']), pg['meta'] or text(pg['body'])[:160], pg['path'], main))
     # labels + archive
     for l in labels:
         lp = [p for p in posts if l in p['labels']]

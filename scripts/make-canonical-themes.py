@@ -21,6 +21,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--site', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--urls', help='file of live Blogger URLs (from the blogger-urls workflow), added to url-map.json')
     a = ap.parse_args()
     net = json.load(open(os.path.join(ROOT, 'blogger/network.json'), encoding='utf-8'))
     blogs = {x['key']: x for x in net['blogs']}
@@ -34,14 +35,31 @@ def main():
         new = HOST[key]
         entry = umap[oldhost]
         pairs, missing = [], []
-        for it in entry['posts'] + entry.get('pages', []):
-            p = it['path']
+        paths = [it['path'] for it in entry['posts'] + entry.get('pages', [])]
+        if a.urls:
+            paths += [u.strip().split(oldhost, 1)[1] for u in open(a.urls) if oldhost in u]
+        for p in sorted(set(paths)):
             if os.path.exists(os.path.join(a.site, key, p.lstrip('/'))):
                 pairs.append((old + p, new + p))
+                continue
+            # Blogger cut the slug short; the new site uses the full title slug in the same month folder
+            d, stem = os.path.split(p)
+            folder = os.path.join(a.site, key, d.lstrip('/'))
+            hits = sorted(f for f in (os.listdir(folder) if os.path.isdir(folder) else [])
+                          if f.endswith('.html') and f.startswith(stem[:-5]))
+            if not hits:  # Blogger also drops small words ("a", "the"): match the words in order
+                def sub(short, full):
+                    it = iter(full)
+                    return all(w in it for w in short)
+                sw = stem[:-5].split('-')
+                hits = sorted(f for f in (os.listdir(folder) if os.path.isdir(folder) else [])
+                              if f.endswith('.html') and sub(sw, f[:-5].split('-')))
+            if len(hits) == 1:
+                pairs.append((old + p, new + d + '/' + hits[0]))
             else:
-                missing.append(p)
-        conds = ''.join("<b:elseif cond='data:blog.canonicalUrl == &quot;%s&quot;'/><link href='%s' rel='canonical'/>" % (o, n)
-                        for o, n in pairs)
+                missing.append(p + (' (%d matches)' % len(hits) if hits else ''))
+        conds = ''.join("<b:elseif cond='data:blog.canonicalUrl == &quot;%s&quot; or data:blog.canonicalUrl == &quot;%s&quot;'/><link href='%s' rel='canonical'/>"
+                        % (o, o.replace('https://', 'http://', 1), n) for o, n in pairs)
         head = ("<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>"
                 "<meta content='blogger' name='generator'/>"
                 "<link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>"
