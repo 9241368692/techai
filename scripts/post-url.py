@@ -16,4 +16,8 @@ d = re.match(r'(\d{4})-(\d{2})-', os.path.basename(f))
 b = ns['BLOGS'][h['blog']]
 import datetime as _dt
 day = _dt.date(int(d.group(1)), int(d.group(2)), int(re.match(r'\d{4}-\d{2}-(\d{2})', os.path.basename(f)).group(1)))
-print(ns['site_url'](b).rstrip('/') + '/%s/%s/%s.html' % (d.group(1), d.group(2), ns['post_slug'](h['title'], day)))
+# posts first published on Blogger keep their old path (blogger/url-map.json), exactly as build-site.py does
+from urllib.parse import urlparse as _up
+_mp = ns['URLMAP'].get(_up(b['url']).netloc, {})
+_live = {ns['norm'](p['title']): p['path'] for p in _mp.get('posts', [])}.get(ns['norm'](h['title']))
+print(ns['site_url'](b).rstrip('/') + (_live or '/%s/%s/%s.html' % (d.group(1), d.group(2), ns['post_slug'](h['title'], day))))
