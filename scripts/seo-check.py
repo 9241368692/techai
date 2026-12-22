@@ -8,6 +8,8 @@ from urllib.parse import urlparse
 NET = json.load(open(__file__.rsplit('/scripts/', 1)[0] + '/blogger/network.json'))
 HOSTS = {b['key']: urlparse(b['url']).netloc for b in NET['blogs']}
 ALL_HOSTS = set(HOSTS.values())
+# new domains (wfhjob.in) count as the same blog as the old blogspot host
+ALIAS = {b['domain']: urlparse(b['url']).netloc for b in NET['blogs'] if b.get('domain')}
 
 
 def words(t):
@@ -86,7 +88,7 @@ def check(path):
         r('FAIL', 'FAQPage JSON-LD', 'add FAQPage structured data matching the visible FAQ')
     # links
     links = re.findall(r'<a\s[^>]*href="([^"]+)"', body, re.I)
-    hosts = [urlparse(u).netloc for u in links if u.startswith('http')]
+    hosts = [ALIAS.get(urlparse(u).netloc, urlparse(u).netloc) for u in links if u.startswith('http')]
     internal = [h for h in hosts if h == host]
     network = [h for h in hosts if h in ALL_HOSTS and h != host]
     external = [h for h in hosts if h not in ALL_HOSTS and 'githubusercontent' not in h]
