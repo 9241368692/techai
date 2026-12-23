@@ -1,0 +1,64 @@
+<!--{"blog":"cloud","slot":"Morning","poster":"pending","title":"Cloudflare R2 Price Increase 2027: What Your Storage Bill Will Be","labels":["VPS & Cloud","Backups & Safety"],"keyword":"Cloudflare R2 price increase 2027","keywords":["Cloudflare R2 storage price 2027","R2 Standard storage $0.0185 per GB","R2 price change March 15 2027","does R2 free tier change 2027","R2 Infrequent Access price","Cloudflare R2 egress still free"],"meta":"Cloudflare R2 price increase 2027: Standard storage goes from $0.015 to $0.0185 per GB-month. Who pays it when, what stays free, and how to estimate your bill.","topic_why":"No keyword plan file for 24 Dec, so own research. Cloudflare announced on 8 Dec 2026 that R2 Standard storage rises 23% in 2027 (new subscriptions from 1 Jan, existing ones from 15 Mar). Small sites use R2 for backups and media, and the search results are mostly dev blogs, so a plain answer from the official pricing page and changelog has room. Fits the price-change cluster next to our cPanel and Plesk 2027 posts.","sources":["https://developers.cloudflare.com/r2/pricing/","https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/","https://developers.cloudflare.com/changelog/product/r2/"]}-->
+<p><img src="POSTER_URL" alt="Cloudflare R2 price increase 2027: Standard storage from $0.015 to $0.0185 per GB-month" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The Cloudflare R2 price increase in 2027 raises Standard storage from $0.015 to $0.0185 per GB-month, about 23% more. New pay-as-you-go subscriptions pay the new rate from January 1, 2027, existing ones from March 15, 2027. Operations, Infrequent Access storage and egress keep their prices, and egress stays free.</p>
+
+<p>Many small sites keep backups, images or downloads in Cloudflare R2 because it charges nothing for egress. On December 8, 2026, Cloudflare posted a changelog entry called "Updates to R2 pricing in 2027". The figures below come only from that entry and the R2 pricing page on developers.cloudflare.com. We have no affiliate links and no deal with Cloudflare.</p>
+
+<h2>What changes in the Cloudflare R2 price increase 2027</h2>
+<p>One rate changes. The <a href="https://developers.cloudflare.com/r2/pricing/" rel="noopener" target="_blank">R2 pricing page</a> says Standard storage "is changing from $0.015 / GB-month to $0.0185 / GB-month". The <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" rel="noopener" target="_blank">changelog entry</a> adds: "All other R2 rates stay the same, and egress stays free." Cloudflare's stated reason is rising hardware costs. It says the change lets it keep offering R2 without egress fees.</p>
+<table>
+<tr><th>Item</th><th>Today</th><th>2027</th></tr>
+<tr><td>Standard storage</td><td>$0.015 / GB-month</td><td>$0.0185 / GB-month</td></tr>
+<tr><td>Infrequent Access storage</td><td>$0.01 / GB-month</td><td>No change</td></tr>
+<tr><td>Class A operations</td><td>$4.50 per million (Standard), $9.00 (Infrequent Access)</td><td>No change</td></tr>
+<tr><td>Class B operations</td><td>$0.36 per million (Standard), $0.90 (Infrequent Access)</td><td>No change</td></tr>
+<tr><td>Data retrieval, Infrequent Access</td><td>$0.01 / GB</td><td>No change</td></tr>
+<tr><td>Egress</td><td>Free</td><td>Free</td></tr>
+</table>
+
+<h2>When you start paying the new R2 storage price</h2>
+<p>It depends on how you pay:</p>
+<ul>
+<li><b>New pay-as-you-go subscription:</b> if you subscribe or re-subscribe on or after January 1, 2027, you pay $0.0185 per GB-month from the start.</li>
+<li><b>Existing pay-as-you-go subscription:</b> if it started before January 1, 2027, you keep $0.015 per GB-month until March 15, 2027, and pay $0.0185 after that.</li>
+<li><b>Contract customers:</b> your contract rates stay until the contract renews.</li>
+</ul>
+<p>So most small site owners who already use R2 have until March 15, 2027, before the storage line on the bill goes up. If you cancel and re-subscribe after January 1, that counts as a new subscription and puts you on the new rate at once.</p>
+
+<h2>Does the R2 free tier change?</h2>
+<p>Neither page announces a change to the free tier. The pricing page still lists, per month, 10 GB-month of storage, 1 million Class A requests and 10 million Class B requests, with free egress. The page also warns that the free tier covers Standard storage only and does not apply to Infrequent Access. If your bucket stays under 10 GB, the increase should not reach your bill.</p>
+
+<h2>How much more will you pay? Simple storage examples</h2>
+<p>These figures cover storage only, in US dollars, with the 10 GB free allowance taken off first. Operations are extra, at the same prices as before. Amounts are rounded to the cent.</p>
+<table>
+<tr><th>Stored in Standard</th><th>Billable GB</th><th>At $0.015</th><th>At $0.0185</th><th>Extra a month</th></tr>
+<tr><td>100 GB</td><td>90</td><td>$1.35</td><td>$1.67</td><td>$0.32</td></tr>
+<tr><td>1 TB (1,000 GB)</td><td>990</td><td>$14.85</td><td>$18.32</td><td>$3.47</td></tr>
+<tr><td>5 TB (5,000 GB)</td><td>4,990</td><td>$74.85</td><td>$92.32</td><td>$17.47</td></tr>
+</table>
+<p>The 1 TB figure of $18.32 matches the Standard storage billing example on Cloudflare's own pricing page. The page also says usage is rounded up to the next billing unit, so 1.1 GB-month is billed as 2 GB-month. For your own numbers, Cloudflare links an <a href="https://r2-calculator.cloudflare.com/" rel="noopener" target="_blank">R2 pricing calculator</a> from the pricing page.</p>
+
+<h2>What to do before March 15, 2027</h2>
+<ol>
+<li><b>Check how much you store.</b> Open the R2 section of your Cloudflare dashboard, or your last invoice, and note how many GB sit in Standard storage.</li>
+<li><b>Delete what you no longer need.</b> Old backups are often the biggest part of a bucket. Keep enough copies to restore your site. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">website backup checklist</a> lists what a full backup should hold.</li>
+<li><b>Think about Infrequent Access for cold backups.</b> It stays at $0.01 per GB-month, but it has a 30-day minimum storage duration, a $0.01 per GB retrieval fee every time data is read or copied, and higher operation prices. For files you read often, Standard can still work out cheaper.</li>
+<li><b>Set a budget alert.</b> A small price change is easy to miss on a monthly bill. Our guide to <a href="https://host.wfhjob.in/2026/12/how-to-avoid-surprise-cloud-bill-set.html">avoiding a surprise cloud bill</a> shows how alerts work.</li>
+</ol>
+<p>R2 is not the only bill going up in 2027. We also covered the <a href="https://host.wfhjob.in/2026/12/plesk-price-increase-2027-new-license-prices-and-what-to-do.html">Plesk price increase 2027</a> and the <a href="https://host.wfhjob.in/2026/12/cpanel-price-increase-2027-what-it-means-for-your-hosting-bi.html">cPanel price increase 2027</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>How much is Cloudflare R2 storage in 2027?</b><br/>Standard storage costs $0.0185 per GB-month, up from $0.015. Infrequent Access storage stays at $0.01 per GB-month, and egress stays free.</p>
+<p><b>When does the R2 price increase start for existing users?</b><br/>On March 15, 2027, for pay-as-you-go subscriptions that started before January 1, 2027. New subscriptions pay the new rate from January 1, 2027, and contract customers keep their rates until renewal.</p>
+<p><b>Is Cloudflare R2 egress still free in 2027?</b><br/>Yes. Cloudflare says all other R2 rates stay the same and egress stays free. Other Cloudflare services you connect to R2 may have their own charges.</p>
+<p><b>Will the R2 free tier change in 2027?</b><br/>Cloudflare has not announced a change. The pricing page still lists 10 GB-month of storage, 1 million Class A and 10 million Class B requests a month, for Standard storage only.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.cloudflare.com/r2/pricing/" rel="noopener" target="_blank">Cloudflare R2 pricing page</a> (rates, free tier, billing examples, calculator link)</li>
+<li><a href="https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/" rel="noopener" target="_blank">Cloudflare changelog: Updates to R2 pricing in 2027 (December 8, 2026)</a></li>
+<li><a href="https://developers.cloudflare.com/changelog/product/r2/" rel="noopener" target="_blank">Cloudflare R2 changelog</a></li>
+</ul>
+<p><i>Facts checked on December 24, 2026, on developers.cloudflare.com. The monthly cost examples are our own arithmetic from Cloudflare's published rates and cover storage only. Prices can change; confirm yours on the pricing page or your invoice.</i></p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is Cloudflare R2 storage in 2027?","acceptedAnswer":{"@type":"Answer","text":"Standard storage costs $0.0185 per GB-month, up from $0.015. Infrequent Access storage stays at $0.01 per GB-month, and egress stays free."}},{"@type":"Question","name":"When does the R2 price increase start for existing users?","acceptedAnswer":{"@type":"Answer","text":"On March 15, 2027, for pay-as-you-go subscriptions that started before January 1, 2027. New subscriptions pay the new rate from January 1, 2027, and contract customers keep their rates until renewal."}},{"@type":"Question","name":"Is Cloudflare R2 egress still free in 2027?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cloudflare says all other R2 rates stay the same and egress stays free. Other Cloudflare services you connect to R2 may have their own charges."}},{"@type":"Question","name":"Will the R2 free tier change in 2027?","acceptedAnswer":{"@type":"Answer","text":"Cloudflare has not announced a change. The pricing page still lists 10 GB-month of storage, 1 million Class A and 10 million Class B requests a month, for Standard storage only."}}]}</script>
