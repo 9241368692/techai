@@ -50,3 +50,7 @@ Note 2026-12-14: posts/archive/2026-12-09-gemini-api-free-tier.html and posts/ar
 2026-12-22 | posts/2026-12-12-pm-flux-3-1-video-price-explained.html | done
 2026-12-22 | posts/2026-12-12-pm-no-cost-emi-hidden-charges.html | done
 Note 2026-12-22: scripts/post-url.py gives the long new-style slug even for posts already in blogger/url-map.json (those keep their short live path). Use the built site (build-site.py collect) for real URLs. Fixed 3 broken internal links in 2026-12-14 posts caused by this.
+2026-12-24 | posts/2026-12-12-pm-whatsapp-linked-devices-check.html | done
+2026-12-24 | posts/2026-12-13-am-digital-arrest-scam-what-to-do.html | done
+2026-12-24 | posts/2026-12-13-am-dns-propagation-time.html | done
+2026-12-24 | posts/2026-12-13-am-pm-internship-scheme-2026-apply-online.html | done
