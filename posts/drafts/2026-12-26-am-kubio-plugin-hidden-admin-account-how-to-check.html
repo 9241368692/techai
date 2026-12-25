@@ -1,0 +1,70 @@
+<!--{"blog":"cloud","slot":"Morning","poster":"pending","title":"Kubio Plugin Hidden Admin Account: How to Check Your WordPress Site","labels":["Backups & Safety","Hosting Guides"],"keyword":"Kubio plugin hidden admin account how to check","keywords":["Kubio 2.9.5 supply chain compromise","Kubio 2.9.5.1 update","wp-object-cache-ext plugin folder","how to find hidden admin users WordPress","wp-content mu-plugins unexpected files","Kubio plugin closed WordPress.org","Mesmerize Companion closed December 2026","ExtendThemes plugin hack what to do"],"meta":"Kubio plugin hidden admin account: how to check the database, the wp-object-cache-ext folder and mu-plugins, and what to do if your WordPress site was hit.","topic_why":"Keyword plan 26 Dec 2026 Morning pick for cloud. Patchstack lists a Kubio <= 2.9.5 supply chain compromise (published 7 Dec, known to be exploited) and tells owners to check for unknown admins directly in the database. WordPress.org closed Kubio (80,000+ installs) and Mesmerize Companion on 6 Dec. News sites explain the attack, but none gives a plain step-by-step check for a non-technical owner first. Morning only because of the focus rule until 21 Jan 2027.","sources":["https://patchstack.com/database/wordpress/plugin/kubio/vulnerability/wordpress-kubio-ai-page-builder-plugin-2-9-5-cross-site-scripting-to-rce-via-supply-chain-compromise-vulnerability","https://patchstack.com/database/wordpress/plugin/kubio/vulnerabilities","https://en-gb.wordpress.org/plugins/kubio/","https://wordpress.org/plugins/mesmerize-companion/","https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/","https://wordpress.org/documentation/article/faq-my-site-was-hacked/","https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/"]}-->
+<p><img src="POSTER_URL" alt="Kubio plugin hidden admin account how to check on a WordPress site" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Here is how to check for a Kubio plugin hidden admin account: look at the admin users in your database, not only the Users screen, then look for a wp-object-cache-ext folder and unknown files in wp-content/mu-plugins. Patchstack says a site that ran Kubio 2.9.5 or older while an admin opened wp-admin from December 5 to 7, 2026 should be treated as compromised.</p>
+
+<p>Kubio AI Page Builder is a block-based page builder by ExtendThemes. <a href="https://en-gb.wordpress.org/plugins/kubio/" rel="noopener" target="_blank">Its WordPress.org page</a> shows 80,000+ active installations and says the plugin "has been closed as of 6 December 2026". The closure is temporary, pending a full review, and the plugin cannot be downloaded there while it lasts.</p>
+
+<h2>What happened to the Kubio plugin?</h2>
+<p>Patchstack lists the problem as <a href="https://patchstack.com/database/wordpress/plugin/kubio/vulnerability/wordpress-kubio-ai-page-builder-plugin-2-9-5-cross-site-scripting-to-rce-via-supply-chain-compromise-vulnerability" rel="noopener" target="_blank">cross-site scripting to remote code execution via supply chain compromise</a>. It affects Kubio 2.9.5 and older, was published on December 7, 2026, needs no login to start, and is marked as known to be exploited. The fixed version is 2.9.5.1.</p>
+<p>"Supply chain" means the attacker did not break into your site directly. <a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/" rel="noopener" target="_blank">BleepingComputer reported</a>, citing Wordfence, that poisoned promotional notices from the vendor's own servers carried the code. It ran when a logged-in administrator opened the dashboard, and used that admin's session to create new administrator accounts. Opening the dashboard was enough.</p>
+<p>ExtendThemes also makes Mesmerize Companion, and <a href="https://wordpress.org/plugins/mesmerize-companion/" rel="noopener" target="_blank">WordPress.org closed it</a> on December 6, 2026 as well, pending a full review. News reports say more of the vendor's plugins were exposed. If any plugin on your list shows ExtendThemes as the author, run the checks below.</p>
+
+<h2>Are you at risk? A quick test</h2>
+<table>
+<tr><th>Your situation</th><th>What it means</th></tr>
+<tr><td>Kubio 2.9.5 or older, and an admin logged in December 5 to 7, 2026</td><td>Patchstack says consider the site compromised. Do every check below.</td></tr>
+<tr><td>Kubio 2.9.5 or older, no admin login in that window</td><td>Lower risk, but still check. Patchstack also lists two Kubio flaws in 2.9.5 and older with no official patch shown.</td></tr>
+<tr><td>Kubio 2.9.5.1 or newer the whole time</td><td>Patchstack lists 2.9.5.1 as the fix. A quick user check is still worth five minutes.</td></tr>
+<tr><td>Kubio never installed, no ExtendThemes plugins</td><td>This incident does not affect you.</td></tr>
+</table>
+<p>The two other entries are a <a href="https://patchstack.com/database/wordpress/plugin/kubio/vulnerabilities" rel="noopener" target="_blank">cross-site request forgery flaw (CVE-2026-148820, score 8.8) and a content injection flaw (CVE-2026-148821, score 5.3)</a>, published on December 10 and 9. When we checked, Patchstack showed "No official patch available" for both.</p>
+
+<h2>How to check for a Kubio hidden admin account</h2>
+<p>Patchstack's advice is to check for unknown administrator accounts "directly in the database". BleepingComputer reports that one of the accounts was built to stay off the normal Users list, so the Users screen alone can look clean.</p>
+<ol>
+<li>Take a full backup first, files and database. Our <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">website backup checklist</a> shows how in cPanel and WordPress.</li>
+<li>In your hosting panel, open phpMyAdmin and pick your WordPress database.</li>
+<li>Open the users table. It is usually called wp_users, but the wp_ prefix can be different on your site. Note every username and email.</li>
+<li>Compare that list with Users in your dashboard. A name that is in the database but missing from the dashboard is a strong warning sign.</li>
+<li>Open the usermeta table and search the meta_key column for capabilities (for example wp_capabilities). Each row whose value contains "administrator" is an admin. Match each user_id to a person you know.</li>
+</ol>
+<p>Do not trust a registration date to tell new from old. Write down anything you do not recognize before you delete it, because your host may want it for their scan.</p>
+
+<h2>Check the plugin folders and mu-plugins</h2>
+<p>Open your host's File Manager (or SFTP) and go to wp-content.</p>
+<ul>
+<li>In wp-content/plugins, look for a folder named wp-object-cache-ext. Patchstack names it as a sign of this campaign. A folder can sit there even when the plugin does not show as active.</li>
+<li>In wp-content/mu-plugins, look for any file you or your host did not add. Many sites have no mu-plugins folder at all.</li>
+</ul>
+<p>Must-use plugins matter here because of how WordPress treats them. The <a href="https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/" rel="noopener" target="_blank">WordPress developer handbook</a> says they are enabled automatically, "cannot be disabled from wp-admin", and do not show in the normal plugin list. They appear in a separate Must-Use section on the Plugins screen. The only way to switch one off is to remove its file from the folder.</p>
+
+<h2>What to do if you find something</h2>
+<ol>
+<li>Save a copy of the infected site before you change anything. <a href="https://wordpress.org/documentation/article/faq-my-site-was-hacked/" rel="noopener" target="_blank">WordPress's hacked site guide</a> asks for one more snapshot before cleaning.</li>
+<li>Deactivate Kubio and any other ExtendThemes plugin until a reviewed version is offered again on WordPress.org. If the dashboard will not load, you can <a href="https://host.wfhjob.in/2026/12/how-to-disable-a-wordpress-plugin-without-wp-admin-access.html">disable a plugin without wp-admin</a>.</li>
+<li>Delete the unknown admin accounts, the wp-object-cache-ext folder and the unknown mu-plugins files.</li>
+<li>Force a password reset for all users, starting with administrators, and change the secret keys in wp-config.php. The WordPress guide lists both steps.</li>
+<li>Change the passwords for your hosting panel, SFTP and database too, and turn on two-factor login where you can.</li>
+<li>Ask your host for a malware scan. On shared hosting, other sites on your account may need checking.</li>
+</ol>
+<p>Updating the plugin closes the hole, but it does not remove accounts or files that were already added. If the site takes payments or customer data and you are not sure you removed everything, pay for professional cleanup. Our guide to the <a href="https://host.wfhjob.in/2026/12/fake-cloudflare-verification-on-wordpress-how-to-remove-it.html">fake Cloudflare verification hack</a> walks through a similar cleanup, and the <a href="https://host.wfhjob.in/2026/12/woocommerce-multilingual-vulnerability-5-9-2-is-your-store-safe.html">WooCommerce Multilingual vulnerability</a> post covers another December plugin fix.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is the Kubio plugin safe to use now?</b><br/>Patchstack lists 2.9.5.1 as the fix for the supply chain flaw, but WordPress.org closed Kubio on December 6, 2026 pending a full review. Until it reopens, keep it deactivated if you can and check your site for unknown admins.</p>
+<p><b>Why can't I see the hidden admin in WordPress Users?</b><br/>Reports on the attack say one account was built to stay off the normal Users list. That is why Patchstack tells owners to look for unknown administrators directly in the database.</p>
+<p><b>What is the wp-object-cache-ext folder?</b><br/>Patchstack names an unexpected wp-object-cache-ext plugin folder as a sign of this campaign. If you did not install it, save a copy for your host and then delete it.</p>
+<p><b>Does updating Kubio remove the hack?</b><br/>No. An update stops new attacks through the plugin, but admin accounts and files added earlier stay in place. You have to remove them, reset passwords and change the secret keys.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://patchstack.com/database/wordpress/plugin/kubio/vulnerability/wordpress-kubio-ai-page-builder-plugin-2-9-5-cross-site-scripting-to-rce-via-supply-chain-compromise-vulnerability" rel="noopener" target="_blank">Kubio 2.9.5 supply chain compromise advisory, Patchstack</a></li>
+<li><a href="https://patchstack.com/database/wordpress/plugin/kubio/vulnerabilities" rel="noopener" target="_blank">Kubio vulnerability list, Patchstack</a></li>
+<li><a href="https://en-gb.wordpress.org/plugins/kubio/" rel="noopener" target="_blank">Kubio AI Page Builder plugin page, WordPress.org</a></li>
+<li><a href="https://wordpress.org/plugins/mesmerize-companion/" rel="noopener" target="_blank">Mesmerize Companion plugin page, WordPress.org</a></li>
+<li><a href="https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/" rel="noopener" target="_blank">Must-use plugins, WordPress developer handbook</a></li>
+<li><a href="https://wordpress.org/documentation/article/faq-my-site-was-hacked/" rel="noopener" target="_blank">FAQ My site was hacked, WordPress.org</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/" rel="noopener" target="_blank">ExtendThemes supply chain attack report, BleepingComputer</a></li>
+</ul>
+<p><small>Facts checked on 26 December 2026 on the pages above. We could not open Wordfence's own advisory, so the description of how the attack worked comes from BleepingComputer's report of it; versions, dates and the signs to look for come from Patchstack and WordPress.org. Plugin pages and patch status may change after this date. None of the links are affiliate links. See <a href="https://cloud-hosting-ai.blogspot.com/p/how-we-review-hosting.html">how we review hosting</a>. Disclosure: this guide was prepared with the help of an AI model and checked against these sources.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Kubio plugin safe to use now?", "acceptedAnswer": {"@type": "Answer", "text": "Patchstack lists 2.9.5.1 as the fix for the supply chain flaw, but WordPress.org closed Kubio on December 6, 2026 pending a full review. Until it reopens, keep it deactivated if you can and check your site for unknown admins."}}, {"@type": "Question", "name": "Why can't I see the hidden admin in WordPress Users?", "acceptedAnswer": {"@type": "Answer", "text": "Reports on the attack say one account was built to stay off the normal Users list. That is why Patchstack tells owners to look for unknown administrators directly in the database."}}, {"@type": "Question", "name": "What is the wp-object-cache-ext folder?", "acceptedAnswer": {"@type": "Answer", "text": "Patchstack names an unexpected wp-object-cache-ext plugin folder as a sign of this campaign. If you did not install it, save a copy for your host and then delete it."}}, {"@type": "Question", "name": "Does updating Kubio remove the hack?", "acceptedAnswer": {"@type": "Answer", "text": "No. An update stops new attacks through the plugin, but admin accounts and files added earlier stay in place. You have to remove them, reset passwords and change the secret keys."}}]}</script>
