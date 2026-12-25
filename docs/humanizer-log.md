@@ -54,3 +54,8 @@ Note 2026-12-22: scripts/post-url.py gives the long new-style slug even for post
 2026-12-24 | posts/2026-12-13-am-digital-arrest-scam-what-to-do.html | done
 2026-12-24 | posts/2026-12-13-am-dns-propagation-time.html | done
 2026-12-24 | posts/2026-12-13-am-pm-internship-scheme-2026-apply-online.html | done
+2026-12-25 | posts/2026-12-13-am-pm-vidyalaxmi-scheme-education-loan.html | done
+2026-12-25 | posts/2026-12-13-am-whatsapp-channel-for-business.html | done
+2026-12-25 | posts/2026-12-13-pm-cbse-date-sheet-2027-class-10-12.html | done
+2026-12-25 | posts/2026-12-13-pm-fake-package-delivery-text-scam.html | done
+2026-12-25 | posts/2026-12-13-karmyug-ai-hiring-voice-recording-all-indian-languages.html | skipped (owner's own Karmyug AI hiring post, no slot field, treated as published manually)
