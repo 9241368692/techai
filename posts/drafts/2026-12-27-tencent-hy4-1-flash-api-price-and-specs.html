@@ -1,0 +1,59 @@
+<!--{"blog":"techai","title":"Tencent Hy4.1 Flash API Price and Specs (Dec 2026)","labels":["New Releases","Free & Pricing","Tencent Hy"],"slot":"Morning","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/tencent-hy4-1-flash-api-price-and-specs-poster.jpg","keyword":"Tencent Hy4.1 Flash API price","keywords":["Hy4.1 Flash vs Hy4 Flash","Hy4.1 Flash context window","is Hy4.1 Flash open source","Hy4.1 Flash license","how to run Hy4.1 Flash"],"meta":"Tencent Hy4.1 Flash API price: Tencent shows no per-token figure, only that it costs the same as Hy4 flash. Specs, license and 1M context checked.","topic_why":"Tencent released Hy4.1 Flash as an open-weight model. Searchers want the API price, but the model card gives no number, only 'priced the same as Hy4 flash'. We checked what Tencent itself publishes and say plainly what is missing.","sources":["https://huggingface.co/tencent/hy4.1-flash","https://www.tencentcloud.com/products/tokenhub"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/tencent-hy4-1-flash-api-price-and-specs-poster.jpg" alt="Tencent Hy4.1 Flash API price and specs: 220B parameters, 12B active, 1M-token context" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The Tencent Hy4.1 Flash API price is not printed on any Tencent page we could open. The model card says only that Hy4.1 Flash is "priced the same as Hy4 flash". The model itself has 220 billion parameters, uses 12 billion per token, handles 1 million tokens of context, and its weights are public.</p>
+
+<h2>Tencent Hy4.1 Flash: quick facts</h2>
+<table>
+<tr><th>Maker</th><td>Tencent</td></tr>
+<tr><th>Input and output</th><td>Takes images and text, writes text</td></tr>
+<tr><th>Size</th><td>220B parameters in total (64B of them "Engram" parameters), 12B active per token</td></tr>
+<tr><th>Design</th><td>Mixture of experts: 512 routed experts, 16 used for each token, plus 1 shared expert</td></tr>
+<tr><th>Context window</th><td>1M tokens (1,048,576)</td></tr>
+<tr><th>Weights</th><td>Public on Hugging Face, plus a separate INT4 version</td></tr>
+<tr><th>License</th><td>Tencent Hy License (not a standard open-source license)</td></tr>
+<tr><th>API price</th><td>Not shown on the pages we opened</td></tr>
+<tr><th>Release date</th><td>Not stated on the pages we opened</td></tr>
+</table>
+
+<h2>What is the Tencent Hy4.1 Flash API price?</h2>
+<p>We could not confirm a number. The Hugging Face model card says Hy4.1 Flash "is priced the same as Hy4 flash, and Hy4 pricing is unchanged". Tencent Cloud's TokenHub page lists the model in a short card but shows no price, currency or model ID for it. The TokenHub page's meta description mentions "1M tokens" free to start, but it is a general line about the platform and is not tied to this model.</p>
+<p>So the honest answer is that Hy4.1 Flash costs what Hy4 Flash costs, and you need Tencent's own pricing page for the figure. Third-party sites list numbers, but we only publish prices that the maker shows. Check the TokenHub console for the current rate and currency before you build anything on it.</p>
+
+<h2>Hy4.1 Flash vs Hy4 Flash: what changed?</h2>
+<p>Tencent names three design changes. Attention now mixes a sparse type with a sliding-window type. The experts work in a smaller "latent" space. And the model adds an N-gram memory it calls Engram.</p>
+<p>The gains Tencent describes come from further training. It says the model is much stronger at editing slides, handling documents and spreadsheets, and turning one prompt into a working front end. Its one hard number is a 74.9% task success rate on OSWorld 2.1, "up 6.8 points from Hy4 flash". That is Tencent's own claim, and we did not test it.</p>
+<p>One caution from the same page. In Tencent's base-model table, Hy4.1 Flash Base scores below the larger Hy4 Base on all five rows we saw. MMLU is 88.7 against 91.6, and SimpleQA is 37.5 against 57.2. Expect that gap on hard knowledge questions.</p>
+
+<h2>Is Hy4.1 Flash open source?</h2>
+<p>The weights are public, which is usually called "open weight". The license is the Tencent Hy License, a custom one. Read its terms on the model page before using the model in a product, because we did not review them.</p>
+
+<h2>How to run Hy4.1 Flash yourself</h2>
+<p>The model card lists several routes:</p>
+<ul>
+<li><b>Transformers:</b> support was not in the main release yet, so the card tells you to install a specific pull request build.</li>
+<li><b>vLLM and SGLang:</b> Tencent publishes ready-made Docker images for both. The vLLM example serves the INT4 version.</li>
+<li><b>Docker Model Runner:</b> one command pulls the model from Hugging Face.</li>
+</ul>
+<p>Tencent does not state hardware needs on the page we read. A 220B model is large even with only 12B active, so expect to need a serious GPU setup or a hosted API. For a smaller open model that a home PC can handle, see our guide on <a href="https://tech.wfhjob.in/2026/12/muse-glimmer-1-5-hardware-requirements-can-your-pc-run-it.html">whether your PC can run Muse Glimmer 1.5</a>.</p>
+<p>The model has two reasoning settings. "High" is the default and turns thinking on. "no_think" gives direct answers. Tencent suggests a temperature of 0.9.</p>
+
+<h2>Who should look at it</h2>
+<ul>
+<li><b>Developers comparing cheap models:</b> worth a test once you have the real TokenHub price. Compare it with <a href="https://tech.wfhjob.in/2026/12/deepseek-v4-1-flash-price-and-peak-hours-dec-2026.html">DeepSeek V4.1 Flash</a>, which publishes clear per-token prices.</li>
+<li><b>Teams that want to host their own model:</b> the public weights make that possible, subject to the license.</li>
+<li><b>Everyday chatbot users:</b> nothing here changes your choice. See our post on <a href="https://tech.wfhjob.in/2026/12/gemini-helium-price-is-it-free-and-do-you-already-have-it.html">Gemini Helium</a> for a consumer option.</li>
+</ul>
+
+<h2>Questions people ask</h2>
+<p><b>What is the Tencent Hy4.1 Flash API price?</b><br/>Tencent's model card says it is priced the same as Hy4 flash and gives no figure. The TokenHub page we opened shows no price for it. Check Tencent Cloud's pricing page for the current rate.</p>
+<p><b>What is the Hy4.1 Flash context window?</b><br/>The model card lists 1M tokens, exactly 1,048,576.</p>
+<p><b>Is Hy4.1 Flash open source?</b><br/>Its weights are public on Hugging Face under the Tencent Hy License. That is a custom license, so read it before commercial use.</p>
+<p><b>Is Hy4.1 Flash better than Hy4 Flash?</b><br/>Tencent says it is stronger at documents, spreadsheets, front-end code and computer use, with 74.9% on OSWorld 2.1, up 6.8 points. Those are Tencent's own numbers.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://huggingface.co/tencent/hy4.1-flash" rel="noopener" target="_blank">Hy4.1 flash model card, Tencent on Hugging Face</a></li>
+<li><a href="https://www.tencentcloud.com/products/tokenhub" rel="noopener" target="_blank">TokenHub product page, Tencent Cloud</a></li>
+</ul>
+<p><small>Facts checked on December 26, 2026 against Tencent's Hugging Face model card and Tencent Cloud's TokenHub page. Neither page showed a release date or a Hy4.1 Flash price. Terms and prices change, so confirm them on Tencent's pages.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Tencent Hy4.1 Flash API price?","acceptedAnswer":{"@type":"Answer","text":"Tencent's model card says it is priced the same as Hy4 flash and gives no figure. The TokenHub page we opened shows no price for it. Check Tencent Cloud's pricing page for the current rate."}},{"@type":"Question","name":"What is the Hy4.1 Flash context window?","acceptedAnswer":{"@type":"Answer","text":"The model card lists 1M tokens, exactly 1,048,576."}},{"@type":"Question","name":"Is Hy4.1 Flash open source?","acceptedAnswer":{"@type":"Answer","text":"Its weights are public on Hugging Face under the Tencent Hy License. That is a custom license, so read it before commercial use."}},{"@type":"Question","name":"Is Hy4.1 Flash better than Hy4 Flash?","acceptedAnswer":{"@type":"Answer","text":"Tencent says it is stronger at documents, spreadsheets, front-end code and computer use, with 74.9% on OSWorld 2.1, up 6.8 points. Those are Tencent's own numbers."}}]}</script>
