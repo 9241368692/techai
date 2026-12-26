@@ -16,7 +16,7 @@
 <h2>What is Gemini 4 Neon?</h2>
 <p>Gemini 4 Neon is a new model in Google's Gemini 4 family. Google's launch post describes it as a model for "fast end-to-end task completion" in software work, office-style knowledge work and science. The post also says Neon is good at following instructions that have many steps.</p>
 <p>Google makes some big claims for it. It says Neon is first overall on the Artificial Analysis Coding Agent Index with a score of 58.6, and that it scores 70.5% on Terminal-Bench Science. These numbers come from Google's own post. We did not check the leaderboards ourselves, so read them as the maker's claims.</p>
-<p>If you are new to Gemini, start with our <a href="https://techailatest.blogspot.com/2026/12/google-gemini-explained-december-2026.html">Google Gemini explained guide</a>. It covers the app, the plans and the free options in general.</p>
+<p>If you are new to Gemini, start with our <a href="https://tech.wfhjob.in/2026/12/google-gemini-explained-december-2026.html">Google Gemini explained guide</a>. It covers the app, the plans and the free options in general.</p>
 
 <h2>Gemini 4 Neon price per million tokens</h2>
 <p>Developers pay per token through the Gemini API. A token is a small piece of text, roughly part of a word. Google's launch post lists these rates:</p>
@@ -26,7 +26,7 @@
 <tr><td>Cached input (text you send again and again, stored by Google)</td><td>$0.15, which Google calls a 95% discount</td></tr>
 <tr><td>Output (the model's answer)</td><td>$15</td></tr>
 </table>
-<p>Here is a small example, using our own arithmetic. Say your app sends 1 lakh input tokens and gets 10,000 output tokens back. Input costs 0.1 x $3 = $0.30 and output costs 0.01 x $15 = $0.15. The total is $0.45. Output is five times the price of input, so long answers cost the most.</p>
+<p>A quick example, with our own arithmetic: say your app sends 100,000 input tokens and gets 10,000 output tokens back. Input costs 0.1 x $3 = $0.30 and output costs 0.01 x $15 = $0.15. The total is $0.45. Output is five times the price of input, so long answers cost the most.</p>
 <p>Google also says Neon costs 32% less per task than Gemini 4 Carbon at high thinking. That is Google's own test. Your bill depends on your prompts and how long the answers are.</p>
 <p>What we could not confirm: Google's full Gemini API pricing page did not open in our check today, so this guide does not cover batch prices, any long-prompt price tier or the rates of other Gemini 4 models. Check the <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Gemini API pricing page</a> before you build a budget.</p>
 
@@ -36,11 +36,11 @@
 
 <h2>Limits and downsides</h2>
 <ul>
-<li><b>Paid only:</b> you need a Pro or Ultra subscription, or a paid API account.</li>
-<li><b>Dollar billing:</b> API prices are in dollars, and an Indian card may add foreign currency charges.</li>
-<li><b>Output cap per reply:</b> Google Cloud's guide says one normal reply segment stops at 65,536 tokens. Longer outputs need extra continuation steps.</li>
-<li><b>Shared limit:</b> the 1,048,576 token limit covers your input and the model's output together, so a huge prompt leaves less room for the answer.</li>
-<li><b>Benchmarks are Google's:</b> test it on your own tasks before you switch a working app to it.</li>
+<li>It is paid only. You need a Pro or Ultra subscription, or a paid API account.</li>
+<li>API prices are in dollars, and a card billed in another currency may add foreign transaction fees.</li>
+<li>Google Cloud's guide says one normal reply segment stops at 65,536 tokens. Longer outputs need extra continuation steps.</li>
+<li>The 1,048,576 token limit covers your input and the model's output together, so a huge prompt leaves less room for the answer.</li>
+<li>The benchmark scores are Google's, so test it on your own tasks before you switch a working app to it.</li>
 </ul>
 
 <h2>Who should use Gemini 4 Neon?</h2>
@@ -56,7 +56,7 @@
 <li>In the Gemini app, sign in with a Google AI Pro or Ultra account and choose Gemini 4 Neon from the model drop-down.</li>
 <li>For the API, open Google AI Studio with a paid-tier project and select the model <code>gemini-4-neon</code>.</li>
 <li>Turn on caching for long instructions you send every time, since cached input costs $0.15 per million tokens instead of $3.</li>
-<li>Set a spending alert in your Google account before you run big jobs. Our sister blog <a href="https://cloud-hosting-ai.blogspot.com/">Host Smart</a> has guides on avoiding surprise cloud bills.</li>
+<li>Set a spending alert in your Google account before you run big jobs. Our sister blog <a href="https://host.wfhjob.in/2026/12/how-to-avoid-surprise-cloud-bill-set.html">Host Smart</a> has guides on avoiding surprise cloud bills.</li>
 </ol>
 
 <h2>Questions people ask</h2>

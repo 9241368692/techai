@@ -2,7 +2,7 @@
 <p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gmail-bulk-sender-requirements-poster.jpg" alt="Gmail bulk sender requirements checklist: SPF, DKIM, DMARC and one-click unsubscribe for small business email" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
 <p><b>In one line:</b> Gmail bulk sender requirements apply once you send close to 5,000 or more messages a day to personal Gmail addresses. You then need SPF, DKIM and a DMARC record (p=none is enough), a From domain that aligns with SPF or DKIM, one-click unsubscribe on marketing mail, and a spam rate under 0.3%.</p>
 
-<p>If your newsletter open rates dropped this year, check these rules before you blame the subject lines. Google started the requirements on February 1, 2024, and its FAQ says that starting November 2025 Gmail is "ramping up its enforcement on non-compliant traffic," including temporary and permanent rejections. Yahoo has a matching set. Below is what each rule means for a small business, taken from Google's and Yahoo's own sender pages.</p>
+<p>If your newsletter open rates dropped this year, check these rules before you blame the subject lines. Google started the requirements on February 1, 2024, and its FAQ says that starting November 2025 Gmail is "ramping up its enforcement on non-compliant traffic," including temporary and permanent rejections. Yahoo has a matching set. Here is what each rule means for a small business, based on Google's and Yahoo's own sender pages.</p>
 
 <h2>Who counts as a bulk sender in Gmail?</h2>
 <p>Google's <a href="https://support.google.com/mail/answer/14229414?hl=en" rel="noopener" target="_blank">Email sender guidelines FAQ</a> defines a bulk sender as one that sends close to 5,000 messages or more to personal Gmail accounts within 24 hours. A few details catch people out:</p>
@@ -39,7 +39,7 @@
 <p>A missing DMARC record shows up as error 4.7.31, a temporary rejection. Missing SPF or DKIM can bring temporary (4.7.27, 4.7.30) or permanent (5.7.27, 5.7.30) failure codes. Your platform's bounce report usually shows these numbers, which tells you exactly which record to fix.</p>
 
 <h2>What happens if your spam rate goes over 0.3%?</h2>
-<p>From June 2024, bulk senders with a user-reported spam rate above 0.3% lose eligibility for Gmail's delivery mitigation, which is the help you would ask for when mail is blocked. The FAQ says eligibility comes back once the rate stays below 0.3% for 7 days in a row. Postmaster Tools updates the spam rate daily and has a compliance status dashboard, so it is worth checking each week. You verify your domain there once.</p>
+<p>From June 2024, bulk senders with a user-reported spam rate above 0.3% lose eligibility for Gmail's delivery mitigation, which is the help you would ask for when mail is blocked. The FAQ says eligibility comes back once the rate stays below 0.3% for 7 days in a row. Postmaster Tools updates the spam rate daily and has a compliance status dashboard, so check it once a week. You only need to verify your domain there once.</p>
 <p>The most common cause of a high spam rate is mailing people who never asked to hear from you, such as an old customer list or bought contacts. Clean those out before any big send.</p>
 
 <h2>Yahoo and AOL sender requirements</h2>
@@ -54,7 +54,7 @@
 <li>Turn on one-click unsubscribe in the platform and keep the footer link.</li>
 <li>Verify your domain in Postmaster Tools and watch the spam rate.</li>
 </ol>
-<p>DNS changes can take a while to show up everywhere. Our sister blog explains why in its <a href="https://cloud-hosting-ai.blogspot.com/search/label/Domains%20%26%20DNS" rel="noopener">domains and DNS guides</a>. For search traffic rather than email, see our <a href="https://digitalmarketing-techai.blogspot.com/search/label/SEO">SEO guides</a>.</p>
+<p>New DNS records can take hours to show up everywhere. Our sister blog Host Smart explains the wait in <a href="https://host.wfhjob.in/2026/12/dns-propagation-time-why-your-dns-change-takes-hours.html" rel="noopener">why a DNS change takes hours</a>. If your emails promote a local shop, our guide to <a href="https://grow.wfhjob.in/2026/12/how-to-set-up-google-business-profile.html">setting up a Google Business Profile</a> covers the search side.</p>
 
 <h2>Questions people ask</h2>
 <p><b>Do Gmail's rules apply if I send fewer than 5,000 emails a day?</b><br/>Yes, the rules for all senders do: SPF or DKIM, valid DNS, TLS, proper formatting and a spam rate under 0.3%. The extra bulk rules (DMARC, alignment, one-click unsubscribe) start at about 5,000 a day to personal Gmail accounts.</p>
