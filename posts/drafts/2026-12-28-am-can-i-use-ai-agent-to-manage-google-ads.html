@@ -1,0 +1,66 @@
+<!--{"blog":"marketing","slot":"Morning","poster":"pending","title":"Can I Use an AI Agent to Manage Google Ads? What Google Allows","labels":["Paid Ads"],"keyword":"can I use an AI agent to manage Google Ads","keywords":["Google Ads MCP server","Google Ads API Explorer access","does Google ban AI agents on Google Ads","connect Claude or ChatGPT to Google Ads","Google Ads AI agent read only","Google Ads developer token sunset September 2026","Google ad platforms AI agent policy January 2027"],"meta":"Can I use an AI agent to manage Google Ads? Yes, through Google's own API and MCP server, which reads reports and makes only a few changes. Limits explained.","topic_why":"Keyword plan 28 Dec (marketing, Morning only under the focus rule) suggested the 'Google bans AI agents January 2027' angle, but no Google policy page confirms that rule yet (Platforms program policies page last updated August 5, 2025; announcements page newest item September 2025). So the post answers the plan's secondary question, 'can I use an AI agent to manage Google Ads', from Google's own developer pages, and says plainly that the ban headlines are not on Google's policy pages. Small advertisers searching after the headlines get the official route and its limits first.","sources":["https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server","https://developers.google.com/google-ads/api/docs/api-policy/access-levels","https://developers.google.com/ads/blog/posts/2026/02/an-update-on-google-ads-api-developer","https://github.com/googleads/google-ads-mcp","https://support.google.com/platformspolicy/answer/3013851"]}-->
+<p><img src="POSTER_URL" alt="can I use an AI agent to manage Google Ads, Google's MCP server and API access explained" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> Yes, you can use an AI agent to manage Google Ads if it works through Google's own Google Ads API. Google publishes an MCP server for AI assistants such as Claude, ChatGPT, Gemini and Cursor, but it mostly reads reports and can change only assets, labels and negative keywords, not campaigns, budgets or bids.</p>
+
+<p>Late December brought a wave of headlines saying Google is banning AI agents from its ad platforms in January 2027. If you run your own Google Ads account, or a freelancer does it for you with an AI tool, the useful question is what Google itself allows today. This guide sticks to what Google's developer and policy pages say, checked on 28 December 2026.</p>
+
+<h2>Can I use an AI agent to manage Google Ads today?</h2>
+<p>Google's supported route for software, AI agents included, is the Google Ads API. In October 2025 Google's Ads developer blog announced an open-source Google Ads API MCP server. MCP (Model Context Protocol) is a standard way to plug a data source into an AI assistant. Google's <a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server" rel="noopener" target="_blank">Google Ads MCP server integration guide</a> says it lets AI agents "retrieve and analyze account data, create assets, upload videos," and manage labels, negative keywords and shared negative keyword lists in plain language.</p>
+<p>The guide gives setup steps for the Gemini command-line tool, Google Antigravity, Cursor, Claude Code and Codex. It also covers Claude and ChatGPT on the web, which connect through a custom connector. The code is public in the <a href="https://github.com/googleads/google-ads-mcp" rel="noopener" target="_blank">googleads/google-ads-mcp repository on GitHub</a> under the Apache 2.0 licence.</p>
+
+<h2>What the Google Ads MCP server can and cannot change</h2>
+<p>Google labels the server's mode "Read and partial mutate". Here is how its tools split, from the integration guide (last updated 16 December 2026):</p>
+<table>
+<tr><th>Task</th><th>Allowed through the MCP server?</th></tr>
+<tr><td>List the accounts you can access, run reports (search queries on your data)</td><td>Yes, read only</td></tr>
+<tr><td>Create standalone assets such as text, images, YouTube videos, sitelinks, callouts and structured snippets</td><td>Yes</td></tr>
+<tr><td>Upload a local video to YouTube</td><td>Yes, only when the server runs on your own computer</td></tr>
+<tr><td>Create, update or remove labels and attach them to campaigns or ad groups</td><td>Yes</td></tr>
+<tr><td>Add or remove negative keywords and shared negative keyword lists</td><td>Yes, up to 5,000 items per batch</td></tr>
+<tr><td>Positive keywords and other targeting</td><td>No</td></tr>
+<tr><td>Create, edit, pause or enable campaigns, ad groups, ads, budgets or bids</td><td>No</td></tr>
+<tr><td>Link assets to campaigns, ad groups or asset groups</td><td>No</td></tr>
+</table>
+<p>Every change is a two-step job. The agent first runs a dry run that lists what it would change and returns a checksum. Only after you approve does it repeat the call with that checksum, and the server refuses a missing or wrong one. Google adds that the checksum "doesn't replace access control", so give the agent only the account access it needs. You can also switch the change tools off and keep the server read only.</p>
+
+<h2>What you need before an AI agent can connect</h2>
+<p>Setting this up takes developer work, and there is no switch for it inside Google Ads. You need a Google Cloud project with the Google Ads API turned on and sign-in through OAuth. For a server on your own computer, Google's guide lists Python 3.11 or newer, pipx and the gcloud tool.</p>
+<p>Access is now set per Google Cloud project. Google's <a href="https://developers.google.com/google-ads/api/docs/api-policy/access-levels" rel="noopener" target="_blank">Google Ads API access levels page</a> says developer tokens "were sunset on September 9, 2026". The levels it lists are these:</p>
+<ol>
+<li><b>Test:</b> test accounts only, 15,000 operations a day. You get it when you turn on the API.</li>
+<li><b>Explorer:</b> test and real accounts, 2,880 operations a day on real accounts. You apply in the Cloud console, and Google says most requests get automated review and approval.</li>
+<li><b>Basic:</b> 15,000 operations a day. Brand verification of your Cloud project comes first.</li>
+<li><b>Standard:</b> unlimited daily operations after a manual review of about 10 business days, meant for large companies and tools with many users.</li>
+</ol>
+<p>Explorer blocks some services, including account creation, user management, Keyword Planner and billing. A <a href="https://developers.google.com/ads/blog/posts/2026/02/an-update-on-google-ads-api-developer" rel="noopener" target="_blank">February 6, 2026 Google Ads API blog post</a> says Explorer gives the same campaign management and reporting features as the higher levels, so most small advertisers will not need to upgrade.</p>
+
+<h2>Does Google ban AI agents on Google Ads in January 2027?</h2>
+<p>Trade news in late December reported an email to platform partners about January 2027 rules against "unauthorized" autonomous browser access to Google's other ad products, such as Display & Video 360 and Ad Manager. On 28 December 2026 we could not find that rule on Google's own pages. The <a href="https://support.google.com/platformspolicy/answer/3013851" rel="noopener" target="_blank">Platforms program policies</a> page was last updated on August 5, 2025 and does not mention AI agents. That page covers Authorized Buyers, Campaign Manager 360, Google Ad Manager and Ad Manager 360, Search Ads 360 and Display & Video 360. Google Ads is not in that list.</p>
+<p>Until Google publishes the text, treat the headlines as news reports. The safe habit is the same either way. Use the API and tools Google documents instead of an agentic browser that clicks around while signed in as you, because browser agents are what the reported rule targets.</p>
+
+<h2>Risks to weigh before you let an agent near your ad account</h2>
+<ul>
+<li>The GitHub page warns that the MCP server "will expose your data" to the AI model you connect, so check how your AI provider stores account data.</li>
+<li>Review every proposed change before you approve it, especially negative keywords, which can stop good searches from showing your ads.</li>
+<li>The server cannot touch budgets or bids, so an agent that claims it "optimised your budget" through this tool did nothing of the kind. Check the change history in Google Ads.</li>
+<li>Third-party Google Ads connectors also exist. They are not Google's, so read who runs them and what they store before you sign in.</li>
+</ul>
+<p>Related guides on this blog: <a href="https://grow.wfhjob.in/2026/12/google-ads-spending-more-than-your-daily-budget-here-is-why.html">why Google Ads can spend more than your daily budget</a> and <a href="https://grow.wfhjob.in/2026/12/google-ads-channel-prioritization-how-to-limit-display-spend.html">how Google Ads channel prioritization limits Display spend</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is the Google Ads MCP server free?</b><br/>Google's integration guide and the GitHub repository do not list a price, and the code is open source. Your AI tool's subscription and any Google Cloud hosting you choose may cost money, so check those separately.</p>
+<p><b>Can an AI agent change my Google Ads budget or bids?</b><br/>Not through Google's MCP server. Its guide says it cannot create, modify, pause or enable campaigns, ad groups, ads, budgets or bids. A developer could write other code with the full Google Ads API, and you would approve that access yourself.</p>
+<p><b>Do I still need a Google Ads developer token?</b><br/>No. Google's access levels page says developer tokens were sunset on September 9, 2026, and access levels are now managed per Google Cloud project. Some older guides, including the GitHub readme, still mention a token.</p>
+<p><b>Is Google banning AI agents from Google Ads in January 2027?</b><br/>Google has not published such a rule on its policy pages as of 28 December 2026. The reported change covers Google's other ad platforms, such as Display & Video 360 and Ad Manager, and the Platforms program policies do not list Google Ads.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server" rel="noopener" target="_blank">Google Ads MCP server: Developer integration guide, Google for Developers (last updated 16 December 2026)</a></li>
+<li><a href="https://developers.google.com/google-ads/api/docs/api-policy/access-levels" rel="noopener" target="_blank">Access levels and permissible use, Google Ads API (last updated 14 December 2026)</a></li>
+<li><a href="https://developers.google.com/ads/blog/posts/2026/02/an-update-on-google-ads-api-developer" rel="noopener" target="_blank">An update on Google Ads API developer token access applications, Google Ads Developer Blog (February 6, 2026)</a></li>
+<li><a href="https://github.com/googleads/google-ads-mcp" rel="noopener" target="_blank">googleads/google-ads-mcp repository, GitHub</a></li>
+<li><a href="https://support.google.com/platformspolicy/answer/3013851" rel="noopener" target="_blank">Platforms program policies, Google Platforms Policies Help (last updated August 5, 2025)</a></li>
+</ul>
+<p><small>Facts checked on 28 December 2026 on the Google pages above. Google can change its tools and policies, so check the live pages before you rely on a limit or date. This is general information, not legal or professional advice. Disclosure: this guide was prepared with the help of an AI model and checked against these sources. No affiliate links.</small></p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Google Ads MCP server free?", "acceptedAnswer": {"@type": "Answer", "text": "Google's integration guide and the GitHub repository do not list a price, and the code is open source. Your AI tool's subscription and any Google Cloud hosting you choose may cost money, so check those separately."}}, {"@type": "Question", "name": "Can an AI agent change my Google Ads budget or bids?", "acceptedAnswer": {"@type": "Answer", "text": "Not through Google's MCP server. Its guide says it cannot create, modify, pause or enable campaigns, ad groups, ads, budgets or bids. A developer could write other code with the full Google Ads API, and you would approve that access yourself."}}, {"@type": "Question", "name": "Do I still need a Google Ads developer token?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google's access levels page says developer tokens were sunset on September 9, 2026, and access levels are now managed per Google Cloud project. Some older guides, including the GitHub readme, still mention a token."}}, {"@type": "Question", "name": "Is Google banning AI agents from Google Ads in January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Google has not published such a rule on its policy pages as of 28 December 2026. The reported change covers Google's other ad platforms, such as Display & Video 360 and Ad Manager, and the Platforms program policies do not list Google Ads."}}]}</script>
