@@ -6,6 +6,15 @@ Two scheduled runs share this playbook:
 * **MORNING run (09:00 IST)** re-checks the draft and publishes it (move to `posts/`, push). One article per day, never more.
 
 
+## HOW TO RE-OPEN OFFICIAL PAGES IN AN UNATTENDED RUN (27 Dec 2026, mandatory)
+From 24 to 26 Dec many finished drafts were not published because "official pages could not be opened". Cause: WebFetch opens a URL freely only when that URL came from a WebSearch or WebFetch result in the SAME run. A URL read from a draft file needs the owner's approval, and nobody is there to give it.
+1. For each source in the draft, run WebSearch FIRST (page title or claim plus the site name, with `allowed_domains` set to that official domain). Then WebFetch the URL exactly as the search returned it, or a link found on a page you already fetched.
+2. Never start with WebFetch on a URL copied from the draft. If a fetch answers PROVENANCE_REQUIRED or waits for approval, do not repeat it: go back to step 1.
+3. Official-domain text returned by the search itself also counts as a re-check when it clearly states the fact.
+4. If one claim still cannot be re-checked, remove that claim (text, FAQ and JSON-LD) and publish the rest. Keep the whole draft back only when its main answer, a price, a fee or a deadline cannot be confirmed.
+5. If the draft is kept back, write one fresh article for the slot, as the "Pre-written drafts" section says. In the commit message name the page and the exact error.
+6. Older unpublished drafts of your blog (last 7 days, still true, not covered by a published post) come before writing a fresh article when today's draft is missing or fails.
+
 ## FOCUS RULE (owner, 21 Dec 2026, until 21 Jan 2027) — check before anything else
 Search Console shows the new domain gets impressions only for Indian, narrow-question topics so far. For one month the effort moves to the India blogs:
 * **Global blogs (techai, marketing, cyber, cloud): ONE article a day, the Morning slot only.** NIGHT runs of these blogs write only the `am` draft. An **Evening** run of a global blog (or TechAI's 16:00 run and any extra TechAI slot) writes nothing, publishes nothing, and ends with the message "Evening skipped (focus rule until 21 Jan 2027)". The Morning article must be a narrow, new-event or exact-question topic (seo-playbook section 0); no evergreen head topics.
