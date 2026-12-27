@@ -1,0 +1,63 @@
+<!--{"blog":"techai","title":"Proton Translate API vs Google Translate API Price (Dec 2026)","labels":["New Releases","Free & Pricing","Proton Lumo"],"slot":"Morning","poster":"https://raw.githubusercontent.com/9241368692/techai-assets/main/img/proton-translate-api-vs-google-translate-price-poster.jpg","keyword":"Proton Translate API vs Google Translate API price","keywords":["Proton Translate API cost per million characters","is Proton Translate free","Proton Translate character limit","Proton Translate vs DeepL privacy","Lumo API credits for translation"],"meta":"Proton Translate API vs Google Translate API price: $5 per million characters at Proton against $20 at Google after 500,000 free. Limits and privacy checked.","topic_why":"Proton launched Translate on 21 Dec 2026 with an API that works with Google and DeepL libraries. Buyers want the two prices side by side; no result puts them together.","sources":["https://proton.me/blog/proton-translate","https://developer.proton.me/translate-api/guides/get-started","https://developer.proton.me/translate-api/reference/limits-and-billing","https://developer.proton.me/translate-api/guides/google-translate-client-libraries","https://cloud.google.com/products/translate/pricing"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/proton-translate-api-vs-google-translate-price-poster.jpg" alt="Proton Translate API vs Google Translate API price: $5 against $20 per million characters" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> In the Proton Translate API vs Google Translate API price comparison, Proton charges 5 credits per million characters, which its blog says $5 in credits buys. Google charges $20 per million characters after the first 500,000 each month. Proton has no free API tier on the pages we read. Google does.</p>
+
+<h2>Proton Translate API vs Google Translate API: quick facts</h2>
+<table>
+<tr><th></th><th>Proton Translate API</th><th>Google Cloud Translation (Basic)</th></tr>
+<tr><th>Price per 1M characters</th><td>5 credits (the blog says $5 in credits covers 1M characters)</td><td>$20.00 after the free amount</td></tr>
+<tr><th>Free amount</th><td>None listed for the API</td><td>First 500,000 characters a month (a $10 monthly credit)</td></tr>
+<tr><th>Languages</th><td>75</td><td>Not compared here</td></tr>
+<tr><th>Request size</th><td>128 texts and 128 KB per request</td><td>Not compared here</td></tr>
+<tr><th>Logging</th><td>"No server-side logs" for Translate, says Proton</td><td>Not compared here</td></tr>
+<tr><th>Works with</th><td>Google Translate v2 and DeepL client libraries</td><td>Its own libraries</td></tr>
+</table>
+
+<h2>How much does Proton Translate cost per million characters?</h2>
+<p>Proton's <a href="https://developer.proton.me/translate-api/guides/get-started" rel="noopener" target="_blank">developer guide</a> says the API "costs 5 credits per million characters". The credits come out of the same balance as the Lumo API. Proton's <a href="https://proton.me/blog/proton-translate" rel="noopener" target="_blank">launch post</a>, dated December 21, 2026, says $5 in Lumo API credits is enough to translate 1 million characters. No page we read states a dollar price for a single credit, so that $5 figure is the one to rely on.</p>
+<p>You top up credits on Proton's API usage page. Failed or refused requests are not billed, according to the <a href="https://developer.proton.me/translate-api/reference/limits-and-billing" rel="noopener" target="_blank">limits and billing page</a>. A translation that finishes is billed even if your app stopped waiting for it.</p>
+
+<h2>What does the Google Translate API cost?</h2>
+<p>Google's <a href="https://cloud.google.com/products/translate/pricing" rel="noopener" target="_blank">Cloud Translation pricing page</a> lists the first 500,000 characters each month as free, applied as a $10 monthly credit. Above that, Basic and Advanced text translation cost $20.00 per million characters, in US dollars. Google also lists LLM-based options. The adaptive translation option is $25.00 per million input characters and $25.00 per million output characters, and the Translation LLM option is $10.00 for each.</p>
+
+<h2>What does that mean for real volumes?</h2>
+<p>This is our own arithmetic from the two pages, not a quote from either company.</p>
+<ul>
+<li><b>1 million characters in a month:</b> Google is about $10 (500,000 free, then 500,000 at $20 per million). Proton is $5 at the rate its blog gives.</li>
+<li><b>10 million characters:</b> Google is about $190. Proton is about $50.</li>
+<li><b>200,000 characters:</b> Google is free. Proton still costs money, because its pages list no free API allowance.</li>
+</ul>
+<p>On list prices Proton comes out cheaper from about 1 million characters a month, and Google wins for a very small project. These numbers leave out taxes, plan fees and rate limits.</p>
+
+<h2>Is Proton Translate free?</h2>
+<p>The web app is. Proton says you can translate up to 2,000 characters at a time with no account, 5,000 with a free account and 10,000 on a paid plan, and that "certain rate limits apply". The API is a separate, paid route. To get a key, the developer guide says you need a plan with Lumo API access: Lumo Ultra, Lumo Professional, Proton Workspace Premium, or the legacy Proton Visionary plan.</p>
+
+<h2>Proton Translate vs Google: what else is different?</h2>
+<p><b>Privacy.</b> Proton says its browser encrypts what you submit before it leaves your device, that Proton Translate keeps no server-side logs of requests, and that it does not train AI models on your data. The developer page repeats "no logs, no data retention, and no training on your data". These are Proton's own statements, and we did not audit them. Check Google's terms yourself if privacy decides your choice.</p>
+<p><b>Switching effort.</b> Proton says its API is compatible with the Google Translate and DeepL APIs. The guide says it accepts Google Cloud Translation Basic (v2) requests, covering translate, detect and languages. It does not support Advanced (v3). Two details to know: the "model" setting is accepted but ignored, and detect returns no confidence score.</p>
+<p><b>Limits.</b> Proton publishes request sizes but no number for rate limits. It says the Translate API shares the Lumo API's limits and may return HTTP 429, which means retry with backoff. If your app sends bursts, test this before you commit.</p>
+
+<h2>Who should pick which?</h2>
+<ul>
+<li><b>Small side projects:</b> Google's free 500,000 characters a month is hard to beat.</li>
+<li><b>Higher volumes where privacy matters:</b> Proton is worth a trial, since the price is lower and it says it keeps no logs.</li>
+<li><b>Apps built on Google's v3 API:</b> stay put, because Proton does not support it.</li>
+</ul>
+<p>For other price checks in this series, see our posts on the <a href="https://tech.wfhjob.in/2026/12/tencent-hy4-1-flash-api-price-and-specs-dec-2026.html">Tencent Hy4.1 Flash API price</a> and <a href="https://tech.wfhjob.in/2026/12/deepseek-v4-1-flash-price-and-peak-hours-dec-2026.html">DeepSeek V4.1 Flash price and peak hours</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>How much does the Proton Translate API cost?</b><br/>Proton lists 5 credits per million characters, taken from your Lumo API balance. Its launch post says $5 in Lumo API credits translates 1 million characters.</p>
+<p><b>Is Proton Translate free?</b><br/>The web version is free within limits: 2,000 characters at a time without an account and 5,000 with a free account. The API is paid and needs a plan with Lumo API access.</p>
+<p><b>Is the Proton Translate API cheaper than Google Translate?</b><br/>Past roughly 1 million characters a month it is cheaper on list prices: $5 per million at Proton against $20 per million at Google after Google's 500,000 free characters. Below that, Google's free amount wins.</p>
+<p><b>Can I use my Google Translate code with Proton?</b><br/>Mostly yes, if it uses Cloud Translation Basic (v2). You point the Google client at Proton's endpoint with your Lumo API key. Advanced (v3) is not supported.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://proton.me/blog/proton-translate" rel="noopener" target="_blank">Proton Translate: Free, private AI translator, Proton blog</a></li>
+<li><a href="https://developer.proton.me/translate-api/guides/get-started" rel="noopener" target="_blank">Get started with the Translate API, Proton developer docs</a></li>
+<li><a href="https://developer.proton.me/translate-api/reference/limits-and-billing" rel="noopener" target="_blank">Translate API limits and billing, Proton developer docs</a></li>
+<li><a href="https://developer.proton.me/translate-api/guides/google-translate-client-libraries" rel="noopener" target="_blank">Use Google Translate client libraries, Proton developer docs</a></li>
+<li><a href="https://cloud.google.com/products/translate/pricing" rel="noopener" target="_blank">Cloud Translation pricing, Google Cloud</a></li>
+</ul>
+<p><small>Facts checked on December 27, 2026 against Proton's blog and developer pages and Google Cloud's pricing page. Prices and limits change, so confirm them on the official pages before you build on them.</small></p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does the Proton Translate API cost?","acceptedAnswer":{"@type":"Answer","text":"Proton lists 5 credits per million characters, taken from your Lumo API balance. Its launch post says $5 in Lumo API credits translates 1 million characters."}},{"@type":"Question","name":"Is Proton Translate free?","acceptedAnswer":{"@type":"Answer","text":"The web version is free within limits: 2,000 characters at a time without an account and 5,000 with a free account. The API is paid and needs a plan with Lumo API access."}},{"@type":"Question","name":"Is the Proton Translate API cheaper than Google Translate?","acceptedAnswer":{"@type":"Answer","text":"Past roughly 1 million characters a month it is cheaper on list prices: $5 per million at Proton against $20 per million at Google after Google's 500,000 free characters. Below that, Google's free amount wins."}},{"@type":"Question","name":"Can I use my Google Translate code with Proton?","acceptedAnswer":{"@type":"Answer","text":"Mostly yes, if it uses Cloud Translation Basic (v2). You point the Google client at Proton's endpoint with your Lumo API key. Advanced (v3) is not supported."}}]}</script>
