@@ -1,0 +1,13 @@
+name: Blogger redirect check (read-only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash {0}
+        run: |
+          for b in techailatest workfromhomejobsai cloud-hosting-ai education-skills-techai; do for ua in "Mozilla/5.0 (compatible; site-audit)" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36"; do
+          echo "RED $b $(curl -s -o /dev/null -m 20 -A "$ua" -w '%{http_code} %{redirect_url}' https://$b.blogspot.com/ | cut -c1-160)"; sleep 4; done; done
