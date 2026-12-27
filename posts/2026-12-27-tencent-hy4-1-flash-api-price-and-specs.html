@@ -20,12 +20,12 @@
 <p>Tencent's launch announcement for Hy4 Flash gave about the same two prices, plus about $0.003 per million cached input tokens. As an example, a job that reads 10 million tokens and writes 2 million would cost about $1.26 (10 x $0.07 plus 2 x $0.281). Prices can change, so look at the TokenHub page again before you build on it.</p>
 
 <h2>Hy4.1 Flash vs Hy4 Flash: what changed?</h2>
-<p>Tencent names three design changes. Attention now mixes a sparse type with a sliding-window type. The experts work in a smaller "latent" space. And the model adds an N-gram memory it calls Engram.</p>
+<p>Tencent lists three design changes: attention now mixes a sparse type with a sliding-window type, the experts work in a smaller "latent" space, and the model adds an N-gram memory it calls Engram.</p>
 <p>The gains Tencent describes come from further training. It says the model is much stronger at editing slides, handling documents and spreadsheets, and turning one prompt into a working front end. Its one hard number is a 74.9% task success rate on OSWorld 2.1, "up 6.8 points from Hy4 flash". That is Tencent's own claim, and we did not test it.</p>
-<p>One caution from the same page. In Tencent's base-model table, Hy4.1 Flash Base scores below the larger Hy4 Base on all five rows we saw. MMLU is 88.7 against 91.6, and SimpleQA is 37.5 against 57.2. Expect that gap on hard knowledge questions.</p>
+<p>The same page also has a base-model table, and there Hy4.1 Flash Base scores below the larger Hy4 Base on all five rows we saw: MMLU is 88.7 against 91.6, and SimpleQA is 37.5 against 57.2. If your app leans on factual recall, test it on your own questions before you switch.</p>
 
 <h2>Is Hy4.1 Flash open source?</h2>
-<p>The weights are public, which is usually called "open weight". The license is the Tencent Hy License, a custom one. Read its terms on the model page before using the model in a product, because we did not review them.</p>
+<p>The weights are public, which people usually call "open weight", but the license is a custom one, the Tencent Hy License. Read its terms on the model page before using the model in a product, because we did not review them.</p>
 
 <h2>How to run Hy4.1 Flash yourself</h2>
 <p>The model card lists several routes:</p>
