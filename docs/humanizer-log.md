@@ -67,3 +67,7 @@ Note 2026-12-22: scripts/post-url.py gives the long new-style slug even for post
 2026-12-27 | posts/2026-12-14-am-air-purifier-buying-guide-india.html | done
 2026-12-27 | posts/2026-12-14-am-cpanel-price-increase-2027.html | done
 2026-12-27 | posts/2026-12-14-am-fake-overseas-job-offer-thailand-myanmar.html | done
+2026-12-28 | posts/2026-12-14-am-gift-card-draining-scam.html | done
+2026-12-28 | posts/2026-12-14-am-meta-one-business-plans-small-business.html | done
+2026-12-28 | posts/2026-12-14-am-ugc-net-december-2026-exam-day-guidelines.html | done
+2026-12-28 | posts/2026-12-14-gpt-5-api-shutdown-what-to-use-instead.html | done
