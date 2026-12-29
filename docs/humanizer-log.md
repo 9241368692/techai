@@ -71,3 +71,7 @@ Note 2026-12-22: scripts/post-url.py gives the long new-style slug even for post
 2026-12-28 | posts/2026-12-14-am-meta-one-business-plans-small-business.html | done
 2026-12-28 | posts/2026-12-14-am-ugc-net-december-2026-exam-day-guidelines.html | done
 2026-12-28 | posts/2026-12-14-gpt-5-api-shutdown-what-to-use-instead.html | done
+2026-12-29 | posts/2026-12-14-pm-com-domain-price-increase.html | done
+2026-12-29 | posts/2026-12-14-pm-gpt-4o-api-shutdown-january-2027.html | done (2 old blogspot links moved to tech.wfhjob.in; pricing link added; seo-check still FAILs "official source links" because both OpenAI links are on one host)
+2026-12-29 | posts/2026-12-14-pm-jee-main-2027-city-intimation-slip.html | done (no tells found, unchanged)
+2026-12-29 | posts/2026-12-14-pm-social-security-cola-scam.html | done
