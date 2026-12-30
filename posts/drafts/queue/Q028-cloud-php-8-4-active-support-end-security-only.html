@@ -1,0 +1,72 @@
+<!--{"blog": "cloud", "title": "PHP 8.4 Active Support End: Do You Need to Upgrade Now?", "labels": ["Hosting Guides", "Backups & Safety"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/php-8-4-active-support-end-security-only-poster.jpg", "keyword": "PHP 8.4 active support end", "keywords": ["php 8.4 end of life date 2028", "php 8.4 security support until", "should i upgrade php 8.4 to 8.5", "php supported versions 2027", "which php version for wordpress 2027"], "meta": "PHP 8.4 active support ends on December 31, 2026. Security fixes continue to the end of 2028, so there is no panic. What changes and when to move.", "topic_why": "Ended 31 Dec 2026", "sources": ["https://www.php.net/supported-versions.php", "https://wiki.php.net/rfc/release_cycle_update", "https://news-web.php.net/php.announce/521"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/php-8-4-active-support-end-security-only-poster.jpg" alt="PHP 8.4 Active Support End: Do You Need to Upgrade Now?" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> PHP 8.4 active support ends on December 31, 2026. From then on it gets security fixes only, until the end of 2028. You don't have to upgrade this week. Keep installing 8.4 updates, plan a move to 8.5 or 8.6 during 2027, and act now only if you're on 8.2 or older.</p>
+<p>"End of support" sounds like a site is about to break. It won't. PHP has two stages, and 8.4 has just moved from the first to the second.</p>
+
+<h2>What does the PHP 8.4 active support end change?</h2>
+<p><a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">PHP's policy</a> gives each version two years of full support and then two more years of critical security fixes.</p>
+<table>
+<tr><th>Stage</th><th>Bug fixes</th><th>Security fixes</th><th>PHP 8.4</th></tr>
+<tr><td>Active support</td><td>Yes</td><td>Yes</td><td>Until December 31, 2026</td></tr>
+<tr><td>Security support</td><td>No</td><td>Yes, critical ones</td><td>Until December 31, 2028</td></tr>
+<tr><td>End of life</td><td>No</td><td>No</td><td>After that</td></tr>
+</table>
+<p>So an ordinary bug in 8.4 may stay unfixed. A dangerous security hole should still get a release.</p>
+
+<h2>Where each version stands in January 2027</h2>
+<table>
+<tr><th>Version</th><th>Status</th><th>What to do</th></tr>
+<tr><td>8.6</td><td>Active</td><td>Test before you use it with older plugins</td></tr>
+<tr><td>8.5</td><td>Active</td><td>Good target for most sites</td></tr>
+<tr><td>8.4</td><td>Security only</td><td>Fine for now. Plan a move in 2027</td></tr>
+<tr><td>8.3</td><td>Security only, last year</td><td>Move by the end of 2027</td></tr>
+<tr><td>8.2 and older</td><td>No support</td><td>Upgrade now</td></tr>
+</table>
+
+<h2>Do you need to upgrade today?</h2>
+<table>
+<tr><th>Your case</th><th>Answer</th></tr>
+<tr><td>WordPress site on 8.4, everything works</td><td>No. Put it on your plan for this year</td></tr>
+<tr><td>You build plugins or themes</td><td>Yes, start testing on 8.5 and 8.6</td></tr>
+<tr><td>You hit a bug that is fixed only in 8.5</td><td>Yes</td></tr>
+<tr><td>You are on 8.2</td><td>Yes. See <a href="https://host.wfhjob.in/2026/12/php-8-2-end-of-life-check-your-version-and-upgrade-safely.html">how to leave PHP 8.2 safely</a></td></tr>
+<tr><td>You're setting up a new site</td><td>Start on 8.5</td></tr>
+</table>
+
+<h2>Security support works only if you install the updates</h2>
+<p>December showed why. On December 17, 2026 PHP released 8.4.29 together with fixes for the other branches. A site that says "8.4" but runs an old build is not protected. Check the full number:</p>
+<ol>
+<li>In WordPress, open Tools, Site Health, Info, Server.</li>
+<li>In cPanel, look under MultiPHP Manager or Select PHP Version.</li>
+<li>By command line: <code>php -v</code></li>
+</ol>
+<p>If the third number is well behind, ask your host when it installs PHP updates. <a href="https://host.wfhjob.in/2026/12/php-security-update-december-2026-what-site-owners-should-do.html">Our December PHP security post</a> explains what to ask.</p>
+
+<h2>A calm upgrade plan</h2>
+<ol>
+<li>Back up files and the database. Download one copy.</li>
+<li>Update WordPress, themes and plugins first.</li>
+<li>Make a staging copy and switch only that copy to 8.5.</li>
+<li>Test the parts that earn money: checkout, forms, login, search and email.</li>
+<li>Look at the error log for "deprecated" and "fatal".</li>
+<li>Change the live site at a quiet hour. Keep the old version selectable for a few days so you can switch back.</li>
+</ol>
+<p>Plugins cause most problems, not WordPress itself. If one fails, look for an update or an alternative before you give up on the upgrade. Locked out after the change? <a href="https://host.wfhjob.in/2026/12/how-to-disable-a-wordpress-plugin-without-wp-admin-access.html">Disable the plugin without wp-admin</a>.</p>
+
+<h2>Should you jump straight to 8.6?</h2>
+<p>It gives you the longest support, but it's new. Read <a href="https://host.wfhjob.in/2026/12/php-8-6-wordpress-guide-should-you-upgrade-now-or-wait.html">our PHP 8.6 guide for WordPress</a> first. For most small sites, 8.5 now and 8.6 later in the year is the easier path.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is PHP 8.4 end of life?</b><br/>No. Active support ended on December 31, 2026. Security support runs until December 31, 2028.</p>
+<p><b>Will my website stop working on PHP 8.4?</b><br/>No. Nothing switches off. You stop getting ordinary bug fixes but still get critical security fixes.</p>
+<p><b>Which PHP version should I use for WordPress in 2027?</b><br/>PHP 8.5 suits most sites if your plugins support it. Test on staging first.</p>
+<p><b>How do I check my PHP version?</b><br/>In WordPress, open Tools, Site Health, Info, Server. Your hosting panel shows it too.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">PHP: Supported versions</a></li>
+<li><a href="https://wiki.php.net/rfc/release_cycle_update" rel="noopener" target="_blank">PHP RFC: Release cycle update</a></li>
+<li><a href="https://news-web.php.net/php.announce/521" rel="noopener" target="_blank">PHP announce: December 17, 2026 releases</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. Your host decides which versions it offers. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PHP 8.4 end of life?", "acceptedAnswer": {"@type": "Answer", "text": "No. Active support ended on December 31, 2026. Security support runs until December 31, 2028."}}, {"@type": "Question", "name": "Will my website stop working on PHP 8.4?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nothing switches off. You stop getting ordinary bug fixes but still get critical security fixes."}}, {"@type": "Question", "name": "Which PHP version should I use for WordPress in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "PHP 8.5 suits most sites if your plugins support it. Test on staging first."}}, {"@type": "Question", "name": "How do I check my PHP version?", "acceptedAnswer": {"@type": "Answer", "text": "In WordPress, open Tools, Site Health, Info, Server. Your hosting panel shows it too."}}]}</script>

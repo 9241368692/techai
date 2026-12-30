@@ -277,3 +277,35 @@ Retired, never reuse: the plain fact-card template from scripts/make-thumbnail.p
 | web-hosting-renewal-refund-poster.jpg | Host Smart | SLATE GREY | headline top-left, row of 5 cards | ICELAND | five hourglasses | none |
 | is-vidyasaarathi-real-or-fake-poster.jpg | Skill Up | LEAF GREEN gradient | bell LEFT, text RIGHT | VAST SHADOW | brass temple-style bell, fee ₹0 | none |
 | geyser-buying-guide-bee-star-rating-poster.jpg | Shop Smart | PEACH BATHROOM TILES | geyser LEFT, card RIGHT | EMILYS CANDY | storage geyser with dial and stars | none |
+| gig-worker-aur-platform-worker-me-kya-antar-poster.jpg | WORK FROM HOME JOBS | SPLIT PEACH AND BLUE | headline top, two figures side by side | CHERRY CREAM SODA | photographer and app worker figures | none |
+| aggregator-contribution-1-to-2-percent-turnover-gig-workers-poster.jpg | WORK FROM HOME JOBS | DEEP GREEN RADIAL | text left, flow diagram right | GERMANIA ONE | company box dropping coins into a fund bucket | none |
+| rule-48-gig-worker-app-must-report-joining-exit-poster.jpg | WORK FROM HOME JOBS | RULED LEDGER PAPER | headline top, three register cards | SPECIAL ELITE | three stamped register cards | none |
+| platform-fee-drip-pricing-complaint-india-poster.jpg | SHOP SMART INDIA | AQUA TO STEEL BLUE | tap left, text right | RUM RAISIN | tap dripping extra charges into a bucket | none |
+| only-2-left-countdown-timer-false-urgency-dark-pattern-poster.jpg | SHOP SMART INDIA | RED RADIAL | text left, clock right | WALLPOET | stopwatch with a restart arrow | none |
+| cod-charges-legal-in-india-extra-fee-poster.jpg | SHOP SMART INDIA | DIAGONAL MUSTARD STRIPES | text left, door right | MCLAREN | delivery person at a door with a COD parcel | none |
+| dark-pattern-complaint-national-consumer-helpline-1915-poster.jpg | SHOP SMART INDIA | VIOLET DIAGONAL | headline top, phone left, three pills right | KEANIA ONE | orange telephone receiver | none |
+| subscription-trap-cancel-complaint-india-poster.jpg | SHOP SMART INDIA | CREAM TO OCHRE RADIAL | trap left, text right | IRISH GROVER | mouse trap with FREE as bait | none |
+| jee-main-session-2-2027-form-5-january-poster.jpg | SKILL UP INDIA | DARK TEAL | headline top, two calendars | KELLY SLAB | January and February calendar pages | none |
+| gpt-4o-realtime-shutdown-january-20-2027-poster.jpg | TECHAI | LILAC TO PINK | headline top-left, sound wave below | GUGI | audio waveform going flat | none |
+| whisper-1-shutdown-february-26-2027-poster.jpg | TECHAI | SOFT PEACH-SAGE RADIAL | text left, face right | METAMORPHOUS | face with a finger on the lips | none |
+| openai-api-shutdown-calendar-2027-poster.jpg | TECHAI | NEAR-BLACK | headline top, timeline across | NOVA SQUARE | nine-stop timeline | none |
+| openai-eu-data-residency-priority-january-11-2027-poster.jpg | TECHAI | ROYAL BLUE | text left, ring of stars right | TAURI | server stack inside a star ring | none |
+| openai-model-not-found-after-deprecation-fix-poster.jpg | TECHAI | DARK PLUM TERMINAL | headline top, terminal window centre | PRESS START 2P | green terminal screen | none |
+| gpt-image-2-shutdown-february-10-2027-poster.jpg | TECHAI | CREAM TO APRICOT DIAGONAL | headline top, two picture frames | FONTDINER SWANKY | framed sun and framed flame | none |
+| store-address-attribute-local-inventory-ads-poster.jpg | GROW ONLINE | PALE SKY AND STREET GREY | headline top, shop front centre | SUPERMERCADO ONE | shop front with a map pin | none |
+| crawled-currently-not-indexed-new-website-fix-poster.jpg | GROW ONLINE | CREAM TO MINT RADIAL | headline top, library shelves | MILONGA | library shelf with one book taken out | none |
+| discovered-vs-crawled-currently-not-indexed-poster.jpg | GROW ONLINE | CREAM AND SAGE HALVES | headline top, two envelopes | HEADLAND ONE | sealed envelope and opened letter | none |
+| ga4-data-thresholds-applied-fix-poster.jpg | GROW ONLINE | WARM SAND | text left, report right | SYNCOPATE | bar report with greyed-out rows | none |
+| google-ads-auto-apply-recommendations-turn-off-poster.jpg | GROW ONLINE | BRUSHED STEEL HATCH | headline top-left, three switches | ALLERTA STENCIL | control panel switches | none |
+| publishers-clearing-house-ftc-refund-check-real-poster.jpg | SAFE ONLINE | MINT GREEN | headline top-left, large check below | SONSIE ONE | paper refund check | none |
+| ftc-refund-check-real-or-fake-phone-numbers-poster.jpg | SAFE ONLINE | BLUE RADIAL | headline top, grid of nine cards | STARDOS STENCIL | phone number directory cards | none |
+| irs-text-message-scam-filing-season-2027-poster.jpg | SAFE ONLINE | AMBER TO ORANGE DIAGONAL | text left, phone right | PIEDRA | phone with a crossed-out text | none |
+| w-2-phishing-email-hr-payroll-check-poster.jpg | SAFE ONLINE | LIGHT GREY | headline top-left, envelope and button below | VOLTAIRE | hooked envelope and a call-back button | none |
+| reverse-image-search-dating-profile-scam-poster.jpg | SAFE ONLINE | PINK RADIAL | two photos left, text right | HAPPY MONKEY | two instant photos of one face with different names | none |
+| romance-scam-crypto-investment-valentine-poster.jpg | SAFE ONLINE | PLUM GRADIENT | headline top, heart to chart to lock | NEW ROCKER | heart, rising then falling chart, padlock | none |
+| php-8-4-active-support-end-security-only-poster.jpg | HOST SMART | PERIWINKLE BLUE | headline top, support bars | HOMENAJE | horizontal support-time bars | none |
+| php-8-3-end-of-life-december-2027-plan-poster.jpg | HOST SMART | CREAM TO SAGE | text left, tree right | QUANDO | tree losing its leaves | none |
+| why-vps-prices-are-rising-2027-ram-poster.jpg | HOST SMART | FOREST GREEN RADIAL | headline top-left, three growing modules | TROCHUT | memory sticks growing in size | none |
+| infomaniak-public-cloud-price-increase-2027-poster.jpg | HOST SMART | WHITE TO ICE BLUE | headline top-left, small and large block | JOTI ONE | short block and tall block split by a line | none |
+| wordpress-2027-release-schedule-7-3-7-4-7-5-poster.jpg | HOST SMART | SKY TO BLUSH | headline top, train across the bottom | OREGANO | three train coaches | none |
+| wordpress-7-3-beta-1-test-on-staging-poster.jpg | HOST SMART | DARK PLUM STRIPES | beaker left, text right | RUSLAN DISPLAY | laboratory beaker with bubbles | none |

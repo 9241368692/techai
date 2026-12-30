@@ -1,0 +1,60 @@
+<!--{"blog": "techai", "title": "OpenAI EU Data Residency: Fast Tier Ends January 11, 2027", "labels": ["OpenAI & ChatGPT", "Model Guides"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/openai-eu-data-residency-priority-january-11-2027-poster.jpg", "keyword": "OpenAI EU data residency January 11 2027", "keywords": ["service_tier priority eu data residency", "gpt-5.4 eu region openai api", "openai european data residency processing", "service_tier fast deprecated", "gpt-6.2 eu data residency"], "meta": "OpenAI EU data residency changes on January 11, 2027: fast and priority tiers end for GPT-5.2, GPT-5.4 and GPT-5.4 mini. Who is affected and options.", "topic_why": "Listed on OpenAI's deprecations page", "sources": ["https://developers.openai.com/api/docs/deprecations", "https://community.openai.com/c/api/deprecations/32", "https://openai.com/products/release-notes/?category=chatgpt"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/openai-eu-data-residency-priority-january-11-2027-poster.jpg" alt="OpenAI EU Data Residency: Fast Tier Ends January 11, 2027" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> On January 11, 2027, OpenAI EU data residency projects lose fast and priority processing on GPT-5.2, GPT-5.4 and GPT-5.4 mini. EU data residency itself stays. You can keep the same model on standard processing, or move to the GPT-6.2 family. Only projects that use both features together are affected.</p>
+<p>This is a small line on a long page, and it is easy to read it as "EU hosting is ending". It isn't. One combination of settings is going away.</p>
+
+<h2>Who does the OpenAI EU data residency change on January 11, 2027 affect?</h2>
+<table>
+<tr><th>Your setup</th><th>Affected?</th></tr>
+<tr><td>EU data residency + GPT-5.2, 5.4 or 5.4 mini + service_tier "fast" or "priority"</td><td>Yes</td></tr>
+<tr><td>EU data residency + the same models + default tier</td><td>No</td></tr>
+<tr><td>No EU data residency, priority tier</td><td>No</td></tr>
+<tr><td>EU data residency + GPT-6.2 models</td><td>No, this is one of the suggested moves</td></tr>
+</table>
+<p>The entry is on <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI's deprecations page</a>, with a notice date of November 18, 2026.</p>
+
+<h2>Your two options</h2>
+<table>
+<tr><th>Option</th><th>What you change</th><th>What you give up</th></tr>
+<tr><td>Same model, standard processing</td><td>Set service_tier to "default"</td><td>The faster tier, so replies may be slower at busy times</td></tr>
+<tr><td>GPT-6.2 family with EU data residency</td><td>The model ID, prompts and tests</td><td>Time for testing, and the price may differ</td></tr>
+</table>
+<p>If your users wait on screen for an answer, test the second option first. If the work runs overnight or in the background, the first option is a one-word change.</p>
+
+<h2>Find out in ten minutes</h2>
+<ol>
+<li>Search your code for <code>service_tier</code>. If it is not there, check your SDK defaults and any gateway such as a proxy or an LLM router.</li>
+<li>In the OpenAI dashboard, look at which projects have European data residency.</li>
+<li>Match the two lists. Only projects on both need work.</li>
+<li>For those, note the model ID and the average response time today. You will want that number later.</li>
+</ol>
+
+<h2>Test before the 11th</h2>
+<ul>
+<li>Send the same 50 requests on the default tier and compare the slowest 5, not the average. Users remember the slow ones.</li>
+<li>Raise your timeout a little if you move to standard processing.</li>
+<li>If you move to GPT-6.2, check JSON output, tool calls and tone. Small differences break automations.</li>
+<li>Tell customers with a speed promise in their contract.</li>
+</ul>
+<p>OpenAI's page does not say what a request with the old combination returns after the date. Do not count on it falling back to the default tier by itself. Set the tier yourself.</p>
+
+<h2>Tell your privacy team too</h2>
+<p>Staying in the EU region is usually a contract promise and not only a technical setting. Moving a workload out of the region just to get speed back can break that promise. If somebody suggests it, ask your data protection lead first. Write down which option you took and when, because a customer may ask.</p>
+
+<h2>Next dates on the same page</h2>
+<p>Three days later, <a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">GPT-4o and GPT-4.1 leave the API</a>. If you are choosing a new model anyway, <a href="https://tech.wfhjob.in/2026/12/gpt-62-astra-and-sol-explained-december.html">our GPT-6.2 explainer</a> and <a href="https://tech.wfhjob.in/2026/12/gpt-6-3-astra-price-and-access-explained-dec-2026.html">the GPT-6.3 Astra price guide</a> can save you a second round of testing.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is OpenAI ending EU data residency?</b><br/>No. The change removes fast and priority processing for three model lines when they are used with EU data residency.</p>
+<p><b>What should I set service_tier to?</b><br/>Use "default" for standard processing if you want to keep the same model with EU data residency.</p>
+<p><b>Does this affect ChatGPT Enterprise?</b><br/>The entry is on the API deprecations page and describes API settings. Ask your OpenAI contact about anything in a ChatGPT contract.</p>
+<p><b>Which models are named?</b><br/>GPT-5.2, GPT-5.4 and GPT-5.4 mini.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI: Deprecations</a></li>
+<li><a href="https://community.openai.com/c/api/deprecations/32" rel="noopener" target="_blank">OpenAI Community: Deprecations</a></li>
+<li><a href="https://openai.com/products/release-notes/?category=chatgpt" rel="noopener" target="_blank">OpenAI: Release notes</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. This is not legal advice on data protection. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is OpenAI ending EU data residency?", "acceptedAnswer": {"@type": "Answer", "text": "No. The change removes fast and priority processing for three model lines when they are used with EU data residency."}}, {"@type": "Question", "name": "What should I set service_tier to?", "acceptedAnswer": {"@type": "Answer", "text": "Use \"default\" for standard processing if you want to keep the same model with EU data residency."}}, {"@type": "Question", "name": "Does this affect ChatGPT Enterprise?", "acceptedAnswer": {"@type": "Answer", "text": "The entry is on the API deprecations page and describes API settings. Ask your OpenAI contact about anything in a ChatGPT contract."}}, {"@type": "Question", "name": "Which models are named?", "acceptedAnswer": {"@type": "Answer", "text": "GPT-5.2, GPT-5.4 and GPT-5.4 mini."}}]}</script>

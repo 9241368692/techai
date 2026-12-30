@@ -1,0 +1,76 @@
+<!--{"blog": "cloud", "title": "PHP 8.3 End of Life December 2027: A One-Year Upgrade Plan", "labels": ["Hosting Guides", "Backups & Safety"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/php-8-3-end-of-life-december-2027-plan-poster.jpg", "keyword": "PHP 8.3 end of life December 2027", "keywords": ["php 8.3 security support until", "upgrade php 8.3 to 8.5", "php 8.3 wordpress recommended version", "php end of life list", "php upgrade checklist small business"], "meta": "PHP 8.3 end of life is December 31, 2027. A month-by-month plan for small sites, the plugins to check first, and what an old version really risks.", "topic_why": "Security support to 31 Dec 2027", "sources": ["https://www.php.net/supported-versions.php", "https://wiki.php.net/rfc/release_cycle_update", "https://make.wordpress.org/core/page/26/"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/php-8-3-end-of-life-december-2027-plan-poster.jpg" alt="PHP 8.3 End of Life December 2027: A One-Year Upgrade Plan" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> PHP 8.3 end of life is December 31, 2027. Until then it gets critical security fixes only. That gives you a full year, so do it in small steps: list your plugins in the first quarter, test on staging in spring, switch in summer, and leave the busy last months of the year alone.</p>
+<p>Many business sites run on 8.3 today because it was the safe choice for so long. It still works well. It is simply on its last year of protection.</p>
+
+<h2>When is the PHP 8.3 end of life in December 2027?</h2>
+<table>
+<tr><th>Date</th><th>What happens</th></tr>
+<tr><td>November 2023</td><td>PHP 8.3 released</td></tr>
+<tr><td>End of 2025</td><td>Bug fixes stopped</td></tr>
+<tr><td>All of 2027</td><td>Critical security fixes only</td></tr>
+<tr><td>December 31, 2027</td><td>End of life, no more fixes</td></tr>
+</table>
+<p><a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">PHP supports each branch</a> for two years in full and two more for critical security issues, with the last day set at the end of the year.</p>
+
+<h2>What do you risk if you stay after that?</h2>
+<p>Your site won't crash on January 1, 2028. The risk grows quietly. A new hole in PHP won't be fixed for 8.3, plugin makers will drop it one by one, and your host may charge extra or force a change on a day that doesn't suit you. If you take card payments, an unsupported version can also cause trouble in a security review.</p>
+
+<h2>A one-year plan that doesn't hurt</h2>
+<table>
+<tr><th>When</th><th>Do this</th><th>Time</th></tr>
+<tr><td>January to March</td><td>List plugins and themes, and check which PHP versions each one supports</td><td>1 hour</td></tr>
+<tr><td>April to May</td><td>Make a staging copy on 8.5 and fix what breaks</td><td>2 to 4 hours</td></tr>
+<tr><td>June to August</td><td>Switch the live site in a quiet week</td><td>1 hour</td></tr>
+<tr><td>September</td><td>Remove old plugins and check speed and error logs</td><td>1 hour</td></tr>
+<tr><td>October to December</td><td>Leave it alone. This is sales season</td><td>0</td></tr>
+</table>
+<p>The times are rough estimates for a small WordPress site. A custom shop needs more.</p>
+
+<h2>Check these plugins first</h2>
+<p>Old code is usually found in the same places:</p>
+<ul>
+<li>Page builders that haven't been updated for a year</li>
+<li>Payment and shipping add-ons</li>
+<li>Form plugins with custom PHP snippets</li>
+<li>A theme bought years ago, with its own bundled plugins</li>
+<li>"mu-plugins" and code snippets added by a former developer</li>
+</ul>
+<p>For each one, open its page and look at "Requires PHP" and the date of the last update. No update in twelve months means you need a second option.</p>
+
+<h2>How to test without breaking the shop</h2>
+<ol>
+<li>Make a full backup and download it. <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">This backup checklist</a> covers cPanel and WordPress.</li>
+<li>Create a staging site from your hosting panel.</li>
+<li>Switch only staging to the new PHP version.</li>
+<li>Place a test order, send a form, reset a password, upload an image and run a scheduled task.</li>
+<li>Turn on the debug log for a day and read it.</li>
+<li>Write down what you changed, so that the live switch is a short list.</li>
+</ol>
+
+<h2>Go to 8.4, 8.5 or 8.6?</h2>
+<table>
+<tr><th>Version</th><th>Supported until</th><th>Verdict</th></tr>
+<tr><td>8.4</td><td>End of 2028</td><td>Smallest step, but you'll do this again soon</td></tr>
+<tr><td>8.5</td><td>End of 2029</td><td>Best balance for most sites</td></tr>
+<tr><td>8.6</td><td>End of 2030</td><td>Longest life. Test old plugins well</td></tr>
+</table>
+<p>Skipping versions is allowed. You don't need to pass through 8.4 to reach 8.5.</p>
+
+<h2>Ask your host two questions</h2>
+<p>Which PHP versions do you offer today? What happens to sites on 8.3 after December 2027? Some hosts sell extended support for old PHP. It buys time, but the money is better spent on the upgrade. On something older than 8.3? Start with <a href="https://host.wfhjob.in/2026/12/php-8-2-end-of-life-check-your-version-and-upgrade-safely.html">the PHP 8.2 guide</a>. Curious about the newest version? Read <a href="https://host.wfhjob.in/2026/12/php-8-6-wordpress-guide-should-you-upgrade-now-or-wait.html">PHP 8.6 and WordPress</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is PHP 8.3 still safe in 2027?</b><br/>Yes, if your host installs its security releases. It gets critical fixes until December 31, 2027.</p>
+<p><b>Can I go from PHP 8.3 straight to 8.5?</b><br/>Yes. Test on a staging copy first, because plugins may need updates.</p>
+<p><b>What happens after PHP 8.3 end of life?</b><br/>The site keeps running, but new security holes in PHP won't be fixed for that version.</p>
+<p><b>Does WordPress still support PHP 8.3?</b><br/>Yes. The WordPress core team has listed 8.3 as the minimum recommended version, and newer versions work as well.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.php.net/supported-versions.php" rel="noopener" target="_blank">PHP: Supported versions</a></li>
+<li><a href="https://wiki.php.net/rfc/release_cycle_update" rel="noopener" target="_blank">PHP RFC: Release cycle update</a></li>
+<li><a href="https://make.wordpress.org/core/page/26/" rel="noopener" target="_blank">WordPress Core: PHP version support note</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. Support dates for the newer branches follow PHP's published four-year policy. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PHP 8.3 still safe in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if your host installs its security releases. It gets critical fixes until December 31, 2027."}}, {"@type": "Question", "name": "Can I go from PHP 8.3 straight to 8.5?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Test on a staging copy first, because plugins may need updates."}}, {"@type": "Question", "name": "What happens after PHP 8.3 end of life?", "acceptedAnswer": {"@type": "Answer", "text": "The site keeps running, but new security holes in PHP won't be fixed for that version."}}, {"@type": "Question", "name": "Does WordPress still support PHP 8.3?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The WordPress core team has listed 8.3 as the minimum recommended version, and newer versions work as well."}}]}</script>

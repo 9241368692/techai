@@ -1,0 +1,66 @@
+<!--{"blog": "techai", "title": "OpenAI API Shutdown Calendar 2027: Every Date to June", "labels": ["OpenAI & ChatGPT", "Model Guides"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/openai-api-shutdown-calendar-2027-poster.jpg", "keyword": "OpenAI API shutdown calendar 2027", "keywords": ["openai deprecations list 2027", "which openai models are being retired", "gpt-5.1 shutdown april 2027", "gpt-image-2 shutdown february", "openai model retirement dates"], "meta": "OpenAI API shutdown calendar 2027 in one table: January 6, 11, 14 and 20, February 1, 10 and 26, April 1 and June 1, with each replacement.", "topic_why": "Several dates in 90 days", "sources": ["https://developers.openai.com/api/docs/deprecations", "https://developers.openai.com/api/docs/guides/text-to-speech", "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/openai-api-shutdown-calendar-2027-poster.jpg" alt="OpenAI API Shutdown Calendar 2027: Every Date to June" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The OpenAI API shutdown calendar for 2027 has nine dates up to June: January 6, 11, 14 and 20, February 1, 10 and 26, April 1 and June 1. January 14 affects the most apps, because GPT-4o and GPT-4.1 stop that day. Check your exact model ID against the table below.</p>
+<p>OpenAI's own page lists models one row at a time. We grouped them by date so you can see what is due next.</p>
+
+<h2>OpenAI API shutdown calendar 2027</h2>
+<table>
+<tr><th>Date</th><th>What stops</th><th>Move to</th></tr>
+<tr><td>January 6</td><td>tts-1, tts-1-hd, gpt-4o-mini-tts</td><td>gpt-realtime-2.1-mini</td></tr>
+<tr><td>January 11</td><td>Fast or priority processing with EU data residency on GPT-5.2, GPT-5.4 and GPT-5.4 mini</td><td>Standard processing, or GPT-6.2</td></tr>
+<tr><td>January 14</td><td>gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini</td><td>gpt-6-luna</td></tr>
+<tr><td>January 20</td><td>gpt-realtime, gpt-4o-realtime, gpt-audio, gpt-4o-audio and their mini versions</td><td>gpt-realtime-2.1, its mini, or gpt-audio-1.5</td></tr>
+<tr><td>February 1</td><td>gpt-5.5-cyber-preview</td><td>The most capable cyber model open to you</td></tr>
+<tr><td>February 10</td><td>gpt-image-2</td><td>gpt-image-2.6-sunburst or gpt-image-2.6-flare</td></tr>
+<tr><td>February 26</td><td>whisper-1, gpt-4o-transcribe models, /v1/audio/translations</td><td>gpt-transcribe or gpt-live-transcribe</td></tr>
+<tr><td>April 1</td><td>gpt-5.1, gpt-5.3-codex, gpt-5.4-nano</td><td>gpt-6.2-sol, or gpt-6-luna for nano</td></tr>
+<tr><td>June 1</td><td>gpt-realtime-2, gpt-live-1</td><td>gpt-realtime-2.1, gpt-live-1.1</td></tr>
+</table>
+<p>Source: <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI's deprecations page</a>, read on December 30, 2026. Dated snapshots of these models stop with them.</p>
+
+<h2>How to use this table</h2>
+<ol>
+<li>Copy the exact model ID from your code or tool settings.</li>
+<li>Find it on OpenAI's page, because "gpt-realtime" and "gpt-realtime-2" have different dates.</li>
+<li>For a fine-tuned model, look up its <b>base</b> model. The tuned version stops when the base stops.</li>
+<li>Put two reminders in your calendar: four weeks before to test, and one week before to switch.</li>
+</ol>
+
+<h2>The changes that are more than a new name</h2>
+<p>Most rows are a model swap with some testing. Three need real work.</p>
+<table>
+<tr><th>Change</th><th>Why it is harder</th></tr>
+<tr><td>tts-1 to gpt-realtime-2.1-mini</td><td>The new model does not work on /v1/audio/speech. You need the Realtime API</td></tr>
+<tr><td>/v1/audio/translations</td><td>The endpoint itself goes, not only a model</td></tr>
+<tr><td>EU data residency with fast processing</td><td>You choose between speed, model and region</td></tr>
+</table>
+<p>Start with these if you use them.</p>
+
+<h2>A pattern worth noticing</h2>
+<p>gpt-4o-mini-transcribe shows the risk of moving only one step. Its March 2025 snapshot stops on January 20 and OpenAI suggests the December 2025 snapshot. That one stops on February 26. When you migrate, check the replacement's own row too.</p>
+<p>Keep the model name in one config setting and keep a small set of test prompts. Then a retirement is an hour of work and not a lost weekend.</p>
+
+<h2>What about ChatGPT?</h2>
+<p>This calendar is for the API. The ChatGPT app has its own retirements. For example, the older Read Aloud voice ends on January 5, 2027. If you only use the app, you do not have to change any code.</p>
+
+<h2>Read more on the big ones</h2>
+<ul>
+<li><a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">GPT-4o and GPT-4.1: January 14</a></li>
+<li><a href="https://tech.wfhjob.in/2026/12/gpt-5-api-shutdown-what-to-use-instead-dec-2026.html">GPT-5 API: what to use instead</a></li>
+<li><a href="https://tech.wfhjob.in/2026/12/openai-fine-tuning-api-shutdown-dec-15-2026-what-to-do.html">Fine-tuning after December 15</a></li>
+</ul>
+
+<h2>Questions people ask</h2>
+<p><b>Which OpenAI models shut down in January 2027?</b><br/>tts-1, tts-1-hd and gpt-4o-mini-tts on January 6, GPT-4o and GPT-4.1 with their minis on January 14, and older realtime and audio models on January 20.</p>
+<p><b>When does gpt-image-2 shut down?</b><br/>On February 10, 2027. OpenAI names gpt-image-2.6-sunburst and gpt-image-2.6-flare as replacements.</p>
+<p><b>Do fine-tuned models have a separate date?</b><br/>No. OpenAI says they follow the shutdown date of their base model.</p>
+<p><b>Will OpenAI extend a shutdown date?</b><br/>Dates can move, but do not plan on it. Check the deprecations page in the week before each date.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI: Deprecations</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/text-to-speech" rel="noopener" target="_blank">OpenAI: Text to speech guide</a></li>
+<li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" rel="noopener" target="_blank">OpenAI Help: ChatGPT release notes</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. This covers OpenAI only. Other providers publish their own dates. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which OpenAI models shut down in January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "tts-1, tts-1-hd and gpt-4o-mini-tts on January 6, GPT-4o and GPT-4.1 with their minis on January 14, and older realtime and audio models on January 20."}}, {"@type": "Question", "name": "When does gpt-image-2 shut down?", "acceptedAnswer": {"@type": "Answer", "text": "On February 10, 2027. OpenAI names gpt-image-2.6-sunburst and gpt-image-2.6-flare as replacements."}}, {"@type": "Question", "name": "Do fine-tuned models have a separate date?", "acceptedAnswer": {"@type": "Answer", "text": "No. OpenAI says they follow the shutdown date of their base model."}}, {"@type": "Question", "name": "Will OpenAI extend a shutdown date?", "acceptedAnswer": {"@type": "Answer", "text": "Dates can move, but do not plan on it. Check the deprecations page in the week before each date."}}]}</script>

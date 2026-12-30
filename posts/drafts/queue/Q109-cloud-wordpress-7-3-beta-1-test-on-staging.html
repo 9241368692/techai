@@ -1,0 +1,74 @@
+<!--{"blog": "cloud", "title": "WordPress 7.3 Beta 1: How to Test It on Staging, Step by Step", "labels": ["Hosting Guides", "Backups & Safety"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/wordpress-7-3-beta-1-test-on-staging-poster.jpg", "keyword": "WordPress 7.3 beta 1 test staging", "keywords": ["wordpress beta tester plugin", "wp-cli install beta version", "test wordpress beta safely", "wordpress 7.3 march 2 2027", "how to go back from wordpress beta"], "meta": "WordPress 7.3 beta 1 is planned for March 2, 2027. Test it on staging with the Beta Tester plugin or WP-CLI, and know what to check and report.", "topic_why": "Proposed 2 Mar 2027", "sources": ["https://make.wordpress.org/core/7-3/", "https://wordpress.org/plugins/wordpress-beta-tester/", "https://developer.wordpress.org/cli/commands/core/update/", "https://wordpress.org/support/forum/alphabeta/"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/wordpress-7-3-beta-1-test-on-staging-poster.jpg" alt="WordPress 7.3 Beta 1: How to Test It on Staging, Step by Step" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> To test WordPress 7.3 beta 1 on staging, copy your site to a staging address, install the WordPress Beta Tester plugin and choose the development channel, or use WP-CLI. Beta 1 is planned for March 2, 2027. Test your forms, checkout and editor, and never install a beta on the live site.</p>
+<p>Why should a small site owner care about a beta? Because a plugin problem found in March is a note to the plugin maker. The same problem on release day is a broken shop.</p>
+
+<h2>WordPress 7.3 beta dates</h2>
+<table>
+<tr><th>Step</th><th>Planned date</th></tr>
+<tr><td>Beta 1</td><td>March 2, 2027</td></tr>
+<tr><td>Beta 2</td><td>March 9</td></tr>
+<tr><td>Beta 3</td><td>March 16</td></tr>
+<tr><td>Beta 4</td><td>March 23</td></tr>
+<tr><td>Release candidate 1</td><td>March 30</td></tr>
+<tr><td>Release candidate 2 and 3</td><td>April 6 and April 13</td></tr>
+<tr><td>Final release</td><td>April 20, 2027</td></tr>
+</table>
+<p>The dates are on the <a href="https://make.wordpress.org/core/7-3/" rel="noopener" target="_blank">WordPress 7.3 page</a>. They're proposed and can move.</p>
+
+<h2>Test WordPress 7.3 beta 1 on staging: the easy way</h2>
+<ol>
+<li>In your hosting panel, create a staging copy. If there is no such option, use a local tool such as WordPress Studio or LocalWP.</li>
+<li>Check the address bar. You must be on the staging address, not on the live site.</li>
+<li>Stop staging from sending email to customers. Use a mail-logging plugin or switch the mail plugin to test mode.</li>
+<li>Install the <b>WordPress Beta Tester</b> plugin.</li>
+<li>Open Tools, Beta Testing. Choose the bleeding edge channel and the beta or RC option, then save.</li>
+<li>Go to Dashboard, Updates, and update.</li>
+</ol>
+
+<h2>The WP-CLI way</h2>
+<blockquote><p>wp core update --version=7.3-beta1<br/>wp core update-db<br/>wp plugin list --fields=name,version,update</p></blockquote>
+<p>Run these in the staging folder. The first line installs the beta, the second updates the database, and the third shows your plugin versions for your notes.</p>
+
+<h2>What to check in 20 minutes</h2>
+<table>
+<tr><th>Area</th><th>Test</th></tr>
+<tr><td>Editor</td><td>Open an old post, edit it, save, view it</td></tr>
+<tr><td>Blocks and page builder</td><td>Move a block, change a column, check on mobile</td></tr>
+<tr><td>Forms</td><td>Send one and confirm that it is logged</td></tr>
+<tr><td>Shop</td><td>Add to cart, use a coupon, test payment mode</td></tr>
+<tr><td>Login</td><td>Log out, log in, reset a password</td></tr>
+<tr><td>Media</td><td>Upload a JPG and a WebP</td></tr>
+<tr><td>Scheduled posts</td><td>Schedule one for five minutes later</td></tr>
+<tr><td>Errors</td><td>Read debug.log for "fatal" and "deprecated"</td></tr>
+</table>
+
+<h2>Found a problem? Find the cause first</h2>
+<ol>
+<li>Switch to a default theme. If the problem goes away, it's the theme.</li>
+<li>Turn off all plugins and turn them on one by one.</li>
+<li>If it still happens with a default theme and no plugins, it may be WordPress itself.</li>
+</ol>
+<p>Report plugin problems in that plugin's support forum. Report WordPress problems in the <a href="https://wordpress.org/support/forum/alphabeta/" rel="noopener" target="_blank">Alpha/Beta support forum</a>. Give the steps, what you expected, what happened, and your PHP version.</p>
+
+<h2>Can you go back from a beta?</h2>
+<p>Don't plan on it. Delete the staging site and make a fresh copy from live. That's quicker and cleaner than a downgrade. For the same reason, never push staging back to live after a beta test. The database may have changed, and new orders on the live site would be lost.</p>
+
+<h2>After the test</h2>
+<p>Write one line for each plugin: works, needs update, or replace. When the final version arrives in April, that list is your plan. Keep <a href="https://host.wfhjob.in/2026/12/website-backup-before-renewal-cpanel-and-wordpress-checklist.html">a full backup</a> ready and check your PHP version, since <a href="https://host.wfhjob.in/2026/12/php-8-2-end-of-life-check-your-version-and-upgrade-safely.html">PHP 8.2 no longer gets fixes</a>. If an update ever locks you out, here is <a href="https://host.wfhjob.in/2026/12/how-to-disable-a-wordpress-plugin-without-wp-admin-access.html">how to disable a plugin without wp-admin</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>When is WordPress 7.3 beta 1?</b><br/>It is planned for March 2, 2027. The final version is planned for April 20.</p>
+<p><b>Can I install a WordPress beta on my live site?</b><br/>You shouldn't. Betas can contain bugs and change your database. Use staging or a local copy.</p>
+<p><b>How do I install a beta with WP-CLI?</b><br/>Run wp core update --version=7.3-beta1 in the staging folder, and then wp core update-db.</p>
+<p><b>Is the Beta Tester plugin official?</b><br/>It is in the WordPress.org plugin directory and is the usual way to switch a test site to beta versions.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://make.wordpress.org/core/7-3/" rel="noopener" target="_blank">WordPress Core: WordPress 7.3</a></li>
+<li><a href="https://wordpress.org/plugins/wordpress-beta-tester/" rel="noopener" target="_blank">WordPress.org: Beta Tester plugin</a></li>
+<li><a href="https://developer.wordpress.org/cli/commands/core/update/" rel="noopener" target="_blank">WP-CLI: wp core update</a></li>
+<li><a href="https://wordpress.org/support/forum/alphabeta/" rel="noopener" target="_blank">WordPress.org: Alpha/Beta forum</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. The beta package name works only after the beta is released. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When is WordPress 7.3 beta 1?", "acceptedAnswer": {"@type": "Answer", "text": "It is planned for March 2, 2027. The final version is planned for April 20."}}, {"@type": "Question", "name": "Can I install a WordPress beta on my live site?", "acceptedAnswer": {"@type": "Answer", "text": "You shouldn't. Betas can contain bugs and change your database. Use staging or a local copy."}}, {"@type": "Question", "name": "How do I install a beta with WP-CLI?", "acceptedAnswer": {"@type": "Answer", "text": "Run wp core update --version=7.3-beta1 in the staging folder, and then wp core update-db."}}, {"@type": "Question", "name": "Is the Beta Tester plugin official?", "acceptedAnswer": {"@type": "Answer", "text": "It is in the WordPress.org plugin directory and is the usual way to switch a test site to beta versions."}}]}</script>

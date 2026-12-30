@@ -1,0 +1,68 @@
+<!--{"blog": "techai", "title": "whisper-1 Shutdown February 26, 2027: Replacement and Checks", "labels": ["OpenAI & ChatGPT", "Model Guides"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/whisper-1-shutdown-february-26-2027-poster.jpg", "keyword": "whisper-1 shutdown February 26 2027", "keywords": ["whisper api deprecated replacement", "gpt-4o-transcribe shutdown", "gpt-transcribe vs whisper-1", "audio translations endpoint removed", "is open source whisper still available"], "meta": "whisper-1 shutdown is February 26, 2027. What replaces it, why /v1/audio/translations matters, and why your self-hosted Whisper keeps working.", "topic_why": "Same notice as Realtime", "sources": ["https://developers.openai.com/api/docs/deprecations", "https://github.com/openai/whisper", "https://community.openai.com/c/api/deprecations/32"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/whisper-1-shutdown-february-26-2027-poster.jpg" alt="whisper-1 Shutdown February 26, 2027: Replacement and Checks" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The whisper-1 shutdown in OpenAI's API is on February 26, 2027. The replacements are gpt-transcribe and gpt-live-transcribe. The gpt-4o transcription models and the /v1/audio/translations endpoint stop the same day. If you run open-source Whisper on your own computer, nothing changes for you.</p>
+<p>whisper-1 sits inside thousands of small scripts, note takers and plugins that nobody has opened for a year. That is why this date matters more than most.</p>
+
+<h2>What stops with the whisper-1 shutdown on February 26, 2027?</h2>
+<table>
+<tr><th>Stops</th><th>Use instead</th></tr>
+<tr><td>whisper-1</td><td>gpt-transcribe or gpt-live-transcribe</td></tr>
+<tr><td>gpt-4o-transcribe</td><td>gpt-transcribe or gpt-live-transcribe</td></tr>
+<tr><td>gpt-4o-mini-transcribe and its 2025-12-15 snapshot</td><td>gpt-transcribe or gpt-live-transcribe</td></tr>
+<tr><td>gpt-4o-transcribe-diarize</td><td>gpt-transcribe or gpt-live-transcribe</td></tr>
+<tr><td>/v1/audio/translations (the endpoint)</td><td>/v1/realtime/translations</td></tr>
+</table>
+<p>OpenAI gave notice on August 26, 2026. The list is on its <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">deprecations page</a>.</p>
+
+<h2>Open-source Whisper is not affected</h2>
+<p>Two different things share one name. whisper-1 is a hosted model that you call through OpenAI's API. <a href="https://github.com/openai/whisper" rel="noopener" target="_blank">Whisper on GitHub</a> is a set of model files that you download and run yourself. A shutdown in the API cannot remove files from your machine. Tools built on local Whisper, such as whisper.cpp or faster-whisper, keep working.</p>
+<p>Not sure which one you have? If your tool needs an OpenAI API key for transcription, it is the hosted one.</p>
+
+<h2>Which replacement should you choose?</h2>
+<table>
+<tr><th>Your job</th><th>Start with</th></tr>
+<tr><td>Upload a recording, get text</td><td>gpt-transcribe</td></tr>
+<tr><td>Live captions or a voice agent</td><td>gpt-live-transcribe</td></tr>
+<tr><td>Labels for who spoke</td><td>Test carefully: the diarize model is retiring too</td></tr>
+<tr><td>Foreign speech straight to English</td><td>The new realtime translations endpoint, or transcribe first and translate the text</td></tr>
+</table>
+<p>The names suggest this split, but OpenAI lists both models as replacements for every row. Read the model pages for limits and prices before you decide.</p>
+
+<h2>Test these five things</h2>
+<ol>
+<li><b>Timestamps and subtitles.</b> Many whisper-1 users ask for SRT, VTT or word timestamps. Confirm that the new model returns the format you need.</li>
+<li><b>Long files.</b> Check the size limit and how your code splits audio.</li>
+<li><b>Names and jargon.</b> Compare the same ten files on old and new.</li>
+<li><b>Silence.</b> Older models sometimes invent words in quiet parts. See how the new one behaves.</li>
+<li><b>Cost.</b> Work out the price for a normal month, not for one file.</li>
+</ol>
+<p>Do this in January, while the old model still answers. After February 26 you will have nothing to compare with.</p>
+
+<h2>Where whisper-1 hides</h2>
+<ul>
+<li>WordPress plugins and podcast tools with "paste your OpenAI key" in the settings</li>
+<li>Zapier, Make and n8n steps</li>
+<li>Meeting note apps built by a freelancer</li>
+<li>Old Python scripts with <code>model="whisper-1"</code></li>
+<li>Call recording systems</li>
+</ul>
+<p>Search for "whisper-1", "audio/transcriptions" and "audio/translations". If a plugin does not mention the change by the end of January, ask the maker.</p>
+
+<h2>Can't change in time?</h2>
+<p>Running Whisper locally is a real backup. It costs nothing per minute, and the audio stays with you, which helps with private recordings. It needs some setup and is slow without a graphics card.</p>
+<p>More OpenAI dates fall in the same weeks: <a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">GPT-4o and GPT-4.1 on January 14</a> and <a href="https://tech.wfhjob.in/2026/12/gpt-5-api-shutdown-what-to-use-instead-dec-2026.html">the GPT-5 API change</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is Whisper being discontinued?</b><br/>The hosted whisper-1 model in OpenAI's API stops on February 26, 2027. The open-source Whisper files stay available to run yourself.</p>
+<p><b>What replaces whisper-1?</b><br/>OpenAI recommends gpt-transcribe or gpt-live-transcribe.</p>
+<p><b>Is gpt-4o-transcribe a safe replacement?</b><br/>No. It shuts down on the same day as whisper-1.</p>
+<p><b>What happens to /v1/audio/translations?</b><br/>The endpoint is retired on February 26, 2027. OpenAI points to /v1/realtime/translations.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI: Deprecations</a></li>
+<li><a href="https://github.com/openai/whisper" rel="noopener" target="_blank">OpenAI: open-source Whisper</a></li>
+<li><a href="https://community.openai.com/c/api/deprecations/32" rel="noopener" target="_blank">OpenAI Community: Deprecations</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. We did not benchmark the new models. Test them on your own audio. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Whisper being discontinued?", "acceptedAnswer": {"@type": "Answer", "text": "The hosted whisper-1 model in OpenAI's API stops on February 26, 2027. The open-source Whisper files stay available to run yourself."}}, {"@type": "Question", "name": "What replaces whisper-1?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI recommends gpt-transcribe or gpt-live-transcribe."}}, {"@type": "Question", "name": "Is gpt-4o-transcribe a safe replacement?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shuts down on the same day as whisper-1."}}, {"@type": "Question", "name": "What happens to /v1/audio/translations?", "acceptedAnswer": {"@type": "Answer", "text": "The endpoint is retired on February 26, 2027. OpenAI points to /v1/realtime/translations."}}]}</script>

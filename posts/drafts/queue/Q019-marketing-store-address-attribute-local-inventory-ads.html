@@ -1,0 +1,71 @@
+<!--{"blog": "marketing", "title": "store_address Attribute for Local Inventory Ads: How to Add It", "labels": ["Paid Ads"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/store-address-attribute-local-inventory-ads-poster.jpg", "keyword": "store_address attribute local inventory ads", "keywords": ["merchant center store_address required", "store_code vs store_address", "local inventory feed missing store address", "local inventory data source example", "in-store products not showing google"], "meta": "store_address attribute for local inventory ads: the format Google wants, a feed example, how it differs from store_code, and mistakes to avoid.", "topic_why": "Required from early 2027", "sources": ["https://support.google.com/merchants/answer/14154193", "https://support.google.com/merchants/answer/14819809?hl=en", "https://support.google.com/merchants/answer/13869896?hl=en", "https://almcorp.com/news/google-merchant-center-new-requirements-local-shopping/"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/store-address-attribute-local-inventory-ads-poster.jpg" alt="store_address Attribute for Local Inventory Ads: How to Add It" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The store_address attribute in local inventory ads gives the postal address of the store that holds the product. Google's help page marks it as required for each product. Write one full address per row as plain text, and make it match the address in your Google Business Profile.</p>
+<p>If your shop sells in person and shows stock on Google, you already send a store code. The address is the newer piece. Trade press reported in October 2026 that Google is making it a firm requirement from early 2027, so fix the feed before products drop out.</p>
+
+<h2>What is the store_address attribute for local inventory ads?</h2>
+<p><a href="https://support.google.com/merchants/answer/14154193" rel="noopener" target="_blank">Google's page</a> describes it as the postal address of your store and says "Required" for each product.</p>
+<table>
+<tr><th>Rule</th><th>Value</th></tr>
+<tr><td>Name in the feed</td><td>store_address</td></tr>
+<tr><td>Type</td><td>Text</td></tr>
+<tr><td>Repeated field</td><td>No, one address per row</td></tr>
+<tr><td>Example</td><td>1600 Amphitheatre Pkwy, Mountain View, CA 94043</td></tr>
+<tr><td>XML</td><td>The same text inside the g:store_address tag</td></tr>
+</table>
+
+<h2>store_code and store_address are not the same</h2>
+<table>
+<tr><th>Attribute</th><th>What it is</th><th>Example</th></tr>
+<tr><td>store_code</td><td>A short ID that you chose in Business Profile, 1 to 64 characters</td><td>DOWNTOWN01</td></tr>
+<tr><td>store_address</td><td>The real postal address</td><td>1600 Amphitheatre Pkwy, Mountain View, CA 94043</td></tr>
+</table>
+<p>You need both. The code links your row to the right Business Profile. The address tells Google and shoppers where the store is.</p>
+
+<h2>A feed row that works</h2>
+<table>
+<tr><th>store_code</th><th>store_address</th><th>id</th><th>quantity</th><th>price</th><th>availability</th></tr>
+<tr><td>DOWNTOWN01</td><td>1600 Amphitheatre Pkwy, Mountain View, CA 94043</td><td>SKU-204</td><td>3</td><td>24.99 USD</td><td>in_stock</td></tr>
+</table>
+<p>In a CSV file, put the address inside quotation marks because it has commas. In a tab-separated file you don't need them. This one detail causes many broken uploads.</p>
+
+<h2>How to add it without rebuilding the feed</h2>
+<ol>
+<li>Export your current local inventory file.</li>
+<li>Add a column named store_address.</li>
+<li>Make a small list of store_code and address, and fill the column with a lookup.</li>
+<li>If a plugin or point-of-sale system builds the feed, look for a store address or location field in its settings.</li>
+<li>If you can't edit the feed, try an attribute rule in Merchant Center that sets the address by store code. Google says attribute rules can supply required attributes.</li>
+<li>Upload, wait up to 24 hours and look at the Needs attention tab.</li>
+</ol>
+
+<h2>Mistakes that stop products from showing</h2>
+<ul>
+<li>The address in the feed differs from the one in Business Profile, for example "St" and "Street" with another ZIP code.</li>
+<li>One head office address is used for all stores.</li>
+<li>A P.O. box is given in place of the shop.</li>
+<li>The store moved and only the profile was updated.</li>
+<li>The file was sent within minutes of adding a new store. Google suggests waiting 24 hours after you link accounts or change a store code.</li>
+</ul>
+
+<h2>Check your Business Profile first</h2>
+<p>The feed can only be as right as the profile. Open each location and confirm the name, the address and the store code. If a new location does not appear at all, go through <a href="https://grow.wfhjob.in/2026/12/google-business-profile-not-showing-after-verification-6-che.html">these six checks after verification</a>.</p>
+
+<h2>Other Merchant Center dates this winter</h2>
+<p>Image rules are changing too. See <a href="https://grow.wfhjob.in/2026/12/merchant-center-image-size-requirements-2027-fix-small-image.html">how to fix small product images</a> and <a href="https://grow.wfhjob.in/2026/12/merchant-center-automatic-image-improvements-what-jan-14-means.html">what January 14 means for automatic image improvements</a>. Doing all three in one session saves you two more feed uploads. If you sell in India as well as abroad, our shopping blog covers <a href="https://shop.wfhjob.in/2026/12/new-e-commerce-rules-2027-india-what-changes-for-shoppers.html">the new e-commerce rules there</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Is store_address required for local inventory ads?</b><br/>Google's store address help page marks it as required for each product.</p>
+<p><b>Do I still need store_code?</b><br/>Yes. store_code is required for local inventory ads and free local listings. It links the row to your Business Profile.</p>
+<p><b>What format should the address use?</b><br/>Plain text with street, city, state and ZIP code on one line. In a CSV file, wrap it in quotation marks.</p>
+<p><b>How long do local inventory changes take?</b><br/>Google says syncing business locations can take up to 24 hours. Upload the feed after that.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://support.google.com/merchants/answer/14154193" rel="noopener" target="_blank">Google Merchant Center: Store address [store_address]</a></li>
+<li><a href="https://support.google.com/merchants/answer/14819809?hl=en" rel="noopener" target="_blank">Google Merchant Center: Local inventory data specification</a></li>
+<li><a href="https://support.google.com/merchants/answer/13869896?hl=en" rel="noopener" target="_blank">Google Merchant Center: Store code [store_code]</a></li>
+<li><a href="https://almcorp.com/news/google-merchant-center-new-requirements-local-shopping/" rel="noopener" target="_blank">ALM Corp: report on the new local shopping requirements</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. The early 2027 timing comes from trade reports. Google's help page states the requirement itself. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is store_address required for local inventory ads?", "acceptedAnswer": {"@type": "Answer", "text": "Google's store address help page marks it as required for each product."}}, {"@type": "Question", "name": "Do I still need store_code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. store_code is required for local inventory ads and free local listings. It links the row to your Business Profile."}}, {"@type": "Question", "name": "What format should the address use?", "acceptedAnswer": {"@type": "Answer", "text": "Plain text with street, city, state and ZIP code on one line. In a CSV file, wrap it in quotation marks."}}, {"@type": "Question", "name": "How long do local inventory changes take?", "acceptedAnswer": {"@type": "Answer", "text": "Google says syncing business locations can take up to 24 hours. Upload the feed after that."}}]}</script>

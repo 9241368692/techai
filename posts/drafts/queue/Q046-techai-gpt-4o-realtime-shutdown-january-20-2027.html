@@ -1,0 +1,56 @@
+<!--{"blog": "techai", "title": "gpt-4o-realtime Shutdown January 20, 2027: What to Use Now", "labels": ["OpenAI & ChatGPT", "Free & Pricing"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gpt-4o-realtime-shutdown-january-20-2027-poster.jpg", "keyword": "gpt-4o-realtime shutdown January 20 2027", "keywords": ["gpt-realtime deprecated replacement", "gpt-4o-audio replacement", "gpt-realtime-mini shutdown", "gpt-audio-1.5 migration", "openai voice agent stopped working"], "meta": "gpt-4o-realtime shutdown is January 20, 2027. The full list of realtime and audio models that stop that day, and the replacement for each one.", "topic_why": "Notice of 20 Jul 2026", "sources": ["https://developers.openai.com/api/docs/deprecations", "https://developers.openai.com/api/docs/guides/text-to-speech", "https://community.openai.com/c/api/deprecations/32"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/gpt-4o-realtime-shutdown-january-20-2027-poster.jpg" alt="gpt-4o-realtime Shutdown January 20, 2027: What to Use Now" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The gpt-4o-realtime shutdown is on January 20, 2027, and OpenAI names gpt-realtime-2.1 as the replacement. Seven more model families stop the same day, including gpt-realtime, gpt-audio and their mini versions. If your voice agent uses any of them, change the model ID and test calls before that date.</p>
+<p>OpenAI announced this on July 20, 2026, so the notice period is almost over. The names are easy to mix up, because "gpt-realtime" and "gpt-4o-realtime" are different models and both are going.</p>
+
+<h2>Which models does the January 20, 2027 shutdown cover?</h2>
+<table>
+<tr><th>Stops on January 20, 2027</th><th>Use instead</th></tr>
+<tr><td>gpt-4o-realtime</td><td>gpt-realtime-2.1</td></tr>
+<tr><td>gpt-realtime, gpt-realtime-2025-08-28</td><td>gpt-realtime-2.1</td></tr>
+<tr><td>gpt-4o-mini-realtime</td><td>gpt-realtime-2.1-mini</td></tr>
+<tr><td>gpt-realtime-mini, gpt-realtime-mini-2025-12-15</td><td>gpt-realtime-2.1-mini</td></tr>
+<tr><td>gpt-4o-audio</td><td>gpt-audio-1.5</td></tr>
+<tr><td>gpt-audio, gpt-audio-2025-08-28</td><td>gpt-audio-1.5</td></tr>
+<tr><td>gpt-4o-mini-audio</td><td>gpt-audio-1.5</td></tr>
+<tr><td>gpt-audio-mini, gpt-audio-mini-2025-12-15</td><td>gpt-audio-1.5</td></tr>
+<tr><td>gpt-4o-mini-transcribe-2025-03-20</td><td>gpt-4o-mini-transcribe-2025-12-15</td></tr>
+</table>
+<p>This is taken from <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI's deprecations page</a>. Look at the last row before you follow it.</p>
+
+<h2>The trap in the transcription row</h2>
+<p>OpenAI's listed replacement for the old transcription snapshot is gpt-4o-mini-transcribe-2025-12-15. But the same page shuts that model down on February 26, 2027. If you move to it now, you will move again in five weeks. Go straight to gpt-transcribe or gpt-live-transcribe, the models named for the February change.</p>
+
+<h2>There is no mini audio replacement</h2>
+<p>Both mini audio models point to gpt-audio-1.5, which is not a mini model. If you chose mini to keep costs down, check the price of gpt-audio-1.5 on OpenAI's pricing page before you switch. Run a day of real traffic through the numbers. You may find that a realtime mini model or a separate speech service fits your budget better.</p>
+
+<h2>A safe order for the change</h2>
+<ol>
+<li><b>Find every use.</b> Search your code, environment variables, no-code tools and phone platform settings for "realtime" and "audio".</li>
+<li><b>Change one place first.</b> Put the model ID in a single setting so the next retirement is a one-line edit.</li>
+<li><b>Replay real calls.</b> Use ten recordings with accents, noise and interruptions. Compare how the new model handles being cut off.</li>
+<li><b>Check tools and instructions.</b> A new model can call functions at different moments. Test bookings, refunds and handoffs.</li>
+<li><b>Watch the first day.</b> Track dropped sessions, call length and cost per call.</li>
+<li><b>Keep a fallback.</b> If the voice session fails, send the caller to a person or a text form.</li>
+</ol>
+
+<h2>If you use a third-party voice platform</h2>
+<p>You may not see the model name at all. Ask your provider three things: which OpenAI model your agent uses, when they will switch it, and whether your price changes. Do this now, because support queues are long in a shutdown week.</p>
+
+<h2>Other dates to put in the same calendar entry</h2>
+<p>The older speech models tts-1, tts-1-hd and gpt-4o-mini-tts stop on January 6. <a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">GPT-4o and GPT-4.1 leave the API on January 14</a>. Newer realtime versions are not permanent either: gpt-realtime-2 is listed for June 1, 2027. If you have fine-tuned models, see <a href="https://tech.wfhjob.in/2026/12/openai-fine-tuning-api-shutdown-dec-15-2026-what-to-do.html">what changed in fine-tuning</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>What replaces gpt-4o-realtime?</b><br/>OpenAI recommends gpt-realtime-2.1. For the mini version it recommends gpt-realtime-2.1-mini.</p>
+<p><b>Is gpt-realtime also being shut down?</b><br/>Yes. gpt-realtime and its 2025-08-28 snapshot stop on January 20, 2027, the same day as gpt-4o-realtime.</p>
+<p><b>What replaces gpt-audio-mini?</b><br/>OpenAI's page lists gpt-audio-1.5. There is no mini model named as the replacement, so check the cost first.</p>
+<p><b>Does this affect voice in the ChatGPT app?</b><br/>This list is for the API. The app changes on its own schedule.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI: Deprecations</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/text-to-speech" rel="noopener" target="_blank">OpenAI: Text to speech guide</a></li>
+<li><a href="https://community.openai.com/c/api/deprecations/32" rel="noopener" target="_blank">OpenAI Community: Deprecations</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. OpenAI can change these dates, so check its page before you deploy. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What replaces gpt-4o-realtime?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI recommends gpt-realtime-2.1. For the mini version it recommends gpt-realtime-2.1-mini."}}, {"@type": "Question", "name": "Is gpt-realtime also being shut down?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. gpt-realtime and its 2025-08-28 snapshot stop on January 20, 2027, the same day as gpt-4o-realtime."}}, {"@type": "Question", "name": "What replaces gpt-audio-mini?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI's page lists gpt-audio-1.5. There is no mini model named as the replacement, so check the cost first."}}, {"@type": "Question", "name": "Does this affect voice in the ChatGPT app?", "acceptedAnswer": {"@type": "Answer", "text": "This list is for the API. The app changes on its own schedule."}}]}</script>

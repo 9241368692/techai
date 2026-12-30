@@ -1,0 +1,68 @@
+<!--{"blog": "techai", "title": "OpenAI model_not_found After a Model Shutdown: How to Fix It", "labels": ["OpenAI & ChatGPT", "Model Guides"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/openai-model-not-found-after-deprecation-fix-poster.jpg", "keyword": "OpenAI model_not_found shutdown fix", "keywords": ["the model gpt-4o does not exist or you do not have access", "openai api model retired error", "list openai models api key", "openai 404 model error", "stop retrying retired model"], "meta": "OpenAI model_not_found after a shutdown: how to tell a retired model from a typo or access problem, with a fix for each, and how to avoid a repeat.", "topic_why": "Follows the 14 Jan shutdown", "sources": ["https://developers.openai.com/api/docs/deprecations", "https://platform.openai.com/docs/api-reference/models", "https://community.openai.com/c/api/deprecations/32"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/openai-model-not-found-after-deprecation-fix-poster.jpg" alt="OpenAI model_not_found After a Model Shutdown: How to Fix It" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> To fix OpenAI model_not_found after a shutdown, look up the exact model ID on OpenAI's deprecations page. If its date has passed, switch to the listed replacement. If it is still active, the cause is a typo, the wrong project or missing access. The error alone does not prove that the model was retired.</p>
+<p>Your app worked yesterday. Today every request fails with a message that the model does not exist or you do not have access to it. In January 2027 the likely reason is a retired model, but check before you change code.</p>
+
+<h2>OpenAI model_not_found after a shutdown: find the cause</h2>
+<table>
+<tr><th>Check</th><th>If yes</th><th>Fix</th></tr>
+<tr><td>Is the ID on the <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">deprecations page</a> with a past date?</td><td>Retired</td><td>Use the replacement in that row</td></tr>
+<tr><td>Is there a small typo, such as gpt4o or gpt-4.1mini?</td><td>Typo</td><td>Correct the ID</td></tr>
+<tr><td>Does it work with another API key?</td><td>Project access</td><td>Allow the model in the project's settings</td></tr>
+<tr><td>Is it a fine-tuned model (starts with ft:)?</td><td>Base model may be retired</td><td>Check the date of the base model</td></tr>
+<tr><td>Do you call through Azure or a router?</td><td>Different names and dates</td><td>Check that provider's page</td></tr>
+</table>
+<p>OpenAI's own page warns that model_not_found by itself does not confirm a retirement.</p>
+
+<h2>Check from the command line</h2>
+<p>Ask the API which models your key can use:</p>
+<blockquote><p>curl https://api.openai.com/v1/models -H "Authorization: Bearer $OPENAI_API_KEY"</p></blockquote>
+<p>If the ID is missing from the list, your key cannot call it. Run the same command with a key from another project. If the ID appears there, it is an access problem and not a shutdown.</p>
+
+<h2>Quick replacements for January and February 2027</h2>
+<table>
+<tr><th>Failing ID</th><th>Stopped on</th><th>Listed replacement</th></tr>
+<tr><td>gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini</td><td>January 14</td><td>gpt-6-luna</td></tr>
+<tr><td>tts-1, tts-1-hd, gpt-4o-mini-tts</td><td>January 6</td><td>gpt-realtime-2.1-mini, over the Realtime API</td></tr>
+<tr><td>gpt-4o-realtime, gpt-realtime</td><td>January 20</td><td>gpt-realtime-2.1</td></tr>
+<tr><td>gpt-image-2</td><td>February 10</td><td>gpt-image-2.6-sunburst or gpt-image-2.6-flare</td></tr>
+<tr><td>whisper-1</td><td>February 26</td><td>gpt-transcribe or gpt-live-transcribe</td></tr>
+</table>
+<p>For the speech models, a new name is not enough. The old speech endpoint does not accept the replacement.</p>
+
+<h2>Get the app running again today</h2>
+<ol>
+<li>Change the model ID where it is set. Look in environment variables, the database and no-code steps as well as in the code.</li>
+<li>Remove parameters that the new model rejects. Read the first error message in full.</li>
+<li>Run your ten most common prompts and read the answers yourself.</li>
+<li>Turn off automatic retries for this error. A retired model will not come back, and retries only add noise and delay.</li>
+<li>Restart workers and clear any cached settings.</li>
+</ol>
+
+<h2>Stop it from happening again</h2>
+<ul>
+<li>Keep every model ID in one config file.</li>
+<li>Read the deprecations page on the first day of each month.</li>
+<li>Send model errors to a person and not only to a log.</li>
+<li>Decide the fallback model now, and test it.</li>
+<li>If a tool you bought broke, ask the vendor for the model ID and their next change date.</li>
+</ul>
+
+<h2>If it is not a shutdown</h2>
+<p>A new account may need a payment method or a higher usage tier before some models appear. Company accounts often restrict models by project. Ask the account owner to open the project's limits page.</p>
+<p>For the background on this month's biggest change, see <a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">the GPT-4o and GPT-4.1 shutdown</a>. If your ft: model is failing, start with <a href="https://tech.wfhjob.in/2026/12/openai-fine-tuning-api-shutdown-dec-15-2026-what-to-do.html">the fine-tuning changes</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>What does model_not_found mean?</b><br/>The API could not use that model ID with your key. The model may be retired, misspelled or not allowed for your project.</p>
+<p><b>Why does gpt-4o say it does not exist?</b><br/>OpenAI lists gpt-4o for shutdown in the API on January 14, 2027. After that date, use the replacement or another current model.</p>
+<p><b>Should my code retry this error?</b><br/>No. Retrying does not help with a retired or misspelled model. Alert a person instead.</p>
+<p><b>How do I see which models I can use?</b><br/>Call the /v1/models endpoint with your API key, or look at the project's model settings.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI: Deprecations</a></li>
+<li><a href="https://platform.openai.com/docs/api-reference/models" rel="noopener" target="_blank">OpenAI: Models API reference</a></li>
+<li><a href="https://community.openai.com/c/api/deprecations/32" rel="noopener" target="_blank">OpenAI Community: Deprecations</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. Exact error text can differ by endpoint and library version. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does model_not_found mean?", "acceptedAnswer": {"@type": "Answer", "text": "The API could not use that model ID with your key. The model may be retired, misspelled or not allowed for your project."}}, {"@type": "Question", "name": "Why does gpt-4o say it does not exist?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI lists gpt-4o for shutdown in the API on January 14, 2027. After that date, use the replacement or another current model."}}, {"@type": "Question", "name": "Should my code retry this error?", "acceptedAnswer": {"@type": "Answer", "text": "No. Retrying does not help with a retired or misspelled model. Alert a person instead."}}, {"@type": "Question", "name": "How do I see which models I can use?", "acceptedAnswer": {"@type": "Answer", "text": "Call the /v1/models endpoint with your API key, or look at the project's model settings."}}]}</script>

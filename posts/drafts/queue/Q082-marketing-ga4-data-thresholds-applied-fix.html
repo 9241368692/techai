@@ -1,0 +1,68 @@
+<!--{"blog": "marketing", "title": "GA4 Data Thresholds Applied: Why Rows Vanish and What to Do", "labels": ["Analytics"], "slot": "Queue", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/ga4-data-thresholds-applied-fix-poster.jpg", "keyword": "GA4 data thresholds applied", "keywords": ["ga4 thresholding applied orange icon", "ga4 missing data small website", "reporting identity device based ga4", "google signals turn off thresholding", "ga4 numbers don't match"], "meta": "GA4 data thresholds applied: why rows disappear from small reports, how to see them by changing reporting identity, and what you lose by doing it.", "topic_why": "Evergreen", "sources": ["https://support.google.com/analytics/answer/9383630?hl=en", "https://support.google.com/analytics/answer/10976610?hl=en", "https://support.google.com/analytics/answer/12856703?hl=en", "https://developers.google.com/analytics/devguides/collection/ga4", "https://support.google.com/analytics/thread/418469794/ga4-demographics-age-gender-not-showing-despite-google-signals-enabled?hl=en"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/ga4-data-thresholds-applied-fix-poster.jpg" alt="GA4 Data Thresholds Applied: Why Rows Vanish and What to Do" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> "GA4 data thresholds applied" means Google hid some rows because so few people are in them that someone could be identified. Your data is collected but not shown in that report. You cannot switch thresholds off. You can make them rarer: use a longer date range, drop demographic columns or use device-based reporting identity.</p>
+<p>You look for the page a customer mentioned and it is not in the report. The total at the top doesn't match the rows below. On a small site, this is often the reason.</p>
+
+<h2>What does GA4 data thresholds applied mean?</h2>
+<p><a href="https://support.google.com/analytics/answer/9383630?hl=en" rel="noopener" target="_blank">Google says</a> thresholds stop anyone from working out the identity or sensitive information of individual users from demographics, interests or other signals. The system sets them, and you can't adjust them.</p>
+<table>
+<tr><th>You see</th><th>It means</th></tr>
+<tr><td>Green check</td><td>The report uses all the available data</td></tr>
+<tr><td>Orange icon with a threshold note</td><td>Some rows are hidden</td></tr>
+<tr><td>A sampling note</td><td>The report is an estimate from part of the data</td></tr>
+<tr><td>"(other)" row</td><td>Too many different values, so small ones are grouped</td></tr>
+</table>
+<p>Click the icon beside the report title to see which one applies. They have different fixes.</p>
+
+<h2>Four ways to see more rows</h2>
+<ol>
+<li><b>Use a longer date range.</b> Seven days may hide a row that 90 days shows, because more users are in it.</li>
+<li><b>Remove age, gender and interests.</b> These columns trigger thresholds most often.</li>
+<li><b>Take out extra filters and comparisons.</b> Each one splits users into smaller groups.</li>
+<li><b>Change the reporting identity.</b> Go to Admin, then Data display, then Reporting identity, and choose Device-based. You may need to select "Show all" to see it.</li>
+</ol>
+<p>The fourth step changes how reports count people. It does not delete or change what was collected, and you can switch it back.</p>
+
+<h2>What you give up with device-based identity</h2>
+<table>
+<tr><th>Setting</th><th>Good for</th><th>Cost</th></tr>
+<tr><td>Blended or Observed</td><td>Joining visits by one signed-in person across devices</td><td>More hidden rows on small sites</td></tr>
+<tr><td>Device-based</td><td>Seeing more rows</td><td>One person on a phone and a laptop counts as two users</td></tr>
+</table>
+<p>For a local shop or a small blog, device-based is usually the more useful view. For an app where customers sign in, try both and compare. Whichever you choose, write down the date you changed it, or next month's user count will confuse you.</p>
+
+<h2>A two-minute test</h2>
+<ol>
+<li>Open Pages and screens for the last 7 days and note the number of rows.</li>
+<li>Change to the last 90 days.</li>
+<li>Switch the reporting identity to device-based and look at the 7-day report again.</li>
+</ol>
+<p>If rows appear in step 2 or 3, thresholds were the reason. If nothing changes, look for another cause: a filter, a missing tag or a consent banner that blocks the tag.</p>
+
+<h2>When it is not a threshold</h2>
+<ul>
+<li><b>Nothing at all is recorded.</b> Open Realtime and visit your site in another browser.</li>
+<li><b>Only new events are missing.</b> Reports can take a day or two.</li>
+<li><b>Your own visits are missing.</b> Your internal traffic filter may be active, which is what you want.</li>
+<li><b>The tag changed.</b> Check <a href="https://grow.wfhjob.in/2026/12/google-tag-and-tag-manager-january-2027-change-do-you-need-t.html">the January 2027 Google tag change</a>.</li>
+</ul>
+
+<h2>Do not make decisions on tiny numbers</h2>
+<p>Thresholds are annoying, but they point to something true. A row with three users can't tell you which page works. Group pages by type, use a longer period and compare with the same period last year. We explain that in <a href="https://grow.wfhjob.in/2026/12/ga4-year-over-year-comparison-a-simple-guide-for-owners.html">GA4 year over year comparison</a>. If you are looking for AI traffic, <a href="https://grow.wfhjob.in/2026/12/ga4-generative-ai-report-why-you-may-not-see-it.html">the generative AI report has its own reasons for being empty</a>. And if visits are low because the site is slow or often down, look at <a href="https://host.wfhjob.in/2026/12/vps-vs-shared-hosting-for-small-business-when-to-upgrade.html">when to upgrade hosting</a>.</p>
+
+<h2>Questions people ask</h2>
+<p><b>Can I turn off data thresholds in GA4?</b><br/>No. Google says they are system defined. You can only make them less likely.</p>
+<p><b>Is my data lost when a threshold is applied?</b><br/>No. The data is still collected. That report does not show the small rows.</p>
+<p><b>Does device-based reporting identity change my data?</b><br/>It changes how reports count users. You can switch back at any time.</p>
+<p><b>Why do GA4 totals not match the rows?</b><br/>Hidden rows, sampling or an "(other)" row can cause it. Click the data quality icon to see which one applies.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/9383630?hl=en" rel="noopener" target="_blank">Google Analytics Help: About data thresholds</a></li>
+<li><a href="https://support.google.com/analytics/answer/10976610?hl=en" rel="noopener" target="_blank">Google Analytics Help: Reporting identity</a></li>
+<li><a href="https://support.google.com/analytics/answer/12856703?hl=en" rel="noopener" target="_blank">Google Analytics Help: Data quality</a></li>
+<li><a href="https://developers.google.com/analytics/devguides/collection/ga4" rel="noopener" target="_blank">Google Analytics developer guide</a></li>
+<li><a href="https://support.google.com/analytics/thread/418469794/ga4-demographics-age-gender-not-showing-despite-google-signals-enabled?hl=en" rel="noopener" target="_blank">Google Analytics Community: thresholding example</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the main official pages above. Menu names in GA4 can change. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I turn off data thresholds in GA4?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google says they are system defined. You can only make them less likely."}}, {"@type": "Question", "name": "Is my data lost when a threshold is applied?", "acceptedAnswer": {"@type": "Answer", "text": "No. The data is still collected. That report does not show the small rows."}}, {"@type": "Question", "name": "Does device-based reporting identity change my data?", "acceptedAnswer": {"@type": "Answer", "text": "It changes how reports count users. You can switch back at any time."}}, {"@type": "Question", "name": "Why do GA4 totals not match the rows?", "acceptedAnswer": {"@type": "Answer", "text": "Hidden rows, sampling or an \"(other)\" row can cause it. Click the data quality icon to see which one applies."}}]}</script>
