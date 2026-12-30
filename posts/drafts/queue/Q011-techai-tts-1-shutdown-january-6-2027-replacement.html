@@ -1,0 +1,66 @@
+<!--{"blog": "techai", "title": "tts-1 Shutdown January 6, 2027: Replacement and What Breaks", "labels": ["OpenAI & ChatGPT", "Free & Pricing"], "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/tts-1-shutdown-january-6-2027-replacement-poster.jpg", "keyword": "tts-1 shutdown January 6 2027 replacement", "keywords": ["tts-1-hd deprecated", "gpt-4o-mini-tts shutdown", "gpt-realtime-2.1-mini text to speech", "v1/audio/speech not working", "openai tts fable nova onyx replacement"], "meta": "tts-1 shutdown January 6, 2027: the replacement is gpt-realtime-2.1-mini, and it does not work on /v1/audio/speech. What breaks and how to move.", "topic_why": "Hard deadline on 6 January 2027. The replacement needs a different API, which a simple model swap misses.", "sources": ["https://developers.openai.com/api/docs/deprecations", "https://developers.openai.com/api/docs/guides/text-to-speech", "https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create", "https://community.openai.com/t/tts-shutdown-email-tts-1-gpt-4o-mini-tts-jan-6-2027-isnt-on-the-deprecations-page/1402731", "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"], "slot": "Queue"}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/tts-1-shutdown-january-6-2027-replacement-poster.jpg" alt="tts-1 shutdown January 6 2027 replacement: gpt-realtime-2.1-mini over the Realtime API" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The tts-1 shutdown is January 6, 2027, and the replacement OpenAI names is gpt-realtime-2.1-mini. You cannot just change the model name: the new model does not work on /v1/audio/speech. tts-1-hd and gpt-4o-mini-tts stop the same day. Plan for a Realtime API connection and raw PCM audio.</p>
+
+<p>OpenAI gave notice on October 1, 2026. If your app, plugin or script turns text into speech with one of these models, it needs a code change before January 6, not a settings change.</p>
+
+<h2>Which models shut down on January 6, 2027?</h2>
+<table>
+<tr><th>Model</th><th>Shutdown</th><th>Replacement named by OpenAI</th></tr>
+<tr><td>tts-1</td><td>January 6, 2027</td><td>gpt-realtime-2.1-mini</td></tr>
+<tr><td>tts-1-hd</td><td>January 6, 2027</td><td>gpt-realtime-2.1-mini</td></tr>
+<tr><td>gpt-4o-mini-tts (including the 2025-03-20 and 2025-12-15 snapshots)</td><td>January 6, 2027</td><td>gpt-realtime-2.1-mini</td></tr>
+</table>
+<p>The list is on OpenAI's <a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">deprecations page</a> and in the <a href="https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create" rel="noopener" target="_blank">Create speech reference</a>. Search your code for all of these names, and also for <code>audio/speech</code> and <code>audio.speech</code>.</p>
+
+<h2>Why changing the model name is not enough</h2>
+<p>OpenAI's <a href="https://developers.openai.com/api/docs/guides/text-to-speech" rel="noopener" target="_blank">text to speech guide</a> calls this "a change of API workflow". The old call was one HTTP request that returned a finished audio file. The replacement holds a connection open and streams pieces of raw audio.</p>
+<table>
+<tr><th></th><th>Old: Speech API</th><th>New: Realtime API</th></tr>
+<tr><td>Connection</td><td>One HTTP request to /v1/audio/speech</td><td>WebSocket session</td></tr>
+<tr><td>You send</td><td>Model, input text, voice</td><td>A response.create event with your script and an instruction to read it aloud</td></tr>
+<tr><td>You get</td><td>MP3 by default; also Opus, AAC, FLAC, WAV, PCM</td><td>Base64 pieces of 24 kHz PCM in the guide's examples</td></tr>
+<tr><td>Saving a file</td><td>Write the response to disk</td><td>Join the pieces and add a WAV header yourself</td></tr>
+<tr><td>Wording</td><td>Reads the text you sent</td><td>Can change the wording, so check the output</td></tr>
+</table>
+<p>That last row matters most for audiobooks, legal text and phone menus. A realtime model is built for conversation, and OpenAI's own guide tells you to listen before you share the audio.</p>
+
+<h2>Moving to gpt-realtime-2.1-mini: the steps</h2>
+<ol>
+<li>Keep your API key on the server and open a Realtime connection to gpt-realtime-2.1-mini.</li>
+<li>Send response.create with audio as the output, PCM at 24,000 Hz, your script as the input text, and an instruction to read it exactly as written.</li>
+<li>Collect each response.output_audio.delta event in order and decode it.</li>
+<li>Wait for response.done and confirm the status is completed. If it is not, throw the audio away and retry.</li>
+<li>Add a mono, 24 kHz WAV header, or convert to MP3 with a tool such as ffmpeg if your players expect MP3.</li>
+<li>Compare a transcript of the new audio with your script before you publish it.</li>
+</ol>
+<p>Working examples in Python, TypeScript and other languages are in the guide linked above.</p>
+
+<h2>Voices: fable, nova and onyx need a new choice</h2>
+<p>OpenAI says to pick a different voice before you migrate if you use fable, nova or onyx. If one of those is the sound of your product, play the options to a few regular listeners first, because a new voice is the change they will notice.</p>
+<p>Keep your disclosure as well. OpenAI's usage policies still require you to tell listeners that the voice is AI-generated.</p>
+
+<h2>If you can't finish by January 6</h2>
+<ul>
+<li><b>Pre-generate fixed audio now.</b> Greetings, menus and lessons that rarely change can be rendered with the old model and saved as files before the shutdown.</li>
+<li><b>Fail politely.</b> Catch the error and show the text, so a dead audio button does not break the page.</li>
+<li><b>Compare other providers.</b> If you need one request in and one MP3 out, a dedicated speech service may be less work than a realtime session. Check its price and voice rights yourself.</li>
+<li><b>Look at the next dates too.</b> <a href="https://tech.wfhjob.in/2026/12/gpt-4o-and-gpt-4-1-api-shutdown-date-january-14-2027.html">GPT-4o and GPT-4.1 leave the API on January 14</a>, and <a href="https://tech.wfhjob.in/2026/12/openai-fine-tuning-api-shutdown-dec-15-2026-what-to-do.html">the fine-tuning changes</a> are already in motion.</li>
+</ul>
+
+<h2>Questions people ask</h2>
+<p><b>What replaces tts-1?</b><br/>OpenAI names gpt-realtime-2.1-mini, used through the Realtime API. It is not a supported model for the /v1/audio/speech endpoint.</p>
+<p><b>Is gpt-4o-mini-tts also shutting down?</b><br/>Yes. OpenAI's text to speech guide and API reference list it with tts-1 and tts-1-hd, all with a January 6, 2027 shutdown.</p>
+<p><b>Will my old audio files stop working?</b><br/>No. Files you already saved are yours to play. Only new requests to the retired models will fail.</p>
+<p><b>Does this affect Read Aloud in the ChatGPT app?</b><br/>That is a separate change. The older Read Aloud voice in ChatGPT is retired on January 5, 2027.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener" target="_blank">OpenAI: Deprecations</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/text-to-speech" rel="noopener" target="_blank">OpenAI: Text to speech guide</a></li>
+<li><a href="https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create" rel="noopener" target="_blank">OpenAI: Create speech API reference</a></li>
+<li><a href="https://community.openai.com/t/tts-shutdown-email-tts-1-gpt-4o-mini-tts-jan-6-2027-isnt-on-the-deprecations-page/1402731" rel="noopener" target="_blank">OpenAI Community: developers discuss the shutdown email</a></li>
+<li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" rel="noopener" target="_blank">OpenAI Help: ChatGPT release notes</a></li>
+</ul>
+<p><i>Facts checked on 30 December 2026 on the pages above. We did not run a paid test of the new model, so measure cost and speed on your own scripts. Disclosure: this article was prepared with the help of an AI model and checked against the pages above.</i></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What replaces tts-1?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI names gpt-realtime-2.1-mini, used through the Realtime API. It is not a supported model for the /v1/audio/speech endpoint."}}, {"@type": "Question", "name": "Is gpt-4o-mini-tts also shutting down?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OpenAI's text to speech guide and API reference list it with tts-1 and tts-1-hd, all with a January 6, 2027 shutdown."}}, {"@type": "Question", "name": "Will my old audio files stop working?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files you already saved are yours to play. Only new requests to the retired models will fail."}}, {"@type": "Question", "name": "Does this affect Read Aloud in the ChatGPT app?", "acceptedAnswer": {"@type": "Answer", "text": "That is a separate change. The older Read Aloud voice in ChatGPT is retired on January 5, 2027."}}]}</script>
