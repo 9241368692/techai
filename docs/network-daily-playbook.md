@@ -16,6 +16,14 @@ TechAI has its own playbook (`docs/daily-article-playbook.md`), but uses the She
 Each run handles ONLY its own blog key and makes exactly ONE article. Slot = Morning if the run starts before 15:30 IST, else Evening. The Evening article must be on a different topic from the Morning one (check both `posts/` and `posts/drafts/`).
 
 
+## QUEUE RULE (owner, 30 Dec 2026, afternoon) - overrides the SLOW-DOWN RULE, the FOCUS RULE and every slot table
+The owner replaced all blog runs with ONE scheduled run. Every 2 days it publishes at most ONE article on EACH of the 7 blogs, taken from the owner's Sheet (https://claude.ai/artifact/GT6R9ZXj4TjgurmewXdd19, sheet `Queue`).
+- Sheet `Queue` columns: No | Publish date | Blog key | Blog | Title | Primary keyword | Why now | Official sources | Draft file | Poster | Status | Live link | Notes. Status is one of `Planned`, `Draft ready`, `Published`, `Hold`.
+- Draft files: `posts/drafts/queue/<No>-<blog key>-<slug>.html`, complete (humanized, SEO done, FAQ, poster already uploaded). The queue folder is never built into the sites.
+- A run publishes only rows with status `Draft ready` and Publish date <= today, oldest first, never more than one per blog. No due row for a blog = publish nothing there. Never write a replacement article and never catch up with extra articles.
+- Before publishing, re-check the facts that can change (price, fee, date, rule, open or closed) on official pages, using the "HOW TO RE-OPEN OFFICIAL PAGES" steps. Correct or remove what changed; if the main answer no longer holds, set the row to `Hold` with the reason and leave that blog empty for this run.
+- To publish: `git mv` the draft to `posts/<today IST>-<slug>.html` (the date in the file name is the publish date), update "Facts checked on", run `scripts/seo-check.py` (zero FAIL), push once for all blogs, wait for the deploy, then set Status `Published` and the Live link.
+
 ## SLOW-DOWN RULE (owner, 30 Dec 2026) - overrides every other rule on how many articles to write
 Google dropped most of our pages from its index ("Crawled - currently not indexed", 9 pages left on 25 Dec 2026) after we published many articles a day. Until the owner says otherwise:
 - PAUSED, publish and draft nothing: techai, ecommerce, education, marketing, cyber, cloud. If a run starts for one of them, stop and say "paused".
