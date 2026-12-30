@@ -1,4 +1,4 @@
-name: Blogger redirect check (read-only)
+name: ads.txt and sitemap check (read-only)
 on:
   workflow_dispatch: {}
 permissions:
@@ -9,5 +9,6 @@ jobs:
     steps:
       - shell: bash {0}
         run: |
-          for b in techailatest workfromhomejobsai cloud-hosting-ai education-skills-techai; do for ua in "Mozilla/5.0 (compatible; site-audit)" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36"; do
-          echo "RED $b $(curl -s -o /dev/null -m 20 -A "$ua" -w '%{http_code} %{redirect_url}' https://$b.blogspot.com/ | cut -c1-160)"; sleep 4; done; done
+          for h in wfhjob.in www.wfhjob.in; do for s in http https; do echo "ADS $s $h $(curl -sL -o /tmp/a -m 20 -w '%{http_code} hops=%{num_redirects} %{url_effective} %{content_type}' $s://$h/ads.txt) :: $(head -c 80 /tmp/a)"; done; done
+          for h in www shop tech learn grow safe host; do for ua in "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "Mozilla/5.0"; do echo "MAP $h $(curl -s -o /tmp/s -m 20 -A "$ua" -w '%{http_code} %{content_type} %{size_download}' https://$h.wfhjob.in/sitemap.xml) :: ${ua:12:28}"; done; done
+          curl -sI https://tech.wfhjob.in/sitemap.xml | sed 's/^/HDR tech /'; curl -sI https://www.wfhjob.in/sitemap.xml | sed 's/^/HDR www /'
