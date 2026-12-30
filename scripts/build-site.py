@@ -303,6 +303,35 @@ def card(p, b):
             % (p['path'], thumb, label_path(lab), esc(lab), p['path'], esc(p['title']), esc(short(p['desc'], 150)), p['pub'].isoformat(), p['pub'].strftime('%d %b %Y')))
 
 
+STOP = set('a an and are as at be before by can do does for from how in is it its of on or real fake safe safely check guide india indian 2026 2027 the this to vs what when who why will with without you your'.split())
+MIN_LABEL_POSTS = 3  # smaller section pages stay usable but are noindex and out of the sitemap
+
+
+def internal_links(posts):
+    """path -> up to 5 'Keep reading' posts: closest topics first, and every article gets
+    at least one link from another article (30 Dec 2026: 44 articles had none)."""
+    words = {p['path']: {w for w in re.findall(r'[a-z0-9]+', (p['title'] + ' ' + ' '.join(p['keywords'])).lower()) if w not in STOP and len(w) > 2} for p in posts}
+    freq = {}
+    for ws in words.values():
+        for w in ws:
+            freq[w] = freq.get(w, 0) + 1
+
+    def score(a, c):
+        return sum(1 / freq[w] for w in words[a['path']] & words[c['path']]) + 0.15 * len(set(a['labels']) & set(c['labels']))
+    out = {}
+    for p in posts:
+        ranked = sorted((q for q in posts if q is not p), key=lambda q: (-score(p, q), -q['pub'].timestamp()))
+        out[p['path']] = ranked[:4]
+    linked = {q['path'] for r in out.values() for q in r}
+    for p in posts:
+        if p['path'] in linked:
+            continue
+        hosts = sorted((q for q in posts if q is not p), key=lambda q: (len(out[q['path']]) > 4, -score(p, q)))
+        if hosts:
+            out[hosts[0]['path']].append(p)
+    return out
+
+
 def build(key, out):
     b = BLOGS[key]
     posts, pages = collect(key)
@@ -351,10 +380,11 @@ def build(key, out):
     main = parts['hero'] + hire_band + parts['secs'] + "<section class='band zone' id='latest'><div class='wrap'><div class='head'><h2>Latest articles</h2></div><div class='grid'>%s</div>%s</div></section>" % (grid, more) + parts['tail']
     write('/', page_html(key, parts, b['name'] + ' | ' + b['topic'][:60], b['topic'], '/', main, extra_head='<script type="application/ld+json">%s</script>' % json.dumps(home_ld, ensure_ascii=False)))
     # posts
+    keep_reading = internal_links(posts)
     for i, p in enumerate(posts):
         lab = p['labels'][0] if p['labels'] else ''
         crumbs = "<p class='crumbs'><a href='/'>%s</a>%s</p>" % (esc(b['name']), (" / <a href='%s'>%s</a>" % (label_path(lab), esc(lab))) if lab else '')
-        rel = [q for q in posts if q is not p and set(q['labels']) & set(p['labels'])][:3] or [q for q in posts if q is not p][:3]
+        rel = keep_reading[p['path']]
         related = ("<aside class='related'><h2>Keep reading</h2><ul>%s</ul></aside>" % ''.join("<li><a href='%s'>%s</a></li>" % (q['path'], esc(q['title'])) for q in rel)) if rel else ''
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['desc'], "datePublished": p['pub'].isoformat(),
               "mainEntityOfPage": site_url(b).rstrip('/') + p['path'], "author": {"@type": "Organization", "name": b['name']},
@@ -405,10 +435,12 @@ def build(key, out):
         main = "<main class='wrap'><article class='post'><p class='crumbs'><a href='/'>%s</a></p><h1>%s</h1><div class='post-body'>%s</div></article></main>" % (esc(b['name']), esc(pg['title']), pg['body'])
         write(pg['path'], page_html(key, parts, pg['seo_title'] or (pg['title'] + ' | ' + b['name']), pg['meta'] or text(pg['body'])[:160], pg['path'], main))
     # labels + archive
+    thin = {l for l in labels if l != HIRING_LABEL and sum(l in p['labels'] for p in posts) < MIN_LABEL_POSTS}
     for l in labels:
         lp = [p for p in posts if l in p['labels']]
         main = "<section class='band zone'><div class='wrap'><div class='head'><h1>%s</h1></div><div class='grid'>%s</div></div></section>" % (esc(l), ''.join(card(p, b) for p in lp) or '<p>No articles in this section yet.</p>')
-        write(label_path(l), page_html(key, parts, l + ' | ' + b['name'], '%s articles on %s' % (l, b['name']), label_path(l), main))
+        write(label_path(l), page_html(key, parts, l + ' | ' + b['name'], '%s articles on %s' % (l, b['name']), label_path(l), main,
+                                       extra_head='<meta name="robots" content="noindex,follow">' if l in thin else ''))
     lis = ''.join("<li><a href='%s'>%s</a><time>%s</time></li>" % (p['path'], esc(p['title']), p['pub'].strftime('%d %b %Y')) for p in posts)
     write('/archive/', page_html(key, parts, 'All articles | ' + b['name'], 'Every article on ' + b['name'], '/archive/', "<main class='wrap'><article class='post'><h1>All articles</h1><ul class='archive'>%s</ul></article></main>" % lis))
     chips = ''.join("<a class='nf-chip' href='%s'>%s</a>" % (label_path(l), esc(l)) for l in labels)
@@ -424,7 +456,7 @@ def build(key, out):
     write('/404.html', page_html(key, parts_nf, 'Page not found | ' + b['name'], 'Page not found', '/404.html', nf, extra_head='<meta name="robots" content="noindex">'))
     # sitemap, robots, feed, redirects, headers
     base = site_url(b).rstrip('/')
-    urls = [('/', posts[0]['pub'] if posts else None)] + [(p['path'], p['pub']) for p in posts] + [(pg['path'], None) for pg in pages] + [(label_path(l), None) for l in labels]
+    urls = [('/', posts[0]['pub'] if posts else None)] + [(p['path'], p['pub']) for p in posts] + [(pg['path'], None) for pg in pages] + [(label_path(l), None) for l in labels if l not in thin]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, t in urls:
         sm.append('<url><loc>%s</loc>%s</url>' % (esc(base + quote(u, safe="/%")), ('<lastmod>%s</lastmod>' % t.date().isoformat()) if t else ''))
