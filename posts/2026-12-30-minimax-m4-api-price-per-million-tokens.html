@@ -1,0 +1,68 @@
+<!--{"blog": "techai", "title": "MiniMax M4 API Price per Million Tokens (Dec 2026)", "labels": ["New Releases", "Free & Pricing", "MiniMax"], "slot": "Morning", "poster": "https://raw.githubusercontent.com/9241368692/techai-assets/main/img/minimax-m4-api-cost-pump-poster.jpg", "keyword": "MiniMax M4 API price per million tokens", "keywords": ["MiniMax M4 cached input price", "MiniMax M4 open weights release date", "MiniMax M4 context window", "MiniMax M4 parameters", "MiniMax M4 vs GLM-5.4 price"], "meta": "MiniMax M4 API price per million tokens: $0.80 input, $3.10 output and $0.05 cached input, in USD. Open weights are planned but not released yet.", "topic_why": "MiniMax M4 is a new frontier model and people search for its API price. Third-party trackers rank first, so we confirmed the price, size and open-weights status on MiniMax's own pages.", "sources": ["https://www.minimax.io/blog/m4", "https://code.minimax.io/tools/minimax-m4"]}-->
+<p><img src="https://raw.githubusercontent.com/9241368692/techai-assets/main/img/minimax-m4-api-cost-pump-poster.jpg" alt="MiniMax M4 API price per million tokens: $0.80 input, $3.10 output and $0.05 cached input, shown on a fuel pump display" width="1280" height="720" style="width:100%;height:auto;border-radius:12px"/></p>
+<p><b>In one line:</b> The MiniMax M4 API price is $0.80 per million input tokens and $3.10 per million output tokens, in US dollars. Cached input costs $0.05 per million tokens. MiniMax says it plans to release the model's open weights, but has given no date or license.</p>
+
+<h2>MiniMax M4: quick facts</h2>
+<table>
+<tr><th>Maker</th><td>MiniMax</td></tr>
+<tr><th>Size</th><td>2.74 trillion total parameters, 66 billion active per token</td></tr>
+<tr><th>Context window</th><td>1 million tokens</td></tr>
+<tr><th>Input type</th><td>Described as "natively multimodal"; the pages we read do not list the exact input and output types</td></tr>
+<tr><th>Price per million tokens (USD)</th><td>$0.80 input, $3.10 output, $0.05 cached input</td></tr>
+<tr><th>Open weights</th><td>Planned, not released on our check date</td></tr>
+</table>
+<p>The pages we read give no longest-answer limit and no release date for the model, so we do not state either. We also could not confirm an API model ID, a faster "Highspeed" tier or a US-hosted endpoint on MiniMax's pages, so this guide does not cover them.</p>
+
+<h2>MiniMax M4 API price: what you pay</h2>
+<p>MiniMax's blog gives three rates, and its product page shows the same table in US dollars. A token is a small piece of text, roughly a short word. Each figure is per million tokens.</p>
+<table>
+<tr><th>Type of token</th><th>Price (USD)</th></tr>
+<tr><td>Input</td><td>$0.80</td></tr>
+<tr><td>Output</td><td>$3.10</td></tr>
+<tr><td>Cached input</td><td>$0.05</td></tr>
+</table>
+<p>"Cached input" is the lower price for text the model has already seen in an earlier request. As a simple example (our arithmetic, not MiniMax's), one million input tokens plus one million output tokens costs $3.90 at these rates.</p>
+<p>MiniMax's product page says API token rates are separate from its subscription plans. If you use a plan instead of the API, read that plan's own terms.</p>
+
+<h2>MiniMax M4 open weights release date</h2>
+<p>"Open weights" means the files of the trained model can be downloaded and run on your own hardware. MiniMax's blog says it will "continue to open-source the model weights" after internal and third-party safety evaluations. It hopes to finish "within the next few weeks."</p>
+<p>The product page is more careful. It says the weights are planned after those safety evaluations, with no exact release date and no license stated. So on our check date, treat open weights as a plan. Wait for a license before you build a commercial product around self-hosting.</p>
+
+<h2>Context window and what M4 is built for</h2>
+<p>MiniMax lists a 1 million token context window on its blog and product page. That is enough room for a very long document or a large codebase in one request, though a long prompt also raises your input bill. MiniMax presents M4 for coding and agent-style work. We did not run our own tests, and we do not repeat benchmark scores here, because a maker's own chart is not independent proof.</p>
+
+<h2>MiniMax M4 vs GLM-5.4 and other options</h2>
+<p>If you are weighing M4 against another model, compare the same two numbers: input and output price per million tokens, then check the license. Our <a href="https://tech.wfhjob.in/2026/12/glm-5-4-open-weights-license-and-commercial-use-dec-2026.html">GLM-5.4 open weights license guide</a> covers a model whose weights you can already download. For a Western maker's pricing, see <a href="https://tech.wfhjob.in/2026/12/claude-opus-5-6-and-sonnet-5-6-price-and-free-plan.html">Claude Opus 5.6 and Sonnet 5.6 prices</a>. Another recent price breakdown is our <a href="https://tech.wfhjob.in/2026/12/tencent-hy4-1-flash-api-price-and-specs-dec-2026.html">Tencent HY4.1 Flash price guide</a>.</p>
+
+<h2>Who should use MiniMax M4?</h2>
+<ul>
+<li><b>Developers watching cost:</b> M4 is cheap per token next to many frontier models, but compare it on your own tasks before you switch.</li>
+<li><b>People who want to self-host:</b> wait. No weights, no license and no date yet.</li>
+</ul>
+
+<h2>Limits to know</h2>
+<ul>
+<li>The weights are not released, and the blog's "few weeks" has no date attached.</li>
+<li>No maximum answer length is stated on the pages we read.</li>
+<li>Prices change. Confirm them on MiniMax's pricing page before you budget.</li>
+</ul>
+
+<h2>How to try MiniMax M4</h2>
+<ol>
+<li>Create an account on the MiniMax API platform and read its pricing page first.</li>
+<li>Look up the current M4 model name in MiniMax's API docs before you send a request.</li>
+<li>Start with a small test, and check the token count and cost before you scale up.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<p><b>How much does the MiniMax M4 API cost?</b><br/>MiniMax says M4 costs $0.80 per million input tokens and $3.10 per million output tokens, in US dollars. Cached input costs $0.05 per million tokens.</p>
+<p><b>How big is MiniMax M4?</b><br/>MiniMax lists 2.74 trillion total parameters, with 66 billion active per token, and a 1 million token context window.</p>
+<p><b>Are the MiniMax M4 weights open yet?</b><br/>Not on our check date. MiniMax says it plans to release them, and its blog hopes to do so within a few weeks, but it gives no release date or license.</p>
+
+<h3>Sources</h3>
+<ul>
+<li><a href="https://www.minimax.io/blog/m4" rel="noopener" target="_blank">MiniMax M4: The Intelligence Frontier Under Compute Constraints, MiniMax</a></li>
+<li><a href="https://code.minimax.io/tools/minimax-m4" rel="noopener" target="_blank">MiniMax M4 product page, MiniMax</a></li>
+</ul>
+<p><small>Facts checked on December 30, 2026 against MiniMax's own pages. Prices are in US dollars. The product page was served from a stored copy dated December 19, so confirm live prices and the weights status before you build.</small></p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does the MiniMax M4 API cost?", "acceptedAnswer": {"@type": "Answer", "text": "MiniMax says M4 costs $0.80 per million input tokens and $3.10 per million output tokens, in US dollars. Cached input costs $0.05 per million tokens."}}, {"@type": "Question", "name": "How big is MiniMax M4?", "acceptedAnswer": {"@type": "Answer", "text": "MiniMax lists 2.74 trillion total parameters, with 66 billion active per token, and a 1 million token context window."}}, {"@type": "Question", "name": "Are the MiniMax M4 weights open yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not on our check date. MiniMax says it plans to release them, and its blog hopes to do so within a few weeks, but it gives no release date or license."}}]}</script>
