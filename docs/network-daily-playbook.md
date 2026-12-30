@@ -16,6 +16,13 @@ TechAI has its own playbook (`docs/daily-article-playbook.md`), but uses the She
 Each run handles ONLY its own blog key and makes exactly ONE article. Slot = Morning if the run starts before 15:30 IST, else Evening. The Evening article must be on a different topic from the Morning one (check both `posts/` and `posts/drafts/`).
 
 
+## SLOW-DOWN RULE (owner, 30 Dec 2026) - overrides every other rule on how many articles to write
+Google dropped most of our pages from its index ("Crawled - currently not indexed", 9 pages left on 25 Dec 2026) after we published many articles a day. Until the owner says otherwise:
+- PAUSED, publish and draft nothing: techai, ecommerce, education, marketing, cyber, cloud. If a run starts for one of them, stop and say "paused".
+- jobs: ONE article on Monday, Wednesday and Friday, Morning slot only. The night run writes only the `am` draft. No Evening draft, no catch-up publishing of old drafts.
+- Each jobs article must add something other pages lack. Never invent experience, screenshots or quotes: use the owner's own material only when he has supplied it.
+- SEO agent: plan ONE jobs idea for each publishing day, none for the paused blogs. Do not rewrite older articles just to change wording or dates.
+
 ## FOCUS RULE (owner, 21 Dec 2026, until 21 Jan 2027) — check before anything else
 Search Console shows the new domain gets impressions only for Indian, narrow-question topics so far. For one month the effort moves to the India blogs:
 * **Global blogs (techai, marketing, cyber, cloud): ONE article a day, the Morning slot only.** NIGHT runs of these blogs write only the `am` draft. An **Evening** run of a global blog (or TechAI's 16:00 run and any extra TechAI slot) writes nothing, publishes nothing, and ends with the message "Evening skipped (focus rule until 21 Jan 2027)". The Morning article must be a narrow, new-event or exact-question topic (seo-playbook section 0); no evergreen head topics.

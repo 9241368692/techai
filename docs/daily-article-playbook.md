@@ -6,6 +6,13 @@ Two scheduled runs share this playbook:
 * **MORNING run (09:00 IST)** re-checks the draft and publishes it (move to `posts/`, push). One article per day, never more.
 
 
+## SLOW-DOWN RULE (owner, 30 Dec 2026) - overrides every other rule on how many articles to write
+Google dropped most of our pages from its index ("Crawled - currently not indexed", 9 pages left on 25 Dec 2026) after we published many articles a day. Until the owner says otherwise:
+- PAUSED, publish and draft nothing: techai, ecommerce, education, marketing, cyber, cloud. If a run starts for one of them, stop and say "paused".
+- jobs: ONE article on Monday, Wednesday and Friday, Morning slot only. The night run writes only the `am` draft. No Evening draft, no catch-up publishing of old drafts.
+- Each jobs article must add something other pages lack. Never invent experience, screenshots or quotes: use the owner's own material only when he has supplied it.
+- SEO agent: plan ONE jobs idea for each publishing day, none for the paused blogs. Do not rewrite older articles just to change wording or dates.
+
 ## HOW TO RE-OPEN OFFICIAL PAGES IN AN UNATTENDED RUN (27 Dec 2026, mandatory)
 From 24 to 26 Dec many finished drafts were not published because "official pages could not be opened". Cause: WebFetch opens a URL freely only when that URL came from a WebSearch or WebFetch result in the SAME run. A URL read from a draft file needs the owner's approval, and nobody is there to give it.
 1. For each source in the draft, run WebSearch FIRST (page title or claim plus the site name, with `allowed_domains` set to that official domain). Then WebFetch the URL exactly as the search returned it, or a link found on a page you already fetched.

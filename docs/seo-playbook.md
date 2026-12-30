@@ -7,6 +7,13 @@ Deeper reading when needed: `docs/skills/ai-seo/SKILL.md` (AEO/GEO), `docs/skill
 > Two tracks (India vs Global): see docs/seo-split-and-blogger-plan.md. The `"audience"` field in blogger/network.json decides which one applies.
 
 
+## SLOW-DOWN RULE (owner, 30 Dec 2026) - overrides every other rule on how many articles to write
+Google dropped most of our pages from its index ("Crawled - currently not indexed", 9 pages left on 25 Dec 2026) after we published many articles a day. Until the owner says otherwise:
+- PAUSED, publish and draft nothing: techai, ecommerce, education, marketing, cyber, cloud. If a run starts for one of them, stop and say "paused".
+- jobs: ONE article on Monday, Wednesday and Friday, Morning slot only. The night run writes only the `am` draft. No Evening draft, no catch-up publishing of old drafts.
+- Each jobs article must add something other pages lack. Never invent experience, screenshots or quotes: use the owner's own material only when he has supplied it.
+- SEO agent: plan ONE jobs idea for each publishing day, none for the paused blogs. Do not rewrite older articles just to change wording or dates.
+
 ## 0. What our own data says (Search Console + GA, 13–20 Dec 2026) — follow this first
 - New domain (wfhjob.in, live since 13 Dec): Google trusts it very little yet. Broad, competitive keywords ("best VPN", "web hosting", "work from home jobs") get **zero** impressions for months. Only narrow questions get shown.
 - What already got impressions at position 4–9: **"<name> real or fake"**, "is this legit", "<name> official website", "<name> work from home", "fake data entry jobs", "online task job whatsapp", "video interview fraud". Verification intent works for us. Global blogs: specific, new events (a named settlement, a named scam, a named price change) beat evergreen topics.
